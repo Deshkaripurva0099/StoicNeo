@@ -40,7 +40,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Future<void> _saveSettings() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('nb_notify_settings', jsonEncode(settings.toJson()));
-    
+
     setState(() => savedMsg = '✅ Settings saved successfully');
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted) setState(() => savedMsg = '');
@@ -62,7 +62,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isMobile = constraints.maxWidth < 600;
-        
+
         return Scaffold(
           backgroundColor: Colors.white,
           body: SingleChildScrollView(
@@ -115,11 +115,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       decoration: const BoxDecoration(
         color: Color(0xFF900603),
         boxShadow: [
-          BoxShadow(
-            color: Colors.black26,
-            blurRadius: 8,
-            offset: Offset(0, 3),
-          ),
+          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 3)),
         ],
       ),
       child: Column(
@@ -150,7 +146,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   _buildSwitch(
                     settings.globalEnabled,
                     () => setState(
-                        () => settings.globalEnabled = !settings.globalEnabled),
+                      () => settings.globalEnabled = !settings.globalEnabled,
+                    ),
                     isMobile,
                   ),
                   SizedBox(height: isMobile ? 2 : 4),
@@ -217,30 +214,27 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           SizedBox(height: isMobile ? 3 : 5),
           Text(
             'Enable or disable channels across all notifications',
-            style: TextStyle(
-              color: Colors.grey,
-              fontSize: isMobile ? 12 : 14,
-            ),
+            style: TextStyle(color: Colors.grey, fontSize: isMobile ? 12 : 14),
           ),
           SizedBox(height: isMobile ? 12 : 15),
           ...[
             {
               'key': 'email',
               'label': 'EMAIL',
-              'desc': 'Receive Email Notifications'
+              'desc': 'Receive Email Notifications',
             },
             {'key': 'sms', 'label': 'SMS', 'desc': 'Receive SMS Alerts'},
             {
               'key': 'push',
               'label': 'PUSH',
-              'desc': 'Receive Push Notifications'
+              'desc': 'Receive Push Notifications',
             },
           ].map((ch) {
             bool value = ch['key'] == 'email'
                 ? settings.channels.email
                 : ch['key'] == 'sms'
-                    ? settings.channels.sms
-                    : settings.channels.push;
+                ? settings.channels.sms
+                : settings.channels.push;
 
             return Container(
               margin: EdgeInsets.only(bottom: isMobile ? 10 : 12),
@@ -304,25 +298,25 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         'key': 'transaction',
         'icon': '💳',
         'title': 'Transaction Alerts',
-        'desc': 'Debit/Credit, UPI, NEFT, IMPS, RTGS'
+        'desc': 'Debit/Credit, UPI, NEFT, IMPS, RTGS',
       },
       {
         'key': 'security',
         'icon': '🔒',
         'title': 'Security Alerts',
-        'desc': 'Login attempts, password changes, suspicious activity'
+        'desc': 'Login attempts, password changes, suspicious activity',
       },
       {
         'key': 'offers',
         'icon': '🎁',
         'title': 'Offers & Promotions',
-        'desc': 'New offers, partner deals, promotional messages'
+        'desc': 'New offers, partner deals, promotional messages',
       },
       {
         'key': 'product',
         'icon': '🧭',
         'title': 'Product Updates',
-        'desc': 'New features & announcements'
+        'desc': 'New features & announcements',
       },
     ];
 
@@ -353,10 +347,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           SizedBox(height: isMobile ? 3 : 5),
           Text(
             'Manage per-category preferences',
-            style: TextStyle(
-              color: Colors.grey,
-              fontSize: isMobile ? 12 : 14,
-            ),
+            style: TextStyle(color: Colors.grey, fontSize: isMobile ? 12 : 14),
           ),
           SizedBox(height: isMobile ? 12 : 15),
           ...categories.map((cat) {
@@ -412,8 +403,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           catSettings.email = !catSettings.email;
                         }),
                         isMobile,
-                        enabled: settings.globalEnabled &&
-                            settings.channels.email,
+                        enabled:
+                            settings.globalEnabled && settings.channels.email,
                       ),
                       _buildCategorySwitch(
                         'SMS',
@@ -422,7 +413,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           catSettings.sms = !catSettings.sms;
                         }),
                         isMobile,
-                        enabled: settings.globalEnabled && settings.channels.sms,
+                        enabled:
+                            settings.globalEnabled && settings.channels.sms,
                       ),
                       _buildCategorySwitch(
                         'Push',
@@ -479,17 +471,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       : null,
                   child: Container(
                     margin: EdgeInsets.symmetric(horizontal: isMobile ? 3 : 4),
-                    padding: EdgeInsets.symmetric(
-                      vertical: isMobile ? 8 : 10,
-                    ),
+                    padding: EdgeInsets.symmetric(vertical: isMobile ? 8 : 10),
                     decoration: BoxDecoration(
                       color: isActive
                           ? const Color(0xFF900603)
                           : Colors.transparent,
                       border: Border.all(
-                        color: isActive
-                            ? const Color(0xFF900603)
-                            : Colors.grey,
+                        color: isActive ? const Color(0xFF900603) : Colors.grey,
                       ),
                       borderRadius: BorderRadius.circular(6),
                     ),
@@ -610,8 +598,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     label: const Text('Restore Defaults'),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: const Color(0xFF900603),
-                      side:
-                          const BorderSide(color: Color(0xFF900603), width: 2),
+                      side: const BorderSide(
+                        color: Color(0xFF900603),
+                        width: 2,
+                      ),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                   ),
@@ -640,8 +630,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     label: const Text('Restore Defaults'),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: const Color(0xFF900603),
-                      side:
-                          const BorderSide(color: Color(0xFF900603), width: 2),
+                      side: const BorderSide(
+                        color: Color(0xFF900603),
+                        width: 2,
+                      ),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                   ),
@@ -688,10 +680,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              value,
-              style: TextStyle(fontSize: isMobile ? 12 : 14),
-            ),
+            child: Text(value, style: TextStyle(fontSize: isMobile ? 12 : 14)),
           ),
         ],
       ),

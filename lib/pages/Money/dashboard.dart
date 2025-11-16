@@ -186,12 +186,11 @@ class _DashboardPageState extends State<DashboardPage> {
                                 '/pages/send_money_page',
                               );
                               break;
+
                             case "Pay Bills":
-                              Navigator.pushNamed(
-                                context,
-                                '/pages/pay_bills_page',
-                              );
+                              Navigator.pushNamed(context, '/pages/paybills');
                               break;
+
                             case "Add Money":
                               Navigator.pushNamed(
                                 context,

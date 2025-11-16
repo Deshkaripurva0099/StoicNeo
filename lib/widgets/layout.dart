@@ -114,28 +114,29 @@ class _AppLayoutState extends State<AppLayout> {
               Navigator.pushNamed(context, '/services');
             },
           ),
-          ListTile(
-            leading: const Icon(Icons.person, color: Color(0xFF900603)),
-            title: const Text('Profile'),
-            onTap: () {
-              Navigator.pushNamed(context, '/pages/profile');
-            },
-          ),
+
           ListTile(
             leading: const Icon(Icons.report, color: Color(0xFF900603)),
             title: const Text('Complaints'),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, '/complaints');
+              Navigator.pushNamed(context, '/complaintFeedback');
             },
           ),
-          Divider(),
           ListTile(
             leading: const Icon(Icons.settings, color: Color(0xFF900603)),
             title: const Text('Settings'),
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/pages/screens/settings_screen');
+            },
+          ),
+          Divider(),
+          ListTile(
+            leading: const Icon(Icons.person, color: Color(0xFF900603)),
+            title: const Text('Profile'),
+            onTap: () {
+              Navigator.pushNamed(context, '/pages/profile');
             },
           ),
         ],

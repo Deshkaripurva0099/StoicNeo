@@ -137,8 +137,12 @@ class _ApplyNewCardState extends State<ApplyNewCard> {
           // Common Fields
           _inputField("Full Name", "fullName"),
           _inputField("Email", "email", type: TextInputType.emailAddress),
-          _inputField("Phone Number", "phone",
-              type: TextInputType.phone, validator: _validatePhone),
+          _inputField(
+            "Phone Number",
+            "phone",
+            type: TextInputType.phone,
+            validator: _validatePhone,
+          ),
           _inputField("Date of Birth (YYYY-MM-DD)", "dob"),
           _inputField("Address", "address", maxLines: 3),
 
@@ -156,26 +160,32 @@ class _ApplyNewCardState extends State<ApplyNewCard> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.grey[400],
                   foregroundColor: Colors.black,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 12,
+                  ),
                 ),
                 onPressed: handleCancel,
-                child: const Text("Cancel",
-                    style:
-                        TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                child: const Text(
+                  "Cancel",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
               ),
               const SizedBox(width: 16),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: primaryRed,
                   foregroundColor: Colors.white,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 12,
+                  ),
                 ),
                 onPressed: handleSubmit,
-                child: const Text("Submit",
-                    style:
-                        TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                child: const Text(
+                  "Submit",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
               ),
             ],
           ),
@@ -185,32 +195,41 @@ class _ApplyNewCardState extends State<ApplyNewCard> {
   }
 
   // 🔸 Common Input Widget
-  Widget _inputField(String label, String name,
-      {TextInputType type = TextInputType.text,
-      int maxLines = 1,
-      String? Function(String?)? validator}) {
+  Widget _inputField(
+    String label,
+    String name, {
+    TextInputType type = TextInputType.text,
+    int maxLines = 1,
+    String? Function(String?)? validator,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label,
-              style:
-                  const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+          Text(
+            label,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+          ),
           const SizedBox(height: 4),
           TextFormField(
             controller: _controllers[name],
             keyboardType: type,
             maxLines: maxLines,
-            validator: validator ?? (v) {
-              if (v == null || v.isEmpty) return "Required";
-              return null;
-            },
+            validator:
+                validator ??
+                (v) {
+                  if (v == null || v.isEmpty) return "Required";
+                  return null;
+                },
             decoration: InputDecoration(
-              border:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 10,
+              ),
             ),
           ),
         ],
@@ -222,8 +241,10 @@ class _ApplyNewCardState extends State<ApplyNewCard> {
   List<Widget> _debitFields() {
     return [
       _inputField("Bank Account Number", "accountNumber"),
-      _dropdownField("Account Type", "accountType",
-          ["Savings", "Current"], "Select Account Type"),
+      _dropdownField("Account Type", "accountType", [
+        "Savings",
+        "Current",
+      ], "Select Account Type"),
       _inputField("Branch Name", "branch"),
     ];
   }
@@ -232,37 +253,53 @@ class _ApplyNewCardState extends State<ApplyNewCard> {
   List<Widget> _creditFields() {
     return [
       _inputField("Annual Income", "income", type: TextInputType.number),
-      _dropdownField("Employment Type", "employment",
-          ["Salaried", "Self-Employed", "Student", "Retired"], "Select Type"),
+      _dropdownField("Employment Type", "employment", [
+        "Salaried",
+        "Self-Employed",
+        "Student",
+        "Retired",
+      ], "Select Type"),
       _inputField("PAN Number", "pan"),
       _inputField("Aadhaar Number (Optional)", "aadhaar"),
       _inputField("CIBIL Score", "cibil", type: TextInputType.number),
       _inputField(
-          "Credit Limit Required (Optional)", "creditLimit",
-          type: TextInputType.number),
-      _dropdownField("Existing Credit Card Holder?", "existingCard",
-          ["Yes", "No"], "Select Option"),
+        "Credit Limit Required (Optional)",
+        "creditLimit",
+        type: TextInputType.number,
+      ),
+      _dropdownField("Existing Credit Card Holder?", "existingCard", [
+        "Yes",
+        "No",
+      ], "Select Option"),
     ];
   }
 
   // 🔸 Dropdown widget
   Widget _dropdownField(
-      String label, String name, List<String> options, String hint) {
+    String label,
+    String name,
+    List<String> options,
+    String hint,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label,
-              style:
-                  const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+          Text(
+            label,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+          ),
           const SizedBox(height: 4),
           DropdownButtonFormField<String>(
             decoration: InputDecoration(
-              border:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 10,
+              ),
             ),
             value: _controllers[name]!.text.isEmpty
                 ? null

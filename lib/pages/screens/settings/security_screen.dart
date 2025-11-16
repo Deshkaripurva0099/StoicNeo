@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:neobank/widgets/layout.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import '../../models/settings_models.dart';
@@ -178,31 +179,6 @@ class _SecurityScreenState extends State<SecurityScreen> {
     });
     _calculateSecurityScore();
     _saveSettings();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AppLayout(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final isMobile = constraints.maxWidth < 600;
-
-          return SingleChildScrollView(
-            child: Column(
-              children: [
-                _buildHeader(isMobile),
-                Padding(
-                  padding: EdgeInsets.all(isMobile ? 12 : 16),
-                  child: isMobile
-                      ? _buildMobileLayout()
-                      : _buildDesktopLayout(),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
   }
 
   @override

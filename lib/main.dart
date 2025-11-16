@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:neobank/pages/Money/add_money.dart';
+import 'package:neobank/pages/Money/paybills_page.dart';
+import 'package:neobank/pages/MyAccount/clientmyaccounts.dart';
 import 'package:neobank/pages/screens/loan_dashboard.dart';
 import 'package:neobank/pages/signinscreen.dart';
 import 'package:neobank/pages/signup_screen.dart';
@@ -16,7 +19,7 @@ import 'package:neobank/pages/Money/imps.dart';
 import 'package:neobank/pages/Money/rtgs.dart';
 
 // My Account
-import 'package:neobank/pages/MyAccount/ClientMyAccounts.dart';
+
 import 'package:neobank/pages/MyAccount/clientpersonaldetails.dart';
 import 'package:neobank/pages/MyAccount/clientaadhar_verification.dart';
 import 'package:neobank/pages/MyAccount/clientpanverification.dart';
@@ -82,7 +85,8 @@ class _NeoBankAppState extends State<NeoBankApp> {
         // Services
         '/services': (context) => const ServicesPage(),
         '/deposit': (context) => const DepositsPageUnique(),
-        '/complaints': (context) => ComplaintFeedback(),
+        '/complaintFeedback': (context) =>
+            AppLayout(child: ComplaintFeedback()),
         '/investment': (context) => InvestmentPage(),
 
         // :briefcase: My Account Section (Wrapped in AppLayout)
@@ -109,12 +113,15 @@ class _NeoBankAppState extends State<NeoBankApp> {
 
         '/pages/money_transfer_page': (context) => const MoneyTransferPage(),
         '/pages/dashboard': (context) => const DashboardPage(),
+        '/pages/paybills': (context) => const PayBillsPage(),
         '/pages/neft': (context) => NEFTFormPage(),
         '/pages/imps': (context) => ImpsFormPage(),
         '/pages/rtgs': (context) => RtgsFormPage(),
         '/pages/send_money_page': (context) => SendMoneyPage(),
         '/pages/international_transfer_page': (context) =>
             const InternationalTransferPage(),
+        '/pages/add_money_page': (context) => const AddMoneyPage(),
+
         '/pages/profile': (context) => ProfileSection(),
 
         '/pages/screens/settings_screen': (context) => const SettingsScreen(),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'clientcard2.dart'; // 
+import 'clientcard2.dart'; //
 
 const Color primaryRed = Color(0xFF900603);
 
@@ -57,9 +57,9 @@ class _ClientCardState extends State<ClientCard> {
   ];
 
   void handleSettingsAction(String action, String type) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$action — $type')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('$action — $type')));
   }
 
   @override
@@ -73,8 +73,10 @@ class _ClientCardState extends State<ClientCard> {
             children: [
               // 🔴 HEADER
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 20,
+                ),
                 color: primaryRed,
                 width: double.infinity,
                 child: Column(
@@ -91,10 +93,7 @@ class _ClientCardState extends State<ClientCard> {
                     const SizedBox(height: 4),
                     const Text(
                       'Your digital cards, simplified and secure',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Color(0xFFF0F0F0),
-                      ),
+                      style: TextStyle(fontSize: 14, color: Color(0xFFF0F0F0)),
                     ),
                     const SizedBox(height: 20),
                     Align(
@@ -105,11 +104,12 @@ class _ClientCardState extends State<ClientCard> {
                           backgroundColor: primaryRed,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 8),
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
                         ),
                         onPressed: () {
                           Navigator.pushNamed(context, '/applyNewCard');
-                         
                         },
                         child: const Text("+ Apply for New Card"),
                       ),
@@ -136,8 +136,9 @@ class _ClientCardState extends State<ClientCard> {
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final crossAxisCount = constraints.maxWidth > 600 ? 2 : 1;
-                    final cardAspectRatio =
-                        constraints.maxWidth > 600 ? 0.7 : 0.65;
+                    final cardAspectRatio = constraints.maxWidth > 600
+                        ? 0.7
+                        : 0.65;
 
                     return GridView.builder(
                       shrinkWrap: true,
@@ -174,9 +175,7 @@ class _ClientCardState extends State<ClientCard> {
   // 🔹 Single Card Item
   Widget _buildCardItem(Map<String, dynamic> card) {
     return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       elevation: 3,
       child: Container(
         padding: const EdgeInsets.all(16),
@@ -188,8 +187,10 @@ class _ClientCardState extends State<ClientCard> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFD4EDDA),
                     borderRadius: BorderRadius.circular(5),
@@ -231,8 +232,10 @@ class _ClientCardState extends State<ClientCard> {
             const SizedBox(height: 16),
 
             // Card Info
-            const Text("Available Limit",
-                style: TextStyle(color: Colors.grey, fontSize: 12)),
+            const Text(
+              "Available Limit",
+              style: TextStyle(color: Colors.grey, fontSize: 12),
+            ),
             Text(
               card['availableLimit'],
               style: const TextStyle(
@@ -256,14 +259,21 @@ class _ClientCardState extends State<ClientCard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text("Annual Fee",
-                            style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey,
-                                fontWeight: FontWeight.bold)),
-                        Text(card['annualFee'],
-                            style: const TextStyle(
-                                fontSize: 13, fontWeight: FontWeight.bold)),
+                        const Text(
+                          "Annual Fee",
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          card['annualFee'],
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -271,14 +281,21 @@ class _ClientCardState extends State<ClientCard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        const Text("Interest Rate",
-                            style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey,
-                                fontWeight: FontWeight.bold)),
-                        Text(card['interestRate'],
-                            style: const TextStyle(
-                                fontSize: 13, fontWeight: FontWeight.bold)),
+                        const Text(
+                          "Interest Rate",
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          card['interestRate'],
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -288,16 +305,21 @@ class _ClientCardState extends State<ClientCard> {
 
             const SizedBox(height: 12),
 
-            const Text("Key Features",
-                style: TextStyle(
-                    color: Colors.grey,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold)),
+            const Text(
+              "Key Features",
+              style: TextStyle(
+                color: Colors.grey,
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             const SizedBox(height: 4),
-            Text(card['features'],
-                style: const TextStyle(fontSize: 12, height: 1.4),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis),
+            Text(
+              card['features'],
+              style: const TextStyle(fontSize: 12, height: 1.4),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
 
             const SizedBox(height: 16),
 
@@ -314,9 +336,13 @@ class _ClientCardState extends State<ClientCard> {
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                     onPressed: () {},
-                    child: const Text("Manage",
-                        style: TextStyle(
-                            fontSize: 14, fontWeight: FontWeight.bold)),
+                    child: const Text(
+                      "Manage",
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -326,19 +352,25 @@ class _ClientCardState extends State<ClientCard> {
                       handleSettingsAction(value, card['type']),
                   itemBuilder: (context) => const [
                     PopupMenuItem(
-                        value: "Block / Unblock Card",
-                        child: Text("Block / Unblock Card")),
+                      value: "Block / Unblock Card",
+                      child: Text("Block / Unblock Card"),
+                    ),
                     PopupMenuItem(
-                        value: "Set Spending Limit",
-                        child: Text("Set Spending Limit")),
+                      value: "Set Spending Limit",
+                      child: Text("Set Spending Limit"),
+                    ),
                     PopupMenuItem(
-                        value: "Change PIN", child: Text("Change PIN")),
+                      value: "Change PIN",
+                      child: Text("Change PIN"),
+                    ),
                     PopupMenuItem(
-                        value: "Report Lost",
-                        child: Text("Report Lost / Request Replacement")),
+                      value: "Report Lost",
+                      child: Text("Report Lost / Request Replacement"),
+                    ),
                     PopupMenuItem(
-                        value: "View e-Statements",
-                        child: Text("View e-Statements")),
+                      value: "View e-Statements",
+                      child: Text("View e-Statements"),
+                    ),
                   ],
                 ),
               ],
@@ -349,6 +381,3 @@ class _ClientCardState extends State<ClientCard> {
     );
   }
 }
-
-
-
