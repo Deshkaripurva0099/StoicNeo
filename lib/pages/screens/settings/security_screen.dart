@@ -3,6 +3,7 @@ import 'package:neobank/widgets/layout.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import '../../models/settings_models.dart';
+import '../../../widgets/layout.dart'; // Import AppLayout
 
 class SecurityScreen extends StatefulWidget {
   const SecurityScreen({super.key});
