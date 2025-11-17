@@ -13,7 +13,7 @@ class AccountInfoItem {
 }
 
 class AccountInfo extends StatelessWidget {
-  const AccountInfo({Key? key}) : super(key: key);
+  const AccountInfo({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -43,11 +43,7 @@ class AccountInfo extends StatelessWidget {
         value: 'Disabled',
         status: 'danger',
       ),
-      AccountInfoItem(
-        label: 'Email Verified',
-        value: 'Yes',
-        status: 'success',
-      ),
+      AccountInfoItem(label: 'Email Verified', value: 'Yes', status: 'success'),
     ];
 
     return LayoutBuilder(
@@ -170,11 +166,7 @@ class AccountInfo extends StatelessWidget {
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          Icon(
-                            statusIcon,
-                            size: 16,
-                            color: valueColor,
-                          ),
+                          Icon(statusIcon, size: 16, color: valueColor),
                           const SizedBox(width: 6),
                           Text(
                             item.value,
@@ -208,11 +200,7 @@ class AccountInfo extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      statusIcon,
-                      size: 14,
-                      color: valueColor,
-                    ),
+                    Icon(statusIcon, size: 14, color: valueColor),
                     const SizedBox(width: 4),
                     Text(
                       item.value,

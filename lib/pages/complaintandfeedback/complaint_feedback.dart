@@ -192,31 +192,31 @@ class ComplaintFeedbackState extends State<ComplaintFeedback> {
 
   // Hardcoded tickets equivalent from React example
   List<Ticket> get hardcodedTickets => [
-    Ticket(
-      id: 'TKT001234',
-      subject: 'Transaction failed but amount debited',
-      type: 'Complaint',
-      date: DateTime.parse('2025-01-08'),
-      status: TicketStatus.inProgress,
-      priority: TicketPriority.high,
-    ),
-    Ticket(
-      id: 'TKT001235',
-      subject: 'Suggestion for mobile app improvement',
-      type: 'Feedback',
-      date: DateTime.parse('2025-01-05'),
-      status: TicketStatus.resolved,
-      priority: TicketPriority.low,
-    ),
-    Ticket(
-      id: 'TKT001236',
-      subject: 'Card blocked without notification',
-      type: 'Complaint',
-      date: DateTime.parse('2025-01-03'),
-      status: TicketStatus.pending,
-      priority: TicketPriority.medium,
-    ),
-  ];
+        Ticket(
+          id: 'TKT001234',
+          subject: 'Transaction failed but amount debited',
+          type: 'Complaint',
+          date: DateTime.parse('2025-01-08'),
+          status: TicketStatus.inProgress,
+          priority: TicketPriority.high,
+        ),
+        Ticket(
+          id: 'TKT001235',
+          subject: 'Suggestion for mobile app improvement',
+          type: 'Feedback',
+          date: DateTime.parse('2025-01-05'),
+          status: TicketStatus.resolved,
+          priority: TicketPriority.low,
+        ),
+        Ticket(
+          id: 'TKT001236',
+          subject: 'Card blocked without notification',
+          type: 'Complaint',
+          date: DateTime.parse('2025-01-03'),
+          status: TicketStatus.pending,
+          priority: TicketPriority.medium,
+        ),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -679,9 +679,10 @@ class ComplaintFeedbackState extends State<ComplaintFeedback> {
           builder: (context, constraints) {
             int crossAxisCount = 1;
             final width = constraints.maxWidth;
-            if (width > 900)
+            if (width > 900) {
               crossAxisCount = 4;
-            else if (width > 600)
+            } else if (width > 600)
+              // ignore: curly_braces_in_flow_control_structures
               crossAxisCount = 2;
             return GridView.count(
               crossAxisCount: crossAxisCount,
@@ -1164,7 +1165,7 @@ class _ModalOverlayState extends State<ModalOverlay> {
 class LiveChatModal extends StatefulWidget {
   final VoidCallback onClose;
 
-  const LiveChatModal({Key? key, required this.onClose}) : super(key: key);
+  const LiveChatModal({super.key, required this.onClose});
 
   @override
   LiveChatModalState createState() => LiveChatModalState();
@@ -1412,8 +1413,7 @@ class LiveChatModalState extends State<LiveChatModal> {
                       IconButton(
                         icon: const Icon(Icons.send),
                         color: red900603,
-                        onPressed:
-                            (inputController.text.trim().isEmpty &&
+                        onPressed: (inputController.text.trim().isEmpty &&
                                 selectedImagePath == null)
                             ? null
                             : handleSend,
@@ -1567,8 +1567,8 @@ class _ContactButtonsState extends State<ContactButtons> {
             children: [
               CircleAvatar(
                 backgroundColor: red900603,
-                child: const Icon(Icons.message, size: 24, color: whiteColor),
                 radius: 20,
+                child: const Icon(Icons.message, size: 24, color: whiteColor),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -1627,12 +1627,12 @@ class _ContactButtonsState extends State<ContactButtons> {
             children: [
               CircleAvatar(
                 backgroundColor: red900603,
+                radius: 20,
                 child: const Icon(
                   Icons.mail_outline,
                   size: 24,
                   color: whiteColor,
                 ),
-                radius: 20,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -1722,8 +1722,7 @@ class FaqCard extends StatefulWidget {
   final String question;
   final String answer;
 
-  const FaqCard({Key? key, required this.question, required this.answer})
-    : super(key: key);
+  const FaqCard({super.key, required this.question, required this.answer});
 
   @override
   _FaqCardState createState() => _FaqCardState();

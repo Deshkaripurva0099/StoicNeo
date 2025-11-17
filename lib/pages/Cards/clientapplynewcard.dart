@@ -58,52 +58,54 @@ class _ApplyNewCardState extends State<ApplyNewCard> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: primaryRed,
+        foregroundColor: Colors.white,
         title: const Text("Apply New Card"),
         centerTitle: true,
-        automaticallyImplyLeading: false, // custom back button
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () {
-            Navigator.pop(context); // 👈 Go back to previous page
-          },
-        ),
+        automaticallyImplyLeading: false,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Center(
-            child: Container(
-              width: MediaQuery.of(context).size.width > 800
-                  ? 600
-                  : double.infinity,
-              child: Column(
-                children: [
-                  Text(
-                    selectedCard == null
-                        ? "Choose a Card to Apply"
-                        : "Apply for $selectedCard",
-                    style: const TextStyle(
-                      color: primaryRed,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
+        child: GestureDetector(
+          onTap: () {
+            // Text field
+            FocusScope.of(context).unfocus();
+          },
+          behavior: HitTestBehavior.opaque,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Center(
+              child: SizedBox(
+                width: MediaQuery.of(context).size.width > 800
+                    ? 600
+                    : double.infinity,
+                child: Column(
+                  children: [
+                    Text(
+                      selectedCard == null
+                          ? "Choose a Card to Apply"
+                          : "Apply for $selectedCard",
+                      style: const TextStyle(
+                        color: primaryRed,
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
-                  // 🔸 Choose Card Type
-                  if (selectedCard == null)
-                    Wrap(
-                      spacing: 16,
-                      runSpacing: 10,
-                      alignment: WrapAlignment.center,
-                      children: [
-                        _cardButton("Credit Card", primaryRed),
-                        _cardButton("Debit Card", primaryBlue),
-                      ],
-                    )
-                  else
-                    _buildForm(),
-                ],
+                    // 🔸 Choose Card Type
+                    if (selectedCard == null)
+                      Wrap(
+                        spacing: 16,
+                        runSpacing: 10,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          _cardButton("Credit Card", primaryRed),
+                          _cardButton("Debit Card", primaryBlue),
+                        ],
+                      )
+                    else
+                      _buildForm(),
+                  ],
+                ),
               ),
             ),
           ),
@@ -216,8 +218,7 @@ class _ApplyNewCardState extends State<ApplyNewCard> {
             controller: _controllers[name],
             keyboardType: type,
             maxLines: maxLines,
-            validator:
-                validator ??
+            validator: validator ??
                 (v) {
                   if (v == null || v.isEmpty) return "Required";
                   return null;
@@ -241,10 +242,14 @@ class _ApplyNewCardState extends State<ApplyNewCard> {
   List<Widget> _debitFields() {
     return [
       _inputField("Bank Account Number", "accountNumber"),
-      _dropdownField("Account Type", "accountType", [
-        "Savings",
-        "Current",
-      ], "Select Account Type"),
+      _dropdownField(
+          "Account Type",
+          "accountType",
+          [
+            "Savings",
+            "Current",
+          ],
+          "Select Account Type"),
       _inputField("Branch Name", "branch"),
     ];
   }
@@ -253,12 +258,16 @@ class _ApplyNewCardState extends State<ApplyNewCard> {
   List<Widget> _creditFields() {
     return [
       _inputField("Annual Income", "income", type: TextInputType.number),
-      _dropdownField("Employment Type", "employment", [
-        "Salaried",
-        "Self-Employed",
-        "Student",
-        "Retired",
-      ], "Select Type"),
+      _dropdownField(
+          "Employment Type",
+          "employment",
+          [
+            "Salaried",
+            "Self-Employed",
+            "Student",
+            "Retired",
+          ],
+          "Select Type"),
       _inputField("PAN Number", "pan"),
       _inputField("Aadhaar Number (Optional)", "aadhaar"),
       _inputField("CIBIL Score", "cibil", type: TextInputType.number),
@@ -267,10 +276,14 @@ class _ApplyNewCardState extends State<ApplyNewCard> {
         "creditLimit",
         type: TextInputType.number,
       ),
-      _dropdownField("Existing Credit Card Holder?", "existingCard", [
-        "Yes",
-        "No",
-      ], "Select Option"),
+      _dropdownField(
+          "Existing Credit Card Holder?",
+          "existingCard",
+          [
+            "Yes",
+            "No",
+          ],
+          "Select Option"),
     ];
   }
 

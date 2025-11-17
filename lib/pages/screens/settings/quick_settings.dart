@@ -13,7 +13,7 @@ class QuickSettingItem {
 }
 
 class QuickSettings extends StatefulWidget {
-  const QuickSettings({Key? key}) : super(key: key);
+  const QuickSettings({super.key});
 
   @override
   State<QuickSettings> createState() => _QuickSettingsState();
@@ -60,7 +60,7 @@ class _QuickSettingsState extends State<QuickSettings> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isMobile = constraints.maxWidth < 600;
-        
+
         return Container(
           padding: EdgeInsets.all(isMobile ? 15 : 20),
           decoration: BoxDecoration(
@@ -114,7 +114,11 @@ class _QuickSettingsState extends State<QuickSettings> {
     );
   }
 
-  Widget _buildQuickSettingCard(QuickSettingItem item, int index, bool isMobile) {
+  Widget _buildQuickSettingCard(
+    QuickSettingItem item,
+    int index,
+    bool isMobile,
+  ) {
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 12 : 15,

@@ -158,8 +158,8 @@ class InvestmentPage extends StatelessWidget {
     int columnCount = isMobile
         ? 1
         : isTablet
-        ? 2
-        : 3;
+            ? 2
+            : 3;
     return AppLayout(
       child: SingleChildScrollView(
         child: Column(
@@ -350,7 +350,7 @@ class InvestmentPage extends StatelessWidget {
                       builder: (context, constraints) {
                         double itemWidth =
                             (constraints.maxWidth - (columnCount - 1) * 10) /
-                            columnCount;
+                                columnCount;
                         return Wrap(
                           spacing: 10,
                           runSpacing: 12,

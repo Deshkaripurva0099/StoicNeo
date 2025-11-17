@@ -1,4 +1,4 @@
-import 'dart:io'; 
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:signature/signature.dart';
 import 'package:camera_camera/camera_camera.dart';
@@ -24,12 +24,19 @@ class _UpdateKYCState extends State<UpdateKYC> {
   int captchaNum1 = 0;
   int captchaNum2 = 0;
 
-  final SignatureController _sigController = SignatureController(penStrokeWidth: 2, penColor: Colors.black);
+  final SignatureController _sigController = SignatureController(
+    penStrokeWidth: 2,
+    penColor: Colors.black,
+  );
 
   @override
   void initState() {
     super.initState();
     _generateCaptcha();
+  }
+
+  void _hideKeyboard() {
+    FocusScope.of(context).unfocus();
   }
 
   void _generateCaptcha() {
@@ -51,6 +58,7 @@ class _UpdateKYCState extends State<UpdateKYC> {
   }
 
   void handleStep1Submit() {
+    _hideKeyboard(); // Hide keyboard before submission
     if (getSelectedValue().isEmpty) {
       setState(() => error = "Please enter a value.");
       return;
@@ -70,6 +78,7 @@ class _UpdateKYCState extends State<UpdateKYC> {
   }
 
   void handleStep2Submit() {
+    _hideKeyboard(); // Hide keyboard before submission
     if (otp != "123456") {
       setState(() => error = "Incorrect OTP.");
       return;
@@ -81,6 +90,7 @@ class _UpdateKYCState extends State<UpdateKYC> {
   }
 
   void handleFinalSubmit() async {
+    _hideKeyboard(); // Hide keyboard before submission
     if (photoPath == null) {
       setState(() => error = "Please capture a photo.");
       return;
@@ -96,6 +106,7 @@ class _UpdateKYCState extends State<UpdateKYC> {
   }
 
   void resetForm() {
+    _hideKeyboard(); // Hide keyboard before reset
     setState(() {
       step = 1;
       choice = "customerId";
@@ -113,6 +124,7 @@ class _UpdateKYCState extends State<UpdateKYC> {
   }
 
   Future<void> capturePhoto() async {
+    _hideKeyboard(); // Hide keyboard before camera
     await Navigator.push(
       context,
       MaterialPageRoute(
@@ -128,74 +140,88 @@ class _UpdateKYCState extends State<UpdateKYC> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Center(
-        child: Container(
-          width: 900,
-          height: 600,
-          margin: const EdgeInsets.all(20),
-          decoration: BoxDecoration( 
-            borderRadius: BorderRadius.circular(15),
-            boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 10)],
-            color: Colors.white,
-          ),
-          child: Row(
-            children: [
-              // 🔴 Left Branding
-              Expanded(
-                flex: 4,
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF900603),
-                    borderRadius: BorderRadius.horizontal(left: Radius.circular(15)),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        height: 100,
-                        width: 100,
-                        child: Image.asset(
-                          'assets/images/neobank-white.png',
-                          fit: BoxFit.contain,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Icon(
-                              Icons.account_balance, 
-                              color: Colors.white,
-                              size: 40
-                            );
-                          },
-                        ),
+    return GestureDetector(
+      onTap: _hideKeyboard,
+      behavior: HitTestBehavior.opaque,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: Center(
+          child: Container(
+            width: 900,
+            height: 600,
+            margin: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(15),
+              boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 10)],
+              color: Colors.white,
+            ),
+            child: Row(
+              children: [
+                // 🔴 Left Branding
+                Expanded(
+                  flex: 4,
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF900603),
+                      borderRadius: BorderRadius.horizontal(
+                        left: Radius.circular(15),
                       ),
-                      const SizedBox(height: 15),
-                      const Text("Neo Bank KYC",
-                      textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Colors.white)),
-                      const SizedBox(height: 8),
-                      const Text("Securely complete your account verification",
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          height: 100,
+                          width: 100,
+                          child: Image.asset(
+                            'assets/neobank-white.png',
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Icon(
+                                Icons.account_balance,
+                                color: Colors.white,
+                                size: 40,
+                              );
+                            },
+                          ),
+                        ),
+                        const SizedBox(height: 15),
+                        const Text(
+                          "Neo Bank KYC",
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 14, color: Colors.white70)),
-                    ],
+                          style: TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          "Securely complete your account verification",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 14, color: Colors.white70),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
 
-              // ⚪ Right Form
-              Expanded(
-                flex: 6,
-                child: Padding(
-                  padding: const EdgeInsets.all(30.0),
-                  child: success
-                      ? _buildSuccess()
-                      : step == 1
-                          ? _buildStep1()
-                          : step == 2
-                              ? _buildStep2()
-                              : _buildStep3(),
+                // ⚪ Right Form
+                Expanded(
+                  flex: 6,
+                  child: Padding(
+                    padding: const EdgeInsets.all(30.0),
+                    child: success
+                        ? _buildSuccess()
+                        : step == 1
+                        ? _buildStep1()
+                        : step == 2
+                        ? _buildStep2()
+                        : _buildStep3(),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -211,17 +237,29 @@ class _UpdateKYCState extends State<UpdateKYC> {
           Align(
             alignment: Alignment.topRight,
             child: OutlinedButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () {
+                _hideKeyboard(); // Hide keyboard before navigation
+                Navigator.pop(context);
+              },
               style: OutlinedButton.styleFrom(
                 side: const BorderSide(color: Color(0xFF900603), width: 2),
               ),
-              child: const Text("← Back", style: TextStyle(color: Color(0xFF900603))),
+              child: const Text(
+                "← Back",
+                style: TextStyle(color: Color(0xFF900603)),
+              ),
             ),
           ),
-          const Text("KYC Verification",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF900603))),
+          const Text(
+            "KYC Verification",
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF900603),
+            ),
+          ),
           const SizedBox(height: 20),
-          
+
           // Radio Options
           for (var type in ["customerId", "panNumber", "accountNumber"])
             RadioListTile(
@@ -230,21 +268,26 @@ class _UpdateKYCState extends State<UpdateKYC> {
                 type == "customerId"
                     ? "Customer ID"
                     : type == "panNumber"
-                        ? "PAN Number"
-                        : "Account Number",
+                    ? "PAN Number"
+                    : "Account Number",
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               value: type,
               groupValue: choice,
               onChanged: (val) => setState(() => choice = val!),
             ),
-          
+
           const SizedBox(height: 10),
-          
+
           // Input Field
           TextField(
             decoration: InputDecoration(
-              hintText: "Enter your ${choice == "customerId" ? "Customer ID" : choice == "panNumber" ? "PAN Number" : "Account Number"}",
+              hintText:
+                  "Enter your ${choice == "customerId"
+                      ? "Customer ID"
+                      : choice == "panNumber"
+                      ? "PAN Number"
+                      : "Account Number"}",
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide: const BorderSide(color: Colors.grey, width: 1.0),
@@ -255,12 +298,19 @@ class _UpdateKYCState extends State<UpdateKYC> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFF900603), width: 2.0),
+                borderSide: const BorderSide(
+                  color: Color(0xFF900603),
+                  width: 2.0,
+                ),
               ),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 14,
+              ),
               filled: true,
               fillColor: Colors.grey[50],
             ),
+            textInputAction: TextInputAction.next,
             onChanged: (val) {
               setState(() {
                 if (choice == "customerId") customerId = val;
@@ -269,14 +319,16 @@ class _UpdateKYCState extends State<UpdateKYC> {
               });
             },
           ),
-          
+
           const SizedBox(height: 20),
-          
+
           // Captcha Section
-          Text("What is the value of $captchaNum1 × $captchaNum2?",
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(
+            "What is the value of $captchaNum1 × $captchaNum2?",
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 8),
-          
+
           // Captcha Input Field
           TextField(
             decoration: InputDecoration(
@@ -291,34 +343,51 @@ class _UpdateKYCState extends State<UpdateKYC> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFF900603), width: 2.0),
+                borderSide: const BorderSide(
+                  color: Color(0xFF900603),
+                  width: 2.0,
+                ),
               ),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 14,
+              ),
               filled: true,
               fillColor: Colors.grey[50],
             ),
+            textInputAction: TextInputAction.done,
+            keyboardType: TextInputType.number,
             onChanged: (val) => verificationAnswer = val,
           ),
-          
+
           if (error.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 15),
-              child: Text(error, style: const TextStyle(color: Colors.red, fontSize: 14)),
+              child: Text(
+                error,
+                style: const TextStyle(color: Colors.red, fontSize: 14),
+              ),
             ),
-          
+
           const SizedBox(height: 20),
-          
+
           // Verify Button
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF900603),
+                foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 15),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
               onPressed: handleStep1Submit,
-              child: const Text("Verify & Send OTP", style: TextStyle(fontSize: 16)),
+              child: const Text(
+                "Verify & Send OTP",
+                style: TextStyle(fontSize: 16),
+              ),
             ),
           ),
         ],
@@ -332,10 +401,16 @@ class _UpdateKYCState extends State<UpdateKYC> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Enter OTP",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF900603))),
+          const Text(
+            "Enter OTP",
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF900603),
+            ),
+          ),
           const SizedBox(height: 15),
-          
+
           // OTP Input Field
           TextField(
             decoration: InputDecoration(
@@ -350,17 +425,25 @@ class _UpdateKYCState extends State<UpdateKYC> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFF900603), width: 2.0),
+                borderSide: const BorderSide(
+                  color: Color(0xFF900603),
+                  width: 2.0,
+                ),
               ),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 14,
+              ),
               filled: true,
               fillColor: Colors.grey[50],
             ),
+            textInputAction: TextInputAction.done,
+            keyboardType: TextInputType.number,
             onChanged: (val) => otp = val,
           ),
-          
+
           const SizedBox(height: 20),
-          
+
           // Buttons Row - NEAT AND CLEAN
           Row(
             children: [
@@ -376,12 +459,15 @@ class _UpdateKYCState extends State<UpdateKYC> {
                     ),
                   ),
                   child: TextButton(
-                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text("OTP resent: 123456"),
-                        duration: Duration(seconds: 2),
-                      ),
-                    ),
+                    onPressed: () {
+                      _hideKeyboard(); // Hide keyboard before action
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text("OTP resent: 123456"),
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                    },
                     style: TextButton.styleFrom(
                       foregroundColor: const Color(0xFF900603),
                       shape: RoundedRectangleBorder(
@@ -398,19 +484,16 @@ class _UpdateKYCState extends State<UpdateKYC> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(width: 12),
-              
+
               // Cancel Button
               Expanded(
                 child: Container(
                   height: 45,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: Colors.grey.shade400,
-                      width: 1.5,
-                    ),
+                    border: Border.all(color: Colors.grey.shade400, width: 1.5),
                   ),
                   child: TextButton(
                     onPressed: resetForm,
@@ -432,32 +515,35 @@ class _UpdateKYCState extends State<UpdateKYC> {
               ),
             ],
           ),
-          
+
           if (error.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 15),
               child: Text(
-                error, 
+                error,
                 style: const TextStyle(color: Colors.red, fontSize: 14),
                 textAlign: TextAlign.center,
               ),
             ),
-          
+
           const SizedBox(height: 25),
-          
+
           // Verify OTP Button
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF900603),
+                foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 15),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 elevation: 0,
               ),
               onPressed: handleStep2Submit,
               child: const Text(
-                "Verify OTP", 
+                "Verify OTP",
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
             ),
@@ -473,13 +559,22 @@ class _UpdateKYCState extends State<UpdateKYC> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Capture Photo & Signature",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF900603))),
+          const Text(
+            "Capture Photo & Signature",
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF900603),
+            ),
+          ),
           const SizedBox(height: 20),
-          
-          const Text("Take Photo", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+
+          const Text(
+            "Take Photo",
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 10),
-          
+
           photoPath == null
               ? SizedBox(
                   width: double.infinity,
@@ -497,7 +592,10 @@ class _UpdateKYCState extends State<UpdateKYC> {
                       icon: const Icon(Icons.camera_alt, size: 20),
                       label: const Text(
                         "Capture Photo",
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       style: TextButton.styleFrom(
                         foregroundColor: Colors.grey.shade700,
@@ -511,18 +609,21 @@ class _UpdateKYCState extends State<UpdateKYC> {
               : ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: Image.file(
-                    File(photoPath!), 
+                    File(photoPath!),
                     width: double.infinity,
                     height: 200,
                     fit: BoxFit.cover,
                   ),
                 ),
-          
+
           const SizedBox(height: 25),
-          
-          const Text("Draw Signature", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+
+          const Text(
+            "Draw Signature",
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 10),
-          
+
           Container(
             decoration: BoxDecoration(
               border: Border.all(color: Colors.grey.shade400, width: 1.0),
@@ -531,24 +632,27 @@ class _UpdateKYCState extends State<UpdateKYC> {
             ),
             height: 120,
             width: double.infinity,
-            child: Signature(controller: _sigController, backgroundColor: const Color.fromRGBO(250, 250, 250, 1)),
+            child: Signature(
+              controller: _sigController,
+              backgroundColor: const Color.fromRGBO(250, 250, 250, 1),
+            ),
           ),
-          
+
           const SizedBox(height: 10),
-          
+
           SizedBox(
             width: double.infinity,
             child: Container(
               height: 45,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: Colors.grey.shade400,
-                  width: 1.5,
-                ),
+                border: Border.all(color: Colors.grey.shade400, width: 1.5),
               ),
               child: TextButton(
-                onPressed: () => _sigController.clear(),
+                onPressed: () {
+                  _hideKeyboard(); // Hide keyboard before action
+                  _sigController.clear();
+                },
                 style: TextButton.styleFrom(
                   foregroundColor: Colors.grey.shade700,
                   shape: RoundedRectangleBorder(
@@ -562,27 +666,32 @@ class _UpdateKYCState extends State<UpdateKYC> {
               ),
             ),
           ),
-          
+
           if (error.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 15),
-              child: Text(error, style: const TextStyle(color: Colors.red, fontSize: 14)),
+              child: Text(
+                error,
+                style: const TextStyle(color: Colors.red, fontSize: 14),
+              ),
             ),
-          
+
           const SizedBox(height: 25),
-          
+
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.orange,
                 padding: const EdgeInsets.symmetric(vertical: 15),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 elevation: 0,
               ),
               onPressed: handleFinalSubmit,
               child: const Text(
-                "Submit KYC", 
+                "Submit KYC",
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
             ),
@@ -600,21 +709,26 @@ class _UpdateKYCState extends State<UpdateKYC> {
         children: [
           const Icon(Icons.check_circle, color: Colors.green, size: 80),
           const SizedBox(height: 15),
-          const Text("KYC Completed Successfully!",
-              style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold, fontSize: 20)),
+          const Text(
+            "KYC Completed Successfully!",
+            style: TextStyle(
+              color: Colors.green,
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
+            ),
+          ),
           const SizedBox(height: 10),
-          const Text("Your KYC verification has been completed successfully.",
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey, fontSize: 14)),
+          const Text(
+            "Your KYC verification has been completed successfully.",
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.grey, fontSize: 14),
+          ),
           const SizedBox(height: 25),
           Container(
             height: 45,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color: Colors.grey.shade400,
-                width: 1.5,
-              ),
+              border: Border.all(color: Colors.grey.shade400, width: 1.5),
             ),
             child: TextButton(
               onPressed: resetForm,

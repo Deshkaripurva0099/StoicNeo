@@ -44,6 +44,10 @@ class _AccountClosureState extends State<AccountClosure> {
 
   final List<String> accountTypes = ["Savings", "Current", "Salary", "Joint"];
 
+  void _hideKeyboard() {
+    FocusScope.of(context).unfocus();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -53,14 +57,17 @@ class _AccountClosureState extends State<AccountClosure> {
   }
 
   void nextStep() {
+    _hideKeyboard(); // Hide keyboard before moving to next step
     if (currentStep < 4) setState(() => currentStep++);
   }
 
   void prevStep() {
+    _hideKeyboard(); // Hide keyboard before moving to previous step
     if (currentStep > 1) setState(() => currentStep--);
   }
 
   void handleSubmit() {
+    _hideKeyboard(); // Hide keyboard before submission
     setState(() => isSubmitted = true);
   }
 
@@ -82,29 +89,32 @@ class _AccountClosureState extends State<AccountClosure> {
 
   @override
   Widget build(BuildContext context) {
-    // ✅ Wrap Scaffold inside AppLayout to show Topbar + Sidebar
-    return AppLayout(
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF9F4F0),
-        body: SafeArea(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Container(
-                constraints: const BoxConstraints(maxWidth: 1000),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(15),
-                  boxShadow: [
-                    BoxShadow(
+    // Wrap Scaffold inside AppLayout to show Topbar + Sidebar
+    return GestureDetector(
+      onTap: _hideKeyboard,
+      behavior: HitTestBehavior.opaque,
+      child: AppLayout(
+        child: Scaffold(
+          backgroundColor: const Color(0xFFF9F4F0),
+          body: SafeArea(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Container(
+                  constraints: const BoxConstraints(maxWidth: 1000),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                    boxShadow: [
+                      BoxShadow(
                         color: Colors.black.withOpacity(0.1),
                         blurRadius: 20,
-                        offset: const Offset(0, 8))
-                  ],
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: isSubmitted ? _buildSubmittedPage() : _buildFormPage(),
                 ),
-                child: isSubmitted
-                    ? _buildSubmittedPage()
-                    : _buildFormPage(),
               ),
             ),
           ),
@@ -140,7 +150,7 @@ class _AccountClosureState extends State<AccountClosure> {
               "Request ID: AC${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}",
               "Account Number: ****${_getLastFourDigits(formData['accountNumber'])}",
               "Processing Time: 7–10 business days",
-              "Status: Under Review"
+              "Status: Under Review",
             ],
             bg: const Color(0xFFFEE2E2),
             color: const Color(0xFFB91C1C),
@@ -149,7 +159,7 @@ class _AccountClosureState extends State<AccountClosure> {
           _infoBox(
             "Important:",
             [
-              "Please ensure all pending transactions are completed and maintain minimum balance until closure is confirmed."
+              "Please ensure all pending transactions are completed and maintain minimum balance until closure is confirmed.",
             ],
             bg: const Color(0xFFFEF3C7),
             color: const Color(0xFF78350F),
@@ -171,35 +181,46 @@ class _AccountClosureState extends State<AccountClosure> {
                 child: const Text("New Request"),
               ),
             ],
-          )
+          ),
         ],
       ),
     );
   }
 
-  Widget _infoBox(String title, List<String> lines,
-      {Color bg = Colors.white, Color color = Colors.black}) {
+  Widget _infoBox(
+    String title,
+    List<String> lines, {
+    Color bg = Colors.white,
+    Color color = Colors.black,
+  }) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.symmetric(vertical: 4),
-      decoration:
-          BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title,
-                style: TextStyle(
-                    fontWeight: FontWeight.bold, color: color, fontSize: 15)),
-            const SizedBox(height: 8),
-            ...lines
-                .map((e) => Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Text(e,
-                          style: TextStyle(color: color, fontSize: 13)),
-                    ))
-                .toList()
-          ]),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: color,
+              fontSize: 15,
+            ),
+          ),
+          const SizedBox(height: 8),
+          ...lines.map(
+            (e) => Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(e, style: TextStyle(color: color, fontSize: 13)),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -214,21 +235,25 @@ class _AccountClosureState extends State<AccountClosure> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Image.asset(
-                'assets/images/neobank-white.png',
+                'assets/neobank-white.png',
                 height: 55,
                 fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) {
-                  return const Icon(Icons.account_balance,
-                      size: 36, color: Colors.white);
+                  return const Icon(
+                    Icons.account_balance,
+                    size: 36,
+                    color: Colors.white,
+                  );
                 },
               ),
               const SizedBox(height: 6),
               const Text(
                 "Neo Bank Account Closure",
                 style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white),
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
@@ -263,86 +288,88 @@ class _AccountClosureState extends State<AccountClosure> {
       ],
     );
   }
-  
+
   // 🔹 Stepper UI
   Widget _buildStepper() {
     final steps = [
       "Account Details",
-      "Personal Info", 
+      "Personal Info",
       "Closure Details",
-      "Review"
+      "Review",
     ];
 
-    
-     return Column(
-    children: [
-      // 🔹 Step circles with lines
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: List.generate(steps.length, (index) {
-          final stepNum = index + 1;
-          final isActive = currentStep >= stepNum;
-          final isCompleted = currentStep > stepNum;
+    return Column(
+      children: [
+        // 🔹 Step circles with lines
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: List.generate(steps.length, (index) {
+            final stepNum = index + 1;
+            final isActive = currentStep >= stepNum;
+            final isCompleted = currentStep > stepNum;
 
-          return Expanded(
-            child: Column(
-              children: [
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // Connector line (left)
-                    if (index != 0)
-                      Positioned(
-                        left: 0,
-                        right: MediaQuery.of(context).size.width * 0.05,
-                        child: Container(
-                          height: 3,
-                          color: isCompleted ? primaryRed : Colors.grey[300],
+            return Expanded(
+              child: Column(
+                children: [
+                  Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // Connector line (left)
+                      if (index != 0)
+                        Positioned(
+                          left: 0,
+                          right: MediaQuery.of(context).size.width * 0.05,
+                          child: Container(
+                            height: 3,
+                            color: isCompleted ? primaryRed : Colors.grey[300],
+                          ),
                         ),
-                      ),
-                    // Step Circle
-                    Container(
-                      width: 34,
-                      height: 34,
-                      decoration: BoxDecoration(
-                        color: isActive ? primaryRed : Colors.white,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: isActive ? primaryRed : Colors.grey.shade400,
-                          width: 2,
+                      // Step Circle
+                      Container(
+                        width: 34,
+                        height: 34,
+                        decoration: BoxDecoration(
+                          color: isActive ? primaryRed : Colors.white,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: isActive ? primaryRed : Colors.grey.shade400,
+                            width: 2,
+                          ),
                         ),
-                      ),
-                      child: Center(
-                        child: Text(
-                          "$stepNum",
-                          style: TextStyle(
-                            color: isActive ? Colors.white : Colors.grey.shade600,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
+                        child: Center(
+                          child: Text(
+                            "$stepNum",
+                            style: TextStyle(
+                              color: isActive
+                                  ? Colors.white
+                                  : Colors.grey.shade600,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  steps[index],
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: isActive ? primaryRed : Colors.grey,
+                    ],
                   ),
-                ),
-              ],
-            ),
-          );
-        }),
-      ),
-    ],
-  );
-}
+                  const SizedBox(height: 8),
+                  Text(
+                    steps[index],
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: isActive ? primaryRed : Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
+        ),
+      ],
+    );
+  }
+
   // 🧾 Step Content
   Widget _buildStepContent() {
     switch (currentStep) {
@@ -361,30 +388,29 @@ class _AccountClosureState extends State<AccountClosure> {
 
   // 🏦 Step 1
   Widget _accountInfoStep() {
-    return _formCard(
-      "Account Information",
-      [
-        const SizedBox(height: 8),
-        _inputDropdown("Account Type", "accountType", accountTypes),
-        const SizedBox(height: 20),
-        _inputField("Account Number", "accountNumber"),
-        const SizedBox(height: 20),
-        _inputField("Confirm Account Number", "confirmAccountNumber"),
-        if (formData["confirmAccountNumber"].isNotEmpty &&
-            formData["accountNumber"] != formData["confirmAccountNumber"])
-          Padding(
-            padding: const EdgeInsets.only(top: 12),
-            child: const Text("⚠ Account numbers do not match",
-                style: TextStyle(color: Colors.red, fontSize: 13)),
+    return _formCard("Account Information", [
+      const SizedBox(height: 8),
+      _inputDropdown("Account Type", "accountType", accountTypes),
+      const SizedBox(height: 20),
+      _inputField("Account Number", "accountNumber"),
+      const SizedBox(height: 20),
+      _inputField("Confirm Account Number", "confirmAccountNumber"),
+      if (formData["confirmAccountNumber"].isNotEmpty &&
+          formData["accountNumber"] != formData["confirmAccountNumber"])
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: const Text(
+            "⚠ Account numbers do not match",
+            style: TextStyle(color: Colors.red, fontSize: 13),
           ),
-        const SizedBox(height: 20),
-        _alertBox(
-          "Security Notice: Ensure you're on our official website. Never share PIN/OTP here.",
-          bg: const Color(0xFFFEE2E2),
-          color: const Color(0xFFB91C1C),
         ),
-      ],
-    );
+      const SizedBox(height: 20),
+      _alertBox(
+        "Security Notice: Ensure you're on our official website. Never share PIN/OTP here.",
+        bg: const Color(0xFFFEE2E2),
+        color: const Color(0xFFB91C1C),
+      ),
+    ]);
   }
 
   // 👤 Step 2
@@ -393,7 +419,11 @@ class _AccountClosureState extends State<AccountClosure> {
       const SizedBox(height: 8),
       _inputField("Full Name", "fullName"),
       const SizedBox(height: 20),
-      _inputField("Mobile Number", "mobileNumber", keyboard: TextInputType.phone),
+      _inputField(
+        "Mobile Number",
+        "mobileNumber",
+        keyboard: TextInputType.phone,
+      ),
       const SizedBox(height: 20),
       _inputField("Email", "email", keyboard: TextInputType.emailAddress),
       const SizedBox(height: 20),
@@ -403,7 +433,7 @@ class _AccountClosureState extends State<AccountClosure> {
         "All information must match bank records. Verification may be required.",
         bg: const Color(0xFFDBEAFE),
         color: const Color(0xFF1E40AF),
-      )
+      ),
     ]);
   }
 
@@ -411,8 +441,10 @@ class _AccountClosureState extends State<AccountClosure> {
   Widget _closureDetailsStep() {
     return _formCard("Closure Details", [
       const SizedBox(height: 8),
-      _inputDropdown("Reason for Account Closure", "closureReason", 
-          ["Select Reason", ...closureReasons]),
+      _inputDropdown("Reason for Account Closure", "closureReason", [
+        "Select Reason",
+        ...closureReasons,
+      ]),
       if (formData["closureReason"] == "Other")
         Column(
           children: [
@@ -421,8 +453,10 @@ class _AccountClosureState extends State<AccountClosure> {
           ],
         ),
       const SizedBox(height: 20),
-      const Text("Balance Transfer Details",
-          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+      const Text(
+        "Balance Transfer Details",
+        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+      ),
       const SizedBox(height: 16),
       _inputField("Transfer to Account Number", "transferAccount"),
       const SizedBox(height: 20),
@@ -463,7 +497,7 @@ class _AccountClosureState extends State<AccountClosure> {
           style: TextStyle(fontSize: 14),
         ),
         contentPadding: EdgeInsets.zero,
-      )
+      ),
     ]);
   }
 
@@ -472,20 +506,25 @@ class _AccountClosureState extends State<AccountClosure> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-          color: Colors.grey.shade100,
-          borderRadius: BorderRadius.circular(12)),
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
-            const SizedBox(height: 10),
-            ...items
-                .map((e) => Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Text(e, style: const TextStyle(fontSize: 14)),
-                    ))
-                .toList()
-          ]),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+          ),
+          const SizedBox(height: 10),
+          ...items.map(
+            (e) => Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(e, style: const TextStyle(fontSize: 14)),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -496,23 +535,27 @@ class _AccountClosureState extends State<AccountClosure> {
       padding: const EdgeInsets.all(20),
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 12,
-                offset: const Offset(0, 6))
-          ]),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
       child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title,
-                style: const TextStyle(
-                    fontWeight: FontWeight.w600, fontSize: 18)),
-            const SizedBox(height: 16),
-            ...children
-          ]),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+          ),
+          const SizedBox(height: 16),
+          ...children,
+        ],
+      ),
     );
   }
 
@@ -520,77 +563,103 @@ class _AccountClosureState extends State<AccountClosure> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration:
-          BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Text(text, style: TextStyle(color: color, fontSize: 13)),
     );
   }
 
-  Widget _inputField(String label, String key,
-      {bool isTextArea = false,
-      bool isDate = false,
-      TextInputType? keyboard}) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
-      const SizedBox(height: 8),
-      if (isTextArea)
-        TextField(
-          controller: TextEditingController(text: formData[key]),
-          onChanged: (v) => formData[key] = v,
-          maxLines: 3,
-          decoration: _inputDecoration(),
-        )
-      else if (isDate)
-        TextField(
-          controller: TextEditingController(text: formData[key]),
-          readOnly: true,
-          onTap: () async {
-            DateTime? picked = await showDatePicker(
-              context: context,
-              initialDate: DateTime(2000),
-              firstDate: DateTime(1950),
-              lastDate: DateTime.now(),
-            );
-            if (picked != null) {
-              setState(() => formData[key] =
-                  "${picked.year}-${picked.month}-${picked.day}");
-            }
-          },
-          decoration: _inputDecoration(),
-        )
-      else
-        TextField(
-          controller: TextEditingController(text: formData[key]),
-          onChanged: (v) => formData[key] = v,
-          keyboardType: keyboard,
-          decoration: _inputDecoration(),
+  Widget _inputField(
+    String label,
+    String key, {
+    bool isTextArea = false,
+    bool isDate = false,
+    TextInputType? keyboard,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
         ),
-    ]);
+        const SizedBox(height: 8),
+        if (isTextArea)
+          TextField(
+            controller: TextEditingController(text: formData[key]),
+            onChanged: (v) => formData[key] = v,
+            maxLines: 3,
+            textInputAction: TextInputAction.done,
+            decoration: _inputDecoration(),
+          )
+        else if (isDate)
+          TextField(
+            controller: TextEditingController(text: formData[key]),
+            readOnly: true,
+            onTap: () async {
+              _hideKeyboard(); // Hide keyboard before showing date picker
+              DateTime? picked = await showDatePicker(
+                context: context,
+                initialDate: DateTime(2000),
+                firstDate: DateTime(1950),
+                lastDate: DateTime.now(),
+              );
+              if (picked != null) {
+                setState(
+                  () => formData[key] =
+                      "${picked.year}-${picked.month}-${picked.day}",
+                );
+              }
+            },
+            decoration: _inputDecoration(),
+          )
+        else
+          TextField(
+            controller: TextEditingController(text: formData[key]),
+            onChanged: (v) => formData[key] = v,
+            keyboardType: keyboard,
+            textInputAction: TextInputAction.next,
+            decoration: _inputDecoration(),
+          ),
+      ],
+    );
   }
 
   Widget _inputDropdown(String label, String key, List<String> items) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
-      const SizedBox(height: 8),
-      DropdownButtonFormField<String>(
-        value: formData[key].isEmpty ? null : formData[key],
-        onChanged: (v) => setState(() => formData[key] = v!),
-        decoration: _inputDecoration(),
-        hint: const Text("Select"),
-        items: items.map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
-      ),
-    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<String>(
+          value: formData[key].isEmpty ? null : formData[key],
+          onChanged: (v) => setState(() => formData[key] = v!),
+          decoration: _inputDecoration(),
+          hint: const Text("Select"),
+          items: items
+              .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+              .toList(),
+        ),
+      ],
+    );
   }
 
   InputDecoration _inputDecoration() {
     return InputDecoration(
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      border:
-          OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: Colors.grey)),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: Colors.grey),
+      ),
       focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: primaryRed, width: 2)),
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: primaryRed, width: 2),
+      ),
     );
   }
 
@@ -604,6 +673,7 @@ class _AccountClosureState extends State<AccountClosure> {
             Expanded(
               child: OutlinedButton(
                 onPressed: () {
+                  _hideKeyboard(); // Hide keyboard before navigation
                   if (currentStep == 1) {
                     Navigator.pop(context);
                   } else {
@@ -613,7 +683,9 @@ class _AccountClosureState extends State<AccountClosure> {
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   side: const BorderSide(color: primaryRed),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
                 child: const Text("Back", style: TextStyle(fontSize: 15)),
               ),
@@ -624,7 +696,9 @@ class _AccountClosureState extends State<AccountClosure> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: primaryRed,
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
                 onPressed: (currentStep == 4)
                     ? (formData["acknowledgment"] == true ? handleSubmit : null)
@@ -634,7 +708,7 @@ class _AccountClosureState extends State<AccountClosure> {
                         ? nextStep
                         : null,
                 child: Text(
-                  currentStep < 4 ? "Next Step →" : " Submit Request", 
+                  currentStep < 4 ? "Next Step →" : " Submit Request",
                   style: const TextStyle(color: Colors.white, fontSize: 15),
                 ),
               ),

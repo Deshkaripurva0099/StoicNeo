@@ -27,7 +27,7 @@ class _AppLayoutState extends State<AppLayout> {
         children: [
           DrawerHeader(
             decoration: const BoxDecoration(color: Colors.white),
-            child: Center(child: Image.asset('assets/logo.png', height: 140)),
+            child: Image.asset('assets/purva.png', height: 140),
           ),
           // UserAccountsDrawerHeader(
           //   decoration: const BoxDecoration(color: Color(0xFF900603)),
@@ -49,7 +49,7 @@ class _AppLayoutState extends State<AppLayout> {
           //   ),
           // ),
           ListTile(
-            leading: const Icon(Icons.dashboard, color: Color(0xFF900603)),
+            leading: Icon(Icons.dashboard, color: Color(0xFF900603)),
             title: const Text('DashBoard'),
             onTap: () {
               Navigator.pop(context);
@@ -144,3 +144,161 @@ class _AppLayoutState extends State<AppLayout> {
     );
   }
 }
+
+// import 'package:flutter/material.dart';
+// import 'package:lucide_icons/lucide_icons.dart';
+// import 'topbar.dart';
+
+// class AppLayout extends StatefulWidget {
+//   final Widget child;
+//   const AppLayout({super.key, required this.child});
+
+//   @override
+//   State<AppLayout> createState() => _AppLayoutState();
+// }
+
+// class _AppLayoutState extends State<AppLayout> {
+//   final Color primaryColor = const Color(0xFF900603);
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       drawer: _buildDrawer(),
+//       appBar: NavbarTop(),
+//       backgroundColor: Colors.grey.shade100,
+//       body: Column(children: [Expanded(child: widget.child)]),
+//     );
+//   }
+
+//   Widget _buildDrawer() {
+//     return Drawer(
+//       child: ListView(
+//         padding: EdgeInsets.zero,
+//         children: [
+//           DrawerHeader(
+//             decoration: const BoxDecoration(color: Colors.white),
+//             child: Image.asset('assets/purva.png', height: 140),
+//           ),
+//           // Dashboard
+//           ListTile(
+//             leading: const Icon(LucideIcons.layoutDashboard,
+//                 color: Color(0xFF900603)),
+//             title: const Text('Dashboard'),
+//             onTap: () {
+//               Navigator.pop(context);
+//               Navigator.pushNamed(context, '/pages/dashboard');
+//             },
+//           ),
+
+//           // My Account
+//           ListTile(
+//             leading: const Icon(LucideIcons.user, color: Color(0xFF900603)),
+//             title: const Text('My Account'),
+//             onTap: () {
+//               Navigator.pop(context);
+//               Navigator.pushNamed(context, '/myAccount');
+//             },
+//           ),
+
+//           // Deposit
+//           ListTile(
+//             leading: const Icon(LucideIcons.wallet, color: Color(0xFF900603)),
+//             title: const Text('Deposit'),
+//             onTap: () {
+//               Navigator.pop(context);
+//               Navigator.pushNamed(context, '/deposit');
+//             },
+//           ),
+
+//           // Loan
+//           ListTile(
+//             leading:
+//                 const Icon(LucideIcons.dollarSign, color: Color(0xFF900603)),
+//             title: const Text('Loan'),
+//             onTap: () {
+//               Navigator.pop(context);
+//               Navigator.pushNamed(context, '/loan_cards');
+//             },
+//           ),
+
+//           // Money Transfer
+//           ListTile(
+//             leading: const Icon(LucideIcons.arrowLeftRight,
+//                 color: Color(0xFF900603)),
+//             title: const Text('Money Transfer'),
+//             onTap: () {
+//               Navigator.pop(context);
+//               Navigator.pushNamed(context, '/pages/money_transfer_page');
+//             },
+//           ),
+
+//           // Investment
+//           ListTile(
+//             leading:
+//                 const Icon(LucideIcons.trendingUp, color: Color(0xFF900603)),
+//             title: const Text('Investment'),
+//             onTap: () {
+//               Navigator.pop(context);
+//               Navigator.pushNamed(context, '/investment');
+//             },
+//           ),
+
+//           // Cards
+//           ListTile(
+//             leading:
+//                 const Icon(LucideIcons.creditCard, color: Color(0xFF900603)),
+//             title: const Text('Cards'),
+//             onTap: () {
+//               Navigator.pop(context);
+//               Navigator.pushNamed(context, '/cards');
+//             },
+//           ),
+
+//           // Services
+//           ListTile(
+//             leading:
+//                 const Icon(LucideIcons.headphones, color: Color(0xFF900603)),
+//             title: const Text('Services'),
+//             onTap: () {
+//               Navigator.pop(context);
+//               Navigator.pushNamed(context, '/services');
+//             },
+//           ),
+
+//           // Complaints
+//           ListTile(
+//             leading:
+//                 const Icon(LucideIcons.alertTriangle, color: Color(0xFF900603)),
+//             title: const Text('Complaints'),
+//             onTap: () {
+//               Navigator.pop(context);
+//               Navigator.pushNamed(context, '/complaintFeedback');
+//             },
+//           ),
+
+//           // Settings
+//           ListTile(
+//             leading: const Icon(LucideIcons.settings, color: Color(0xFF900603)),
+//             title: const Text('Settings'),
+//             onTap: () {
+//               Navigator.pop(context);
+//               Navigator.pushNamed(context, '/pages/screens/settings_screen');
+//             },
+//           ),
+
+//           const Divider(height: 25),
+
+//           // Profile
+//           ListTile(
+//             leading:
+//                 const Icon(LucideIcons.userCircle, color: Color(0xFF900603)),
+//             title: const Text('Profile'),
+//             onTap: () {
+//               Navigator.pushNamed(context, '/pages/profile');
+//             },
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }

@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:neobank/pages/Sign%20In/welcomescreen.dart';
 
-import 'package:neobank/pages/signinscreen.dart';
 import 'package:neobank/widgets/layout.dart';
 
 const Color primaryColor = Color(0xFF900603);
@@ -328,7 +328,6 @@ class _ProfileSectionState extends State<ProfileSection> {
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Cancel'),
           ),
-
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: primaryColor),
             onPressed: () {
@@ -700,11 +699,10 @@ class _ProfileSectionState extends State<ProfileSection> {
                     backgroundImage: _profileImageFile != null
                         ? FileImage(_profileImageFile!) as ImageProvider
                         : (user['profileImage'] != null
-                              ? NetworkImage(user['profileImage'])
-                              : const AssetImage('assets/default_avatar.png')
-                                    as ImageProvider),
-                    child:
-                        _profileImageFile == null &&
+                            ? NetworkImage(user['profileImage'])
+                            : const AssetImage('assets/default_avatar.png')
+                                as ImageProvider),
+                    child: _profileImageFile == null &&
                             user['profileImage'] == null
                         ? Icon(Icons.person, size: 40, color: primaryColor)
                         : null,
@@ -899,9 +897,7 @@ class _ProfileSectionState extends State<ProfileSection> {
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const Divider(height: 20),
-                ...recentTransactions
-                    .take(3)
-                    .map(
+                ...recentTransactions.take(3).map(
                       (txn) => ListTile(
                         leading: Icon(
                           txn['type'] == 'credit'
@@ -930,10 +926,10 @@ class _ProfileSectionState extends State<ProfileSection> {
                     child: TextButton(
                       onPressed: () =>
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Viewing all transactions'),
-                            ),
-                          ),
+                        const SnackBar(
+                          content: Text('Viewing all transactions'),
+                        ),
+                      ),
                       child: const Text('View All Transactions'),
                     ),
                   ),
@@ -1440,8 +1436,8 @@ class _ProfileSectionState extends State<ProfileSection> {
                 const Divider(height: 20),
                 ...loginActivity.map((activity) {
                   final isCurrent = activity['device'].toString().contains(
-                    'Current',
-                  );
+                        'Current',
+                      );
                   final isSuccess = activity['status'] == 'success';
 
                   return ListTile(
@@ -1449,8 +1445,8 @@ class _ProfileSectionState extends State<ProfileSection> {
                       activity['device'].toString().contains('Mobile')
                           ? Icons.smartphone
                           : activity['device'].toString().contains('Tablet')
-                          ? Icons.tablet
-                          : Icons.web,
+                              ? Icons.tablet
+                              : Icons.web,
                       color: isCurrent ? primaryColor : Colors.grey[700],
                     ),
                     title: Text(activity['device']),
@@ -1643,15 +1639,14 @@ class _ProfileSectionState extends State<ProfileSection> {
                   value: _language,
                   items: ['English (US)', 'Hindi (IN)', 'Marathi (IN)']
                       .map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(
-                            value,
-                            style: TextStyle(color: primaryColor),
-                          ),
-                        );
-                      })
-                      .toList(),
+                    return DropdownMenuItem<String>(
+                      value: value,
+                      child: Text(
+                        value,
+                        style: TextStyle(color: primaryColor),
+                      ),
+                    );
+                  }).toList(),
                   onChanged: (String? newValue) {
                     if (newValue != null) {
                       setState(() {
@@ -1724,15 +1719,14 @@ class _ProfileSectionState extends State<ProfileSection> {
                   value: _theme,
                   items: ['system', 'light', 'dark']
                       .map<DropdownMenuItem<String>>((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(
-                            value.toUpperCase(),
-                            style: TextStyle(color: primaryColor),
-                          ),
-                        );
-                      })
-                      .toList(),
+                    return DropdownMenuItem<String>(
+                      value: value,
+                      child: Text(
+                        value.toUpperCase(),
+                        style: TextStyle(color: primaryColor),
+                      ),
+                    );
+                  }).toList(),
                   onChanged: (String? newValue) {
                     if (newValue != null) {
                       setState(() {
@@ -1752,7 +1746,7 @@ class _ProfileSectionState extends State<ProfileSection> {
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const SigninScreen(),
+                        builder: (context) => const WelcomeCardScreen(),
                       ),
                     );
                   },

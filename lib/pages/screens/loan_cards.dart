@@ -3,7 +3,7 @@ import '../utils/constants.dart';
 import '../../../widgets/common_widgets.dart';
 
 class LoanCardsWidget extends StatelessWidget {
-  const LoanCardsWidget({Key? key}) : super(key: key);
+  const LoanCardsWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

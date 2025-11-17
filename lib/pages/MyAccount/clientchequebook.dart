@@ -41,6 +41,10 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
     'pincode': false,
   };
 
+  void _hideKeyboard() {
+    FocusScope.of(context).unfocus();
+  }
+
   bool get _isStep1Valid {
     return _fieldValidations['accountType'] == true &&
         _fieldValidations['accountNumber'] == true;
@@ -61,7 +65,7 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
 
   void _updateValidation(String field, String value) {
     bool isValid = false;
-    
+
     switch (field) {
       case 'accountType':
         isValid = value.isNotEmpty;
@@ -98,18 +102,22 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
   }
 
   void nextStep() {
+    _hideKeyboard(); // Hide keyboard before next step
     if (currentStep < 3) setState(() => currentStep++);
   }
 
   void prevStep() {
+    _hideKeyboard(); // Hide keyboard before previous step
     if (currentStep > 1) setState(() => currentStep--);
   }
 
   void handleSubmit() {
+    _hideKeyboard(); // Hide keyboard before submission
     setState(() => isSubmitted = true);
   }
 
   void resetForm() {
+    _hideKeyboard(); // Hide keyboard before reset
     setState(() {
       isSubmitted = false;
       currentStep = 1;
@@ -171,10 +179,7 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
                 const SizedBox(height: 12),
                 Text(
                   "Your cheque book request has been received. You will receive a confirmation SMS and email shortly.",
-                  style: TextStyle(
-                    color: Colors.grey[600],
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: Colors.grey[600], fontSize: 13),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 20),
@@ -198,10 +203,7 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
                       const SizedBox(height: 6),
                       Text(
                         "Expected delivery: 3–5 business days",
-                        style: TextStyle(
-                          color: Colors.grey[600],
-                          fontSize: 12,
-                        ),
+                        style: TextStyle(color: Colors.grey[600], fontSize: 12),
                       ),
                     ],
                   ),
@@ -213,6 +215,7 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
                     onPressed: resetForm,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: primaryRed,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -234,101 +237,115 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
       );
     }
 
-    return Scaffold(
-      backgroundColor: Colors.grey[100],
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(12),
-          child: Column(
-            children: [
-              // 🔴 Main Container - Fixed right padding
-              Container(
-                width: double.infinity,
-                constraints: BoxConstraints(
-                  maxWidth: 700 - 11, // Reduced by 11 pixels
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black12,
-                      blurRadius: 8,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  children: [
-                    // Red Header
-                    Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: primaryRed,
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(12),
-                          topRight: Radius.circular(12),
+    return GestureDetector(
+      onTap: _hideKeyboard,
+      behavior: HitTestBehavior.opaque,
+      child: Scaffold(
+        backgroundColor: Colors.grey[100],
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(12),
+            child: Column(
+              children: [
+                // 🔴 Main Container - Fixed right padding
+                Container(
+                  width: double.infinity,
+                  constraints: BoxConstraints(
+                    maxWidth: 700 - 11, // Reduced by 11 pixels
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 8,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      // Red Header
+                      Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: primaryRed,
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(12),
+                            topRight: Radius.circular(12),
+                          ),
+                        ),
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: 60,
+                              width: 60,
+                              child: Image.asset(
+                                'assets/neobank-white.png',
+                                fit: BoxFit.contain,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Icon(
+                                    Icons.account_balance,
+                                    color: Colors.white,
+                                    size: 32,
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            const Text(
+                              "Neo Bank Cheque Book",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            const Text(
+                              "Quick and secure cheque book ordering",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white70,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        children: [
-                          Container(
-                            height: 60,
-                            width: 60,
-                            child: Image.asset(
-                              'assets/images/neobank-white.png',
-                              fit: BoxFit.contain,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Icon(
-                                  Icons.account_balance, 
-                                  color: Colors.white,
-                                  size: 32
-                                );
-                              },
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          const Text(
-                            "Neo Bank Cheque Book",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white, 
-                              fontSize: 20, 
-                              fontWeight: FontWeight.bold
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          const Text(
-                            "Quick and secure cheque book ordering",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white70,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ],
+
+                      // Simple Linear Progress Bar
+                      Container(
+                        padding: EdgeInsets.only(
+                          left: 24,
+                          right: 13,
+                          top: 24,
+                          bottom: 16,
+                        ),
+                        child: _simpleLinearProgress(),
                       ),
-                    ),
 
-                    // Simple Linear Progress Bar
-                    Container(
-                      padding: EdgeInsets.only(left: 24, right: 13, top: 24, bottom: 16),
-                      child: _simpleLinearProgress(),
-                    ),
+                      // Form Content - Fixed padding
+                      Container(
+                        padding: const EdgeInsets.only(
+                          left: 24,
+                          right: 13,
+                          top: 0,
+                          bottom: 24,
+                        ),
+                        child: _buildFormContent(),
+                      ),
 
-                    // Form Content - Fixed padding
-                    Container(
-                      padding: const EdgeInsets.only(left: 24, right: 13, top: 0, bottom: 24),
-                      child: _buildFormContent(),
-                    ),
-
-                    // Help Section - Added at bottom
-                    _buildHelpSection(),
-                  ],
+                      // Help Section - Added at bottom
+                      _buildHelpSection(),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -366,18 +383,12 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
           SizedBox(height: 8),
           Text(
             "Contact our customer support at 1800-XXX-XXXX",
-            style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 14,
-            ),
+            style: TextStyle(color: Colors.grey[600], fontSize: 14),
           ),
           SizedBox(height: 4),
           Text(
             "Available 24/7 for your assistance",
-            style: TextStyle(
-              color: Colors.grey[500],
-              fontSize: 12,
-            ),
+            style: TextStyle(color: Colors.grey[500], fontSize: 12),
           ),
         ],
       ),
@@ -394,8 +405,14 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text("Step $currentStep of $totalSteps", style: const TextStyle(fontWeight: FontWeight.w600)),
-            Text(_stepTitleShort(), style: const TextStyle(color: Colors.black54)),
+            Text(
+              "Step $currentStep of $totalSteps",
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+            Text(
+              _stepTitleShort(),
+              style: const TextStyle(color: Colors.black54),
+            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -468,10 +485,7 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
                     ),
                     Text(
                       _getStepSubtitle(),
-                      style: TextStyle(
-                        color: Colors.grey[600],
-                        fontSize: 14,
-                      ),
+                      style: TextStyle(color: Colors.grey[600], fontSize: 14),
                     ),
                   ],
                 ),
@@ -488,19 +502,27 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
 
   String _getStepTitle() {
     switch (currentStep) {
-      case 1: return "Account Details";
-      case 2: return "Personal Information";
-      case 3: return "Delivery Address";
-      default: return "";
+      case 1:
+        return "Account Details";
+      case 2:
+        return "Personal Information";
+      case 3:
+        return "Delivery Address";
+      default:
+        return "";
     }
   }
 
   String _getStepSubtitle() {
     switch (currentStep) {
-      case 1: return "Select account type and enter account details";
-      case 2: return "Provide your contact information";
-      case 3: return "Enter delivery address details";
-      default: return "";
+      case 1:
+        return "Select account type and enter account details";
+      case 2:
+        return "Provide your contact information";
+      case 3:
+        return "Enter delivery address details";
+      default:
+        return "";
     }
   }
 
@@ -520,14 +542,23 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
   Widget _step1() {
     return Column(
       children: [
-        _dropdownField("Account Type", "accountType", ["Select Account Type", "Savings Account", "Current Account", "Salary Account"]),
+        _dropdownField("Account Type", "accountType", [
+          "Select Account Type",
+          "Savings Account",
+          "Current Account",
+          "Salary Account",
+        ]),
         const SizedBox(height: 20),
-        _textField("Account Number", "accountNumber", "Enter your account number"),
+        _textField(
+          "Account Number",
+          "accountNumber",
+          "Enter your account number",
+        ),
         const SizedBox(height: 20),
         _dropdownField("Number of Cheque Books", "numberOfBooks", [
           "1 Book (25 leaves)",
-          "2 Books (50 leaves)", 
-          "3 Books (75 leaves)"
+          "2 Books (50 leaves)",
+          "3 Books (75 leaves)",
         ]),
         const SizedBox(height: 20),
         _deliveryTypeField(),
@@ -540,9 +571,17 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
   Widget _step2() {
     return Column(
       children: [
-        _textField("Full Name", "fullName", "Enter your full name as per bank records"),
+        _textField(
+          "Full Name",
+          "fullName",
+          "Enter your full name as per bank records",
+        ),
         const SizedBox(height: 20),
-        _textField("Mobile Number", "mobileNumber", "Enter 10-digit mobile number"),
+        _textField(
+          "Mobile Number",
+          "mobileNumber",
+          "Enter 10-digit mobile number",
+        ),
         const SizedBox(height: 20),
         _textField("Email Address", "email", "Enter your email address"),
         const SizedBox(height: 25),
@@ -554,7 +593,12 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
   Widget _step3() {
     return Column(
       children: [
-        _textField("Complete Address", "address", "Enter your complete address with house number, street, etc.", multiline: true),
+        _textField(
+          "Complete Address",
+          "address",
+          "Enter your complete address with house number, street, etc.",
+          multiline: true,
+        ),
         const SizedBox(height: 20),
         Row(
           children: [
@@ -566,9 +610,17 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
         const SizedBox(height: 20),
         Row(
           children: [
-            Expanded(child: _textField("PIN Code", "pincode", "6-digit PIN code")),
+            Expanded(
+              child: _textField("PIN Code", "pincode", "6-digit PIN code"),
+            ),
             const SizedBox(width: 15),
-            Expanded(child: _textField("Landmark (Optional)", "landmark", "Nearby landmark")),
+            Expanded(
+              child: _textField(
+                "Landmark (Optional)",
+                "landmark",
+                "Nearby landmark",
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 25),
@@ -577,7 +629,7 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
     );
   }
 
-  // Delivery Type Selection Widget
+  // Delivery Type Selection Widget - Compact Version
   Widget _deliveryTypeField() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -591,72 +643,93 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
           ),
         ),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: _buildDeliveryOption(
-                "Home Delivery",
-                "home",
-                Icons.home,
+
+        // Radio Buttons Container
+        Container(
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey.shade300),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
+            children: [
+              // Home Delivery Option
+              ListTile(
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
+                leading: Radio<String>(
+                  value: "home",
+                  groupValue: formData['deliveryType'],
+                  onChanged: (value) {
+                    _hideKeyboard(); // Hide keyboard before selection
+                    setState(() {
+                      formData['deliveryType'] = value!;
+                    });
+                  },
+                  activeColor: primaryRed,
+                ),
+                title: Row(
+                  children: [
+                    Icon(Icons.home, color: primaryRed, size: 20),
+                    SizedBox(width: 8),
+                    Text("Home Delivery"),
+                  ],
+                ),
+                onTap: () {
+                  _hideKeyboard(); // Hide keyboard before selection
+                  setState(() {
+                    formData['deliveryType'] = "home";
+                  });
+                },
               ),
-            ),
-            SizedBox(width: 15),
-            Expanded(
-              child: _buildDeliveryOption(
-                "Branch Collection",
-                "branch",
-                Icons.account_balance,
+
+              Divider(height: 1, color: Colors.grey.shade300),
+
+              // Branch Collection Option
+              ListTile(
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
+                leading: Radio<String>(
+                  value: "branch",
+                  groupValue: formData['deliveryType'],
+                  onChanged: (value) {
+                    _hideKeyboard(); // Hide keyboard before selection
+                    setState(() {
+                      formData['deliveryType'] = value!;
+                    });
+                  },
+                  activeColor: primaryRed,
+                ),
+                title: Row(
+                  children: [
+                    Icon(Icons.account_balance, color: primaryRed, size: 20),
+                    SizedBox(width: 8),
+                    Text("Branch Collection"),
+                  ],
+                ),
+                onTap: () {
+                  _hideKeyboard(); // Hide keyboard before selection
+                  setState(() {
+                    formData['deliveryType'] = "branch";
+                  });
+                },
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildDeliveryOption(String title, String value, IconData icon) {
-    bool isSelected = formData['deliveryType'] == value;
-    
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          formData['deliveryType'] = value;
-        });
-      },
-      child: Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: isSelected ? primaryRed.withOpacity(0.1) : Colors.grey[50],
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: isSelected ? primaryRed : Colors.grey[300]!,
-            width: isSelected ? 2 : 1,
-          ),
-        ),
-        child: Column(
-          children: [
-            Icon(
-              icon,
-              color: isSelected ? primaryRed : Colors.grey[600],
-              size: 24,
-            ),
-            SizedBox(height: 8),
-            Text(
-              title,
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                color: isSelected ? primaryRed : Colors.grey[700],
-                fontSize: 13,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _textField(String label, String key, String hint, {bool multiline = false}) {
+  Widget _textField(
+    String label,
+    String key,
+    String hint, {
+    bool multiline = false,
+  }) {
     bool isValid = _fieldValidations[key] ?? true;
     bool hasError = formData[key]!.isNotEmpty && !isValid;
 
@@ -678,17 +751,22 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
             _updateValidation(key, value);
           },
           maxLines: multiline ? 3 : 1,
+          textInputAction: multiline
+              ? TextInputAction.newline
+              : TextInputAction.next,
+          keyboardType: _getKeyboardType(key),
           decoration: InputDecoration(
             hintText: hint,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: BorderSide(color: primaryRed),
             ),
             errorText: hasError ? _getErrorMessage(key) : null,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
           ),
         ),
         if (!hasError && formData[key]!.isNotEmpty && isValid)
@@ -698,12 +776,28 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
               children: const [
                 Icon(Icons.check_circle, color: Colors.green, size: 16),
                 SizedBox(width: 4),
-                Text("Valid", style: TextStyle(color: Colors.green, fontSize: 12)),
+                Text(
+                  "Valid",
+                  style: TextStyle(color: Colors.green, fontSize: 12),
+                ),
               ],
             ),
           ),
       ],
     );
+  }
+
+  TextInputType _getKeyboardType(String field) {
+    switch (field) {
+      case 'mobileNumber':
+      case 'pincode':
+      case 'accountNumber':
+        return TextInputType.number;
+      case 'email':
+        return TextInputType.emailAddress;
+      default:
+        return TextInputType.text;
+    }
   }
 
   String _getErrorMessage(String field) {
@@ -741,6 +835,7 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
         DropdownButtonFormField<String>(
           value: formData[key]!.isEmpty ? options[0] : formData[key],
           onChanged: (value) {
+            _hideKeyboard(); // Hide keyboard before dropdown selection
             setState(() => formData[key] = value!);
             _updateValidation(key, value!);
           },
@@ -750,12 +845,17 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
               borderRadius: BorderRadius.circular(8),
               borderSide: BorderSide(color: primaryRed),
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
           ),
-          items: options.map((option) => DropdownMenuItem(
-            value: option,
-            child: Text(option),
-          )).toList(),
+          items: options
+              .map(
+                (option) =>
+                    DropdownMenuItem(value: option, child: Text(option)),
+              )
+              .toList(),
         ),
       ],
     );
@@ -767,7 +867,10 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
         if (currentStep > 1)
           Expanded(
             child: OutlinedButton(
-              onPressed: prevStep,
+              onPressed: () {
+                _hideKeyboard(); // Hide keyboard before going back
+                prevStep();
+              },
               style: OutlinedButton.styleFrom(
                 padding: EdgeInsets.symmetric(vertical: 15),
                 side: BorderSide(color: Colors.grey[400]!),
@@ -784,9 +887,19 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
         if (currentStep > 1) SizedBox(width: 15),
         Expanded(
           child: ElevatedButton(
-            onPressed: validate ? (isLastStep ? handleSubmit : nextStep) : null,
+            onPressed: validate
+                ? () {
+                    _hideKeyboard(); // Hide keyboard before action
+                    if (isLastStep) {
+                      handleSubmit();
+                    } else {
+                      nextStep();
+                    }
+                  }
+                : null,
             style: ElevatedButton.styleFrom(
               backgroundColor: primaryRed,
+              foregroundColor: Colors.white,
               padding: EdgeInsets.symmetric(vertical: 15),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -794,10 +907,7 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
             ),
             child: Text(
               isLastStep ? "Submit Request" : "Next Step →",
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
-              ),
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
             ),
           ),
         ),

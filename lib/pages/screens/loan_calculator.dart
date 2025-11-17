@@ -4,7 +4,7 @@ import '../utils/constants.dart';
 import '../../widgets/common_widgets.dart';
 
 class LoanCalculatorWidget extends StatefulWidget {
-  const LoanCalculatorWidget({Key? key}) : super(key: key);
+  const LoanCalculatorWidget({super.key});
 
   @override
   State<LoanCalculatorWidget> createState() => _LoanCalculatorWidgetState();

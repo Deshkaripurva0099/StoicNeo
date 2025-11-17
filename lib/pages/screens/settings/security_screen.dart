@@ -5,7 +5,7 @@ import 'dart:convert';
 import '../../models/settings_models.dart';
 
 class SecurityScreen extends StatefulWidget {
-  const SecurityScreen({Key? key}) : super(key: key);
+  const SecurityScreen({super.key});
 
   @override
   State<SecurityScreen> createState() => _SecurityScreenState();
@@ -183,13 +183,20 @@ class _SecurityScreenState extends State<SecurityScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final isMobile = constraints.maxWidth < 600;
+    // return LayoutBuilder(
+    //   builder: (context, constraints) {
+    //     final isMobile = constraints.maxWidth < 600;
 
-        return Scaffold(
-          backgroundColor: const Color(0xFFF7F8FA),
-          body: SingleChildScrollView(
+    //     return Scaffold(
+    //       backgroundColor: const Color(0xFFF7F8FA),
+    //       body: SingleChildScrollView(
+
+    return AppLayout(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isMobile = constraints.maxWidth < 600;
+
+          return SingleChildScrollView(
             child: Column(
               children: [
                 _buildHeader(isMobile),
@@ -201,9 +208,9 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 ),
               ],
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 
@@ -607,7 +614,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );
@@ -707,7 +714,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );
@@ -822,7 +829,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );
@@ -878,7 +885,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

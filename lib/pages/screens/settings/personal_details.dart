@@ -5,7 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../models/settings_models.dart';
 
 class PersonalDetailsScreen extends StatefulWidget {
-  const PersonalDetailsScreen({Key? key}) : super(key: key);
+  const PersonalDetailsScreen({super.key});
 
   @override
   State<PersonalDetailsScreen> createState() => _PersonalDetailsScreenState();
@@ -13,10 +13,7 @@ class PersonalDetailsScreen extends StatefulWidget {
 
 class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
   String activeTab = 'personal';
-  Map<String, bool> editMode = {
-    'personal': false,
-    'contact': false,
-  };
+  Map<String, bool> editMode = {'personal': false, 'contact': false};
   Map<String, bool> showSensitive = {
     'account': false,
     'pan': false,
@@ -137,11 +134,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
       decoration: const BoxDecoration(
         color: Color(0xFF900603),
         boxShadow: [
-          BoxShadow(
-            color: Colors.black26,
-            blurRadius: 6,
-            offset: Offset(0, 2),
-          ),
+          BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, 2)),
         ],
       ),
       child: Column(
@@ -160,8 +153,9 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                   backgroundImage: profileImagePath != null
                       ? FileImage(File(profileImagePath!))
                       : const NetworkImage(
-                          'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg',
-                        ) as ImageProvider,
+                              'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg',
+                            )
+                            as ImageProvider,
                 ),
               ),
               Positioned(
@@ -258,11 +252,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: const [
-                        Icon(
-                          Icons.star,
-                          color: Colors.amber,
-                          size: 12,
-                        ),
+                        Icon(Icons.star, color: Colors.amber, size: 12),
                         SizedBox(width: 3),
                         Text(
                           'Premium',
@@ -311,12 +301,12 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
       {
         'key': 'documents',
         'label': 'Documents',
-        'icon': Icons.description_outlined
+        'icon': Icons.description_outlined,
       },
       {
         'key': 'financial',
         'label': 'Financial',
-        'icon': Icons.account_balance_outlined
+        'icon': Icons.account_balance_outlined,
       },
     ];
 
@@ -326,15 +316,17 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
           ? SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children:
-                    tabs.map((tab) => _buildTabButton(tab, isMobile)).toList(),
+                children: tabs
+                    .map((tab) => _buildTabButton(tab, isMobile))
+                    .toList(),
               ),
             )
           : Wrap(
               spacing: 12,
               runSpacing: 12,
-              children:
-                  tabs.map((tab) => _buildTabButton(tab, isMobile)).toList(),
+              children: tabs
+                  .map((tab) => _buildTabButton(tab, isMobile))
+                  .toList(),
             ),
     );
   }
@@ -443,13 +435,17 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
           const Divider(height: 24),
           if (!editMode['personal']!) ...[
             _buildInfoRow(
-                'Name',
-                '${profileData.firstName} ${profileData.middleName} ${profileData.lastName}',
-                isMobile),
+              'Name',
+              '${profileData.firstName} ${profileData.middleName} ${profileData.lastName}',
+              isMobile,
+            ),
             _buildInfoRow('Date of Birth', profileData.dateOfBirth, isMobile),
             _buildInfoRow('Gender', profileData.gender, isMobile),
             _buildInfoRow(
-                'Marital Status', profileData.maritalStatus, isMobile),
+              'Marital Status',
+              profileData.maritalStatus,
+              isMobile,
+            ),
             _buildInfoRow('Nationality', profileData.nationality, isMobile),
           ] else
             _buildPersonalEditForm(isMobile),
@@ -471,9 +467,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
           initialValue: profileData.dateOfBirth,
           decoration: InputDecoration(
             labelText: 'Date of Birth',
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12,
               vertical: 12,
@@ -486,19 +480,14 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
           value: profileData.gender,
           decoration: InputDecoration(
             labelText: 'Gender',
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12,
               vertical: 12,
             ),
           ),
           items: ['Male', 'Female', 'Other'].map((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Text(value),
-            );
+            return DropdownMenuItem<String>(value: value, child: Text(value));
           }).toList(),
           onChanged: (val) {},
         ),
@@ -507,19 +496,14 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
           value: profileData.maritalStatus,
           decoration: InputDecoration(
             labelText: 'Marital Status',
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12,
               vertical: 12,
             ),
           ),
           items: ['Single', 'Married', 'Other'].map((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Text(value),
-            );
+            return DropdownMenuItem<String>(value: value, child: Text(value));
           }).toList(),
           onChanged: (val) {},
         ),
@@ -621,9 +605,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
           maxLines: 3,
           decoration: InputDecoration(
             labelText: 'Address',
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
             contentPadding: const EdgeInsets.all(12),
           ),
           style: TextStyle(fontSize: isMobile ? 14 : 15),
@@ -695,10 +677,18 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
           _buildDocCard('PAN Number', profileData.panNumber, 'pan', isMobile),
           const SizedBox(height: 12),
           _buildDocCard(
-              'Aadhar Number', profileData.aadharNumber, 'aadhar', isMobile),
+            'Aadhar Number',
+            profileData.aadharNumber,
+            'aadhar',
+            isMobile,
+          ),
           const SizedBox(height: 12),
-          _buildDocCard('Passport Number', profileData.passportNumber,
-              'passport', isMobile),
+          _buildDocCard(
+            'Passport Number',
+            profileData.passportNumber,
+            'passport',
+            isMobile,
+          ),
         ],
       ),
     );
@@ -803,8 +793,11 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
             ),
           ),
           const Divider(height: 24),
-          _buildInfoRow('Account Number',
-              maskData(profileData.accountNumber, 'account'), isMobile),
+          _buildInfoRow(
+            'Account Number',
+            maskData(profileData.accountNumber, 'account'),
+            isMobile,
+          ),
           _buildInfoRow('Account Type', profileData.accountType, isMobile),
           _buildInfoRow('Balance', profileData.balance, isMobile),
           _buildInfoRow('Status', profileData.status, isMobile),
@@ -850,9 +843,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
       initialValue: initialValue,
       decoration: InputDecoration(
         labelText: label,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 12,
           vertical: 12,

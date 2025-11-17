@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:neobank/widgets/layout.dart';
-import 'package:neobank/widgets/topbar.dart';
 
 class RtgsFormPage extends StatefulWidget {
   const RtgsFormPage({super.key});

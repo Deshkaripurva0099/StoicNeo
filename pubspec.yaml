@@ -5,7 +5,10 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.9.2
+  #sdk: ^3.9.2
+  
+     sdk: '>=3.0.0 <4.0.0'
+
 
 dependencies:
   flutter:
@@ -42,6 +45,9 @@ dependencies:
   pin_code_fields: ^8.0.1
 #font_awesome_flutter: ^10.7.0
   video_player: ^2.9.2
+  google_fonts: ^6.2.1
+
+  
 
 
 
@@ -51,29 +57,37 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.13.1   # <-- Added here
+
+
+# flutter_launcher_icons:
+#   android: true
+#   ios: true
+#   image_path: "assets/logo.png"
+#   adaptive_icon_foreground: "assets/logo.png"
+#   adaptive_icon_background: "#FFFFFF"
+#   remove_alpha_ios: true
+
 
 flutter:
   uses-material-design: true
 
   assets:
-
-    #- assets/neo.png
-    - assets/logo.png
-
+    - assets/purva.png
     - assets/fd-banner.png
     - assets/neobank_logo.png
-   
-
+    - assets/app_icon_final.png
     - assets/neobank-white.png
     - assets/Card1.png
     - assets/Card2.png
-    
-    
-   # - assets/logo2.png
-  #   - images/a_dot_ham.jpeg
 
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/to/resolution-aware-images
+
+
+fonts:
+    - family: LucideIcons
+      fonts:
+        - asset: packages/lucide_icons/fonts/Lucide.ttf
+
 
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/to/asset-from-package
@@ -100,5 +114,5 @@ flutter:
 
 
 
-    - assets/logo.png
+    
 

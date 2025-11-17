@@ -2,9 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:neobank/pages/Money/add_money.dart';
 import 'package:neobank/pages/Money/paybills_page.dart';
 import 'package:neobank/pages/MyAccount/clientmyaccounts.dart';
+import 'package:neobank/pages/Service/services.dart';
+import 'package:neobank/pages/Sign%20In/Adhar.dart';
+import 'package:neobank/pages/Sign%20In/sign_up.dart';
+
+import 'package:neobank/pages/Sign%20In/accounttype.dart';
+import 'package:neobank/pages/Sign%20In/customerid.dart';
+import 'package:neobank/pages/Sign%20In/pancard.dart';
+import 'package:neobank/pages/Sign%20In/sign_in.dart';
+import 'package:neobank/pages/Sign%20In/welcomescreen.dart';
+
 import 'package:neobank/pages/screens/loan_dashboard.dart';
-import 'package:neobank/pages/signinscreen.dart';
-import 'package:neobank/pages/signup_screen.dart';
 
 // Splash & Auth
 import 'package:neobank/pages/splash_screen.dart';
@@ -36,8 +44,8 @@ import 'package:neobank/pages/Cards/clientapplynewcard.dart';
 
 // Other Pages
 import 'package:neobank/pages/profile.dart';
-import 'package:neobank/pages/services.dart';
-import 'package:neobank/pages/deposit.dart';
+
+import 'package:neobank/pages/Deposite/deposit.dart';
 import 'package:neobank/pages/complaintandfeedback/complaint_feedback.dart';
 import 'package:neobank/pages/investment/investment_page.dart';
 
@@ -67,8 +75,7 @@ class _NeoBankAppState extends State<NeoBankApp> {
       home: const SplashScreen(),
       routes: {
         // Auth
-        '/signup': (context) => const SignupScreen(),
-        '/signin': (context) => const SigninScreen(),
+
         // // Money
         // '/dashboard': (context) => const DashboardPage(),
         // '/moneyTransfer': (context) => const MoneyTransferPage(),
@@ -129,6 +136,15 @@ class _NeoBankAppState extends State<NeoBankApp> {
         // ✅ Added missing route to fix your error
         '/client/loan-products': (context) => const LoanProducts(),
         '/loan_cards': (context) => const LoanDashboard(),
+
+        '/WelcomeScreen': (context) => const WelcomeCardScreen(),
+        '/SplashScreen': (context) => const SplashScreen(),
+        '/SignInPage': (context) => const SignInPage(),
+        '/SignUpPage': (context) => const SignUpPage(),
+        '/AadharScreen': (context) => const AadharScreen(),
+        '/PANScreen': (context) => const PANScreen(),
+        '/AccountTypeScreen ': (context) => const AccountTypeScreen(),
+        '/CustomerIDScreen ': (context) => const CustomerIDScreen(),
       },
     );
   }

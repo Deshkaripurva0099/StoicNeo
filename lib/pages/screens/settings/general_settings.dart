@@ -94,8 +94,6 @@ class _GeneralSettingsState extends State<GeneralSettings> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final isMobile = constraints.maxWidth < 600;
-          final isTablet =
-              constraints.maxWidth >= 600 && constraints.maxWidth < 992;
 
           return SingleChildScrollView(
             child: Column(

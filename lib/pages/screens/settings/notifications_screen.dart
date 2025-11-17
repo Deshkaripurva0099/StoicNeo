@@ -286,7 +286,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );
@@ -431,7 +431,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 ],
               ),
             );
-          }).toList(),
+          }),
           Divider(height: isMobile ? 24 : 32),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -17,7 +17,7 @@ class CustomTextField extends StatelessWidget {
   final Widget? prefixIcon;
 
   const CustomTextField({
-    Key? key,
+    super.key,
     required this.label,
     this.hintText,
     this.controller,
@@ -29,7 +29,7 @@ class CustomTextField extends StatelessWidget {
     this.onTap,
     this.suffixIcon,
     this.prefixIcon,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -75,14 +75,14 @@ class CustomDropdown extends StatelessWidget {
   final String hint;
 
   const CustomDropdown({
-    Key? key,
+    super.key,
     required this.label,
     this.value,
     required this.items,
     this.onChanged,
     this.validator,
     this.hint = 'Select',
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -102,10 +102,7 @@ class CustomDropdown extends StatelessWidget {
           value: value,
           hint: Text(hint),
           items: items.map((String item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(item),
-            );
+            return DropdownMenuItem<String>(value: item, child: Text(item));
           }).toList(),
           onChanged: onChanged,
           validator: validator,
@@ -124,12 +121,7 @@ class SectionHeader extends StatelessWidget {
   final IconData? icon;
   final Color? color;
 
-  const SectionHeader({
-    Key? key,
-    required this.title,
-    this.icon,
-    this.color,
-  }) : super(key: key);
+  const SectionHeader({super.key, required this.title, this.icon, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -138,11 +130,7 @@ class SectionHeader extends StatelessWidget {
       child: Row(
         children: [
           if (icon != null) ...[
-            Icon(
-              icon,
-              color: color ?? AppConstants.primaryRed,
-              size: 24,
-            ),
+            Icon(icon, color: color ?? AppConstants.primaryRed, size: 24),
             const SizedBox(width: 8),
           ],
           Text(
@@ -167,12 +155,12 @@ class SuccessDialog extends StatelessWidget {
   final String buttonText;
 
   const SuccessDialog({
-    Key? key,
+    super.key,
     required this.title,
     required this.message,
     this.onOk,
     this.buttonText = 'OK',
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -191,18 +179,12 @@ class SuccessDialog extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
           ),
         ],
       ),
-      content: Text(
-        message,
-        style: const TextStyle(fontSize: 16),
-      ),
+      content: Text(message, style: const TextStyle(fontSize: 16)),
       actions: [
         ElevatedButton(
           onPressed: () {
@@ -223,11 +205,11 @@ class ErrorDialog extends StatelessWidget {
   final VoidCallback? onOk;
 
   const ErrorDialog({
-    Key? key,
+    super.key,
     required this.title,
     required this.message,
     this.onOk,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -237,19 +219,12 @@ class ErrorDialog extends StatelessWidget {
       ),
       title: Row(
         children: [
-          const Icon(
-            Icons.error,
-            color: AppConstants.dangerRed,
-            size: 32,
-          ),
+          const Icon(Icons.error, color: AppConstants.dangerRed, size: 32),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -281,14 +256,14 @@ class ConfirmationDialog extends StatelessWidget {
   final String cancelText;
 
   const ConfirmationDialog({
-    Key? key,
+    super.key,
     required this.title,
     required this.message,
     this.onConfirm,
     this.onCancel,
     this.confirmText = 'Confirm',
     this.cancelText = 'Cancel',
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -298,10 +273,7 @@ class ConfirmationDialog extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-        ),
+        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
       ),
       content: Text(message),
       actions: [
@@ -328,7 +300,7 @@ class ConfirmationDialog extends StatelessWidget {
 class LoadingIndicator extends StatelessWidget {
   final String? message;
 
-  const LoadingIndicator({Key? key, this.message}) : super(key: key);
+  const LoadingIndicator({super.key, this.message});
 
   @override
   Widget build(BuildContext context) {
@@ -336,17 +308,12 @@ class LoadingIndicator extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const CircularProgressIndicator(
-            color: AppConstants.primaryRed,
-          ),
+          const CircularProgressIndicator(color: AppConstants.primaryRed),
           if (message != null) ...[
             const SizedBox(height: 16),
             Text(
               message!,
-              style: const TextStyle(
-                fontSize: 16,
-                color: Colors.black54,
-              ),
+              style: const TextStyle(fontSize: 16, color: Colors.black54),
             ),
           ],
         ],
@@ -364,13 +331,13 @@ class EmptyState extends StatelessWidget {
   final String? actionText;
 
   const EmptyState({
-    Key? key,
+    super.key,
     required this.icon,
     required this.title,
     required this.message,
     this.onAction,
     this.actionText,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -380,11 +347,7 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              size: 80,
-              color: Colors.grey.shade400,
-            ),
+            Icon(icon, size: 80, color: Colors.grey.shade400),
             const SizedBox(height: 16),
             Text(
               title,
@@ -398,18 +361,12 @@ class EmptyState extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               message,
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey.shade600,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
               textAlign: TextAlign.center,
             ),
             if (onAction != null && actionText != null) ...[
               const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: onAction,
-                child: Text(actionText!),
-              ),
+              ElevatedButton(onPressed: onAction, child: Text(actionText!)),
             ],
           ],
         ),
@@ -428,14 +385,14 @@ class InfoCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   const InfoCard({
-    Key? key,
+    super.key,
     required this.icon,
     required this.title,
     required this.value,
     this.iconColor = AppConstants.primaryRed,
     this.backgroundColor,
     this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -497,7 +454,7 @@ class CustomButton extends StatelessWidget {
   final Color? textColor;
 
   const CustomButton({
-    Key? key,
+    super.key,
     required this.text,
     required this.onPressed,
     this.isOutlined = false,
@@ -505,7 +462,7 @@ class CustomButton extends StatelessWidget {
     this.icon,
     this.backgroundColor,
     this.textColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

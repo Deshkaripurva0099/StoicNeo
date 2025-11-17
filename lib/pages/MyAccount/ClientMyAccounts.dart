@@ -1,10 +1,7 @@
-
-
 import 'package:flutter/material.dart';
-  
-import 'clientpersonaldetails.dart'; 
-import 'clientaccountclosure.dart';
 
+import 'clientpersonaldetails.dart';
+import 'clientaccountclosure.dart';
 
 const Color primaryRed = Color(0xFF900603);
 
@@ -353,8 +350,13 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
       context: context,
       builder: (context) {
         return Dialog(
-          insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 24,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
             child: Padding(
@@ -366,22 +368,29 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(acc['type'] ?? '',
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.bold)),
+                        child: Text(
+                          acc['type'] ?? '',
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
                       IconButton(
                         onPressed: () => Navigator.pop(context),
                         icon: const Icon(Icons.close),
-                      )
+                      ),
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Text("Balance: ${acc['balance']}",
-                      style: const TextStyle(
-                          color: Colors.green, fontSize: 16)),
+                  Text(
+                    "Balance: ${acc['balance']}",
+                    style: const TextStyle(color: Colors.green, fontSize: 16),
+                  ),
                   const SizedBox(height: 6),
-                  Text("Account Number: ${acc['accountNumber'] ?? acc['number'] ?? ''}"),
+                  Text(
+                    "Account Number: ${acc['accountNumber'] ?? acc['number'] ?? ''}",
+                  ),
                   Text("IFSC: ${acc['ifsc'] ?? ''}"),
                   Text("Branch: ${acc['branch'] ?? ''}"),
                   if (acc['interestRate'] != null)
@@ -391,17 +400,20 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       TextButton(
-  onPressed: () => Navigator.pop(context),
-  style: TextButton.styleFrom(
-    backgroundColor: Colors.grey, // Grey background
-    foregroundColor: Colors.white, // White text color
-  ),
-  child: const Text("Close"),
-),
+                        onPressed: () => Navigator.pop(context),
+                        style: TextButton.styleFrom(
+                          backgroundColor: Colors.grey, // Grey background
+                          foregroundColor: Colors.white, // White text color
+                        ),
+                        child: const Text("Close"),
+                      ),
                       const SizedBox(width: 8),
                       ElevatedButton.icon(
                         icon: const Icon(Icons.download, color: Colors.white),
-                        label: const Text("Download Statement", style: TextStyle(color: Colors.white)),
+                        label: const Text(
+                          "Download Statement",
+                          style: TextStyle(color: Colors.white),
+                        ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: primaryRed,
                         ),
@@ -411,7 +423,7 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
                         },
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
@@ -427,95 +439,142 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
     showDialog(
       context: context,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setStateDialog) {
-          return Dialog(
-            insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Padding(
-                padding: const EdgeInsets.all(18.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(child: Text("Download Statement",
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold))),
-                            
-                        IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close)),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(acc['type'] ?? '', style: const TextStyle(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 12),
-                    const Text("Select Period:"),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: statementPeriods.map((p) {
-                        final value = p['value']!;
-                        return ChoiceChip(
-                          label: Text(p['label']!),
-                          selected: selectedPeriod == value,
-                          onSelected: (_) {
-                            setStateDialog(() => selectedPeriod = value);
-                          },
-                        );
-                      }).toList(),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text("Select Format:"),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        ChoiceChip(label: const Text("PDF"), selected: selectedFormat == 'pdf', onSelected: (_) {
-                          setStateDialog(() => selectedFormat = 'pdf');
-                        }),
-                        ChoiceChip(label: const Text("Excel"), selected: selectedFormat == 'excel', onSelected: (_) {
-                          setStateDialog(() => selectedFormat = 'excel');
-                        }),
-                        ChoiceChip(label: const Text("CSV"), selected: selectedFormat == 'csv', onSelected: (_) {
-                          setStateDialog(() => selectedFormat = 'csv');
-                        }),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          style: TextButton.styleFrom(
-                            backgroundColor: Colors.grey, // Grey background
-                            foregroundColor: Colors.white, // White text color
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        return StatefulBuilder(
+          builder: (context, setStateDialog) {
+            return Dialog(
+              insetPadding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 24,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: Padding(
+                  padding: const EdgeInsets.all(18.0),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "Download Statement",
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+
+                          IconButton(
+                            onPressed: () => Navigator.pop(context),
+                            icon: const Icon(Icons.close),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        acc['type'] ?? '',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text("Select Period:"),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: statementPeriods.map((p) {
+                          final value = p['value']!;
+                          return ChoiceChip(
+                            label: Text(p['label']!),
+                            selected: selectedPeriod == value,
+                            onSelected: (_) {
+                              setStateDialog(() => selectedPeriod = value);
+                            },
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text("Select Format:"),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          ChoiceChip(
+                            label: const Text("PDF"),
+                            selected: selectedFormat == 'pdf',
+                            onSelected: (_) {
+                              setStateDialog(() => selectedFormat = 'pdf');
+                            },
+                          ),
+                          ChoiceChip(
+                            label: const Text("Excel"),
+                            selected: selectedFormat == 'excel',
+                            onSelected: (_) {
+                              setStateDialog(() => selectedFormat = 'excel');
+                            },
+                          ),
+                          ChoiceChip(
+                            label: const Text("CSV"),
+                            selected: selectedFormat == 'csv',
+                            onSelected: (_) {
+                              setStateDialog(() => selectedFormat = 'csv');
+                            },
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            style: TextButton.styleFrom(
+                              backgroundColor: Colors.grey, // Grey background
+                              foregroundColor: Colors.white, // White text color
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 8,
+                              ),
                             ),
                             child: const Text("Cancel"),
+                          ),
+                          const SizedBox(width: 8),
+                          ElevatedButton.icon(
+                            icon: const Icon(
+                              Icons.download,
+                              color: Colors.white,
                             ),
-                        const SizedBox(width: 8),
-                        ElevatedButton.icon(
-                          icon: const Icon(Icons.download, color: Colors.white),
-                          label: const Text("Download", style: TextStyle(color: Colors.white)),
-                          style: ElevatedButton.styleFrom(backgroundColor: primaryRed),
-                          onPressed: () {
-                            Navigator.pop(context);
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                              content: Text("Statement for ${acc['type']} will be downloaded as $selectedFormat"),
-                            ));
-                          },
-                        )
-                      ],
-                    )
-                  ],
+                            label: const Text(
+                              "Download",
+                              style: TextStyle(color: Colors.white),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: primaryRed,
+                            ),
+                            onPressed: () {
+                              Navigator.pop(context);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    "Statement for ${acc['type']} will be downloaded as $selectedFormat",
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          );
-        });
+            );
+          },
+        );
       },
     );
   }
@@ -535,7 +594,7 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
       appBar: AppBar(
         backgroundColor: primaryRed,
         toolbarHeight: 75,
-        automaticallyImplyLeading: false, 
+        automaticallyImplyLeading: false,
         title: Container(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Column(
@@ -550,13 +609,10 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
                   fontSize: 20,
                 ),
               ),
-              SizedBox(height: 6),
+              SizedBox(height: 8),
               Text(
                 "Manage your accounts, view transactions, \nand access banking services",
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.white,
-                ),
+                style: TextStyle(fontSize: 12, color: Colors.white),
               ),
             ],
           ),
@@ -566,12 +622,16 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
           // Open New Account Dropdown
           PopupMenuButton<int>(
             offset: const Offset(0, 50),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
             color: Colors.white,
             icon: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.1), // ✅ FIXED: Using withValues
+                color: Colors.white.withValues(
+                  alpha: 0.1,
+                ), // ✅ FIXED: Using withValues
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: Colors.white, width: 1.2),
               ),
@@ -597,28 +657,60 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
               );
             },
             itemBuilder: (context) => [
-              const PopupMenuItem(value: 1, child: ListTile(leading: Icon(Icons.account_balance_wallet_outlined), title: Text("Savings"))),
-              const PopupMenuItem(value: 2, child: ListTile(leading: Icon(Icons.account_balance_outlined), title: Text("Current"))),
-              const PopupMenuItem(value: 3, child: ListTile(leading: Icon(Icons.payments_outlined), title: Text("Salary"))),
-              const PopupMenuItem(value: 4, child: ListTile(leading: Icon(Icons.people_alt_outlined), title: Text("Joint Accounts"))),
+              const PopupMenuItem(
+                value: 1,
+                child: ListTile(
+                  leading: Icon(Icons.account_balance_wallet_outlined),
+                  title: Text("Savings"),
+                ),
+              ),
+              const PopupMenuItem(
+                value: 2,
+                child: ListTile(
+                  leading: Icon(Icons.account_balance_outlined),
+                  title: Text("Current"),
+                ),
+              ),
+              const PopupMenuItem(
+                value: 3,
+                child: ListTile(
+                  leading: Icon(Icons.payments_outlined),
+                  title: Text("Salary"),
+                ),
+              ),
+              const PopupMenuItem(
+                value: 4,
+                child: ListTile(
+                  leading: Icon(Icons.people_alt_outlined),
+                  title: Text("Joint Accounts"),
+                ),
+              ),
             ],
           ),
 
           // Close Account
           PopupMenuButton<int>(
             offset: const Offset(0, 50),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
             color: Colors.white,
             icon: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.1), // ✅ FIXED: Using withValues
+                color: Colors.white.withValues(
+                  alpha: 0.1,
+                ), // ✅ FIXED: Using withValues
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: Colors.white, width: 1.2),
               ),
               child: Row(
                 children: const [
-                  Icon(Icons.person_remove_alt_1, color: Colors.white, size: 18),
+                  Icon(
+                    Icons.person_remove_alt_1,
+                    color: Colors.white,
+                    size: 18,
+                  ),
                   SizedBox(width: 6),
                 ],
               ),
@@ -670,374 +762,490 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
           ),
         ],
       ),
-      body: LayoutBuilder(builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final crossCount = _gridCountForWidth(width);
-        return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-          child: Column(
-            children: [
-              // Accounts Grid
-              GridView.builder(
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                itemCount: accounts.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossCount,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                  childAspectRatio: 1.25,
-                ),
-                itemBuilder: (context, index) {
-                  final acc = accounts[index];
-                  final isActive = acc['statusColor'] == 'active';
-                  return GestureDetector(
-                    onTap: () => handleViewDetails(acc),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 160),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE0E0E0)),
-                        boxShadow: const [BoxShadow(color: Color(0x11000000), blurRadius: 6, offset: Offset(0,4))],
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final crossCount = _gridCountForWidth(width);
+          return SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+            child: Column(
+              children: [
+                // Accounts Grid
+                GridView.builder(
+                  physics: const NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  itemCount: accounts.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossCount,
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                    childAspectRatio: 1.25,
+                  ),
+                  itemBuilder: (context, index) {
+                    final acc = accounts[index];
+                    final isActive = acc['statusColor'] == 'active';
+                    return GestureDetector(
+                      onTap: () => handleViewDetails(acc),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 160),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: const Color(0xFFE0E0E0)),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x11000000),
+                              blurRadius: 6,
+                              offset: Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Logo and Status Row
+                              Row(
+                                children: [
+                                  Container(
+                                    width: 44,
+                                    height: 44,
+                                    decoration: BoxDecoration(
+                                      color: primaryRed,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: const Icon(
+                                      Icons.account_balance,
+                                      color: Colors.white,
+                                      size: 20,
+                                    ),
+                                  ),
+                                  const Spacer(),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: isActive
+                                          ? Colors.green
+                                          : Colors.grey,
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: Text(
+                                      acc['status'] ?? '',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+
+                              // Account Type
+                              Text(
+                                acc['type'] ?? '',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+
+                              // Available Balance Label
+                              const Text(
+                                "Available Balance",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black54,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+
+                              // Balance Amount
+                              Text(
+                                acc['balance'] ?? '',
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                  color: primaryRed,
+                                ),
+                              ),
+
+                              const Spacer(),
+
+                              // Divider
+                              Container(
+                                height: 1,
+                                color: Colors.grey.shade300,
+                                margin: const EdgeInsets.symmetric(vertical: 8),
+                              ),
+
+                              // Account Details
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Account Number Row
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text(
+                                        "Account Number",
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.black87,
+                                        ),
+                                      ),
+                                      Text(
+                                        acc['maskedNumber'] ?? '',
+                                        style: const TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.black87,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 4),
+
+                                  // IFSC Code Row
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text(
+                                        "IFSC Code",
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.black87,
+                                        ),
+                                      ),
+                                      Text(
+                                        acc['ifsc'] ?? '',
+                                        style: const TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.black87,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+
+                                  // Buttons Row
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: OutlinedButton(
+                                          onPressed: () =>
+                                              handleViewDetails(acc),
+                                          style: OutlinedButton.styleFrom(
+                                            foregroundColor: primaryRed,
+                                            side: const BorderSide(
+                                              color: primaryRed,
+                                            ),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                            ),
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 8,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: const [
+                                              Icon(
+                                                Icons.remove_red_eye,
+                                                size: 16,
+                                              ),
+                                              SizedBox(width: 6),
+                                              Text("View Details"),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      OutlinedButton(
+                                        onPressed: () =>
+                                            handleDownloadStatement(acc),
+                                        style: OutlinedButton.styleFrom(
+                                          foregroundColor: primaryRed,
+                                          side: const BorderSide(
+                                            color: primaryRed,
+                                          ),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                          ),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 8,
+                                          ),
+                                        ),
+                                        child: const Icon(
+                                          Icons.download,
+                                          size: 16,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Logo and Status Row
-                            Row(
+                    );
+                  },
+                ),
+                const SizedBox(height: 22),
+
+                // Services Grid (3 cards)
+                LayoutBuilder(
+                  builder: (c, box) {
+                    final w = box.maxWidth;
+                    final columns = (w > 900) ? 3 : (w > 600 ? 2 : 1);
+                    return GridView.count(
+                      crossAxisCount: columns,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
+                      childAspectRatio: 3.2,
+                      children: [
+                        _serviceCard(Icons.verified, "Update KYC", () {
+                          Navigator.pushNamed(context, '/updateKYC');
+                        }),
+                        _serviceCard(Icons.article, "Account Statement", () {
+                          Navigator.pushNamed(context, '/accountStatement');
+                        }),
+                        _serviceCard(Icons.book_online, "Cheque Book", () {
+                          Navigator.pushNamed(context, '/chequeBookRequest');
+                        }),
+                      ],
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 22),
+
+                // Transactions card
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFE0E0E0)),
+                  ),
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                "Recent Transactions",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                showAllTransactions
+                                    ? "All transactions across all accounts"
+                                    : "Latest ${displayedTransactions.length} transactions across all accounts",
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.black54,
+                                ),
+                              ),
+                            ],
+                          ),
+                          ElevatedButton(
+                            onPressed: toggleTransactionsView,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: primaryRed,
+                            ),
+                            child: Text(
+                              showAllTransactions ? "Show Less" : "View All",
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Column(
+                        children: displayedTransactions.map((txn) {
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: const Color(0xFFEDEDED),
+                              ),
+                              color: Colors.white,
+                            ),
+                            child: Row(
                               children: [
                                 Container(
                                   width: 44,
                                   height: 44,
                                   decoration: BoxDecoration(
-                                    color: primaryRed,
                                     borderRadius: BorderRadius.circular(8),
+                                    color: Colors.grey.shade100,
                                   ),
-                                  child: const Icon(Icons.account_balance, color: Colors.white, size: 20),
-                                ),
-                                const Spacer(),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                  decoration: BoxDecoration(
-                                    color: isActive ? Colors.green : Colors.grey,
-                                    borderRadius: BorderRadius.circular(6),
+                                  child: Center(
+                                    child: getTransactionIcon(txn['icon']),
                                   ),
-                                  child: Text(acc['status'] ?? '', style: const TextStyle(color: Colors.white, fontSize: 12)),
-                                )
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            
-                            // Account Type
-                            Text(
-                              acc['type'] ?? '', 
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold, 
-                                fontSize: 16,
-                                color: Colors.black87,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            
-                            // Available Balance Label
-                            const Text(
-                              "Available Balance",
-                              style: TextStyle(
-                                fontSize: 12, 
-                                fontWeight: FontWeight.w500, 
-                                color: Colors.black54
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            
-                            // Balance Amount
-                            Text(
-                              acc['balance'] ?? '', 
-                              style: const TextStyle(
-                                fontSize: 20, 
-                                fontWeight: FontWeight.bold, 
-                                color: primaryRed
-                              ),
-                            ),
-                            
-                            const Spacer(),
-                            
-                            // Divider
-                            Container(
-                              height: 1,
-                              color: Colors.grey.shade300,
-                              margin: const EdgeInsets.symmetric(vertical: 8),
-                            ),
-                            
-                            // Account Details
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Account Number Row
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      "Account Number",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.black87,
-                                      ),
-                                    ),
-                                    Text(
-                                      acc['maskedNumber'] ?? '',
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.black87,
-                                      ),
-                                    ),
-                                  ],
                                 ),
-                                const SizedBox(height: 4),
-                                
-                                // IFSC Code Row  
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    const Text(
-                                      "IFSC Code",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.black87,
-                                      ),
-                                    ),
-                                    Text(
-                                      acc['ifsc'] ?? '',
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.black87,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 8),
-                                
-                                // Buttons Row
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: OutlinedButton(
-                                        onPressed: () => handleViewDetails(acc),
-                                        style: OutlinedButton.styleFrom(
-                                          foregroundColor: primaryRed,
-                                          side: const BorderSide(color: primaryRed),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                                          padding: const EdgeInsets.symmetric(vertical: 8),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        txn['title'] ?? '',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
                                         ),
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: const [
-                                            Icon(Icons.remove_red_eye, size: 16),
-                                            SizedBox(width: 6),
-                                            Text("View Details")
-                                          ],
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        txn['account'] ?? '',
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.black54,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        "Ref: ${txn['reference'] ?? ''}",
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          color: Colors.black45,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      txn['amount'] ?? '',
+                                      style: TextStyle(
+                                        color: getTransactionAmountColor(
+                                          txn['type'],
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
-                                    OutlinedButton(
-                                      onPressed: () => handleDownloadStatement(acc),
-                                      style: OutlinedButton.styleFrom(
-                                        foregroundColor: primaryRed,
-                                        side: const BorderSide(color: primaryRed),
-                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      txn['date'] ?? '',
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        color: Colors.black54,
                                       ),
-                                      child: const Icon(Icons.download, size: 16),
-                                    )
+                                    ),
                                   ],
-                                )
+                                ),
                               ],
                             ),
-                          ],
-                        ),
+                          );
+                        }).toList(),
                       ),
-                    ),
-                  );
-                },
-              ),
-              const SizedBox(height: 22),
+                    ],
+                  ),
+                ),
 
-              // Services Grid (3 cards)
-              LayoutBuilder(builder: (c, box) {
-                final w = box.maxWidth;
-                final columns = (w > 900) ? 3 : (w > 600 ? 2 : 1);
-                return GridView.count(
-                  crossAxisCount: columns,
+                const SizedBox(height: 22),
+
+                // Monthly stats
+                GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  childAspectRatio: 3.2,
-                  children: [
-                    _serviceCard(Icons.verified, "Update KYC", () {
-                      Navigator.pushNamed(context, '/updateKYC');
-                    }),
-                    _serviceCard(Icons.article, "Account Statement", () {
-                      Navigator.pushNamed(context, '/accountStatement');
-                    }),
-                    _serviceCard(Icons.book_online, "Cheque Book", () {
-                      Navigator.pushNamed(context, '/chequeBookRequest');
-                    }),
-                  ],
-                );
-              }),
-
-              const SizedBox(height: 22),
-
-              // Transactions card
-              Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFE0E0E0)),
-                ),
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text("Recent Transactions", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                            const SizedBox(height: 4),
-                            Text(
-                              showAllTransactions 
-                                ? "All transactions across all accounts" 
-                                : "Latest ${displayedTransactions.length} transactions across all accounts", 
-                              style: const TextStyle(fontSize: 12, color: Colors.black54)
+                  itemCount: monthlyStats.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: (width > 900) ? 3 : (width > 600 ? 2 : 1),
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: 3,
+                  ),
+                  itemBuilder: (context, idx) {
+                    final stat = monthlyStats[idx];
+                    return Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Colors.white,
+                        border: Border.all(color: const Color(0xFFE0E0E0)),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade100,
+                              borderRadius: BorderRadius.circular(8),
                             ),
-                          ],
-                        ),
-                        ElevatedButton(
-                          onPressed: toggleTransactionsView,
-                          style: ElevatedButton.styleFrom(backgroundColor: primaryRed),
-                          child: Text(
-                            showAllTransactions ? "Show Less" : "View All", 
-                            style: const TextStyle(color: Colors.white)
+                            child: Icon(stat['icon'] as IconData),
                           ),
-                        )
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Column(
-                      children: displayedTransactions.map((txn) {
-                        return Container(
-                          margin: const EdgeInsets.only(bottom: 8),
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFFEDEDED)),
-                            color: Colors.white,
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 44,
-                                height: 44,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  color: Colors.grey.shade100,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  stat['title'] ?? '',
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                                child: Center(child: getTransactionIcon(txn['icon'])),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(txn['title'] ?? '', style: const TextStyle(fontWeight: FontWeight.bold)),
-                                    const SizedBox(height: 4),
-                                    Text(txn['account'] ?? '', style: const TextStyle(fontSize: 12, color: Colors.black54)),
-                                    const SizedBox(height: 2),
-                                    Text("Ref: ${txn['reference'] ?? ''}", style: const TextStyle(fontSize: 11, color: Colors.black45)),
-                                  ],
+                                const SizedBox(height: 4),
+                                Text(
+                                  stat['amount'] ?? '',
+                                  style: TextStyle(
+                                    color: stat['amountColor'] as Color,
+                                  ),
                                 ),
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(txn['amount'] ?? '', style: TextStyle(color: getTransactionAmountColor(txn['type']))),
-                                  const SizedBox(height: 6),
-                                  Text(txn['date'] ?? '', style: const TextStyle(fontSize: 11, color: Colors.black54)),
-                                ],
-                              )
-                            ],
+                                const SizedBox(height: 2),
+                                Text(
+                                  "${stat['change'] ?? ''} ${stat['changeText'] ?? ''}",
+                                  style: const TextStyle(fontSize: 12),
+                                ),
+                              ],
+                            ),
                           ),
-                        );
-                      }).toList(),
-                    )
-                  ],
+                        ],
+                      ),
+                    );
+                  },
                 ),
-              ),
-
-              const SizedBox(height: 22),
-
-              // Monthly stats
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: monthlyStats.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: (width > 900) ? 3 : (width > 600 ? 2 : 1),
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 3,
-                ),
-                itemBuilder: (context, idx) {
-                  final stat = monthlyStats[idx];
-                  return Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Colors.white,
-                      border: Border.all(color: const Color(0xFFE0E0E0)),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 44, height: 44,
-                          decoration: BoxDecoration(color: Colors.grey.shade100, borderRadius: BorderRadius.circular(8)),
-                          child: Icon(stat['icon'] as IconData),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(stat['title'] ?? '', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
-                              const SizedBox(height: 4),
-                              Text(stat['amount'] ?? '', style: TextStyle(color: stat['amountColor'] as Color)),
-                              const SizedBox(height: 2),
-                              Text("${stat['change'] ?? ''} ${stat['changeText'] ?? ''}", style: const TextStyle(fontSize: 12)),
-                            ],
-                          ),
-                        )
-                      ],
-                    ),
-                  );
-                },
-              )
-            ],
-          ),
-        );
-      }),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -1096,14 +1304,14 @@ class _MyAccountsPageState extends State<MyAccountsPage> {
                 onPressed: onTap,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: primaryRed,
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 10,
+                  ),
                 ),
                 child: Text(
-                  buttonText, 
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                  ),
+                  buttonText,
+                  style: const TextStyle(color: Colors.white, fontSize: 12),
                 ),
               ),
             ),

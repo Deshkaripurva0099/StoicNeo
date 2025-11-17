@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:neobank/widgets/layout.dart';
-import 'package:neobank/widgets/topbar.dart';
 
 class InternationalTransferPage extends StatefulWidget {
   const InternationalTransferPage({super.key});
@@ -364,7 +363,19 @@ class _InternationalTransferPageState extends State<InternationalTransferPage> {
               child: const Text("Back"),
             ),
             ElevatedButton(
-              onPressed: selectedCountry != null ? handleNext : null,
+              onPressed: selectedCountry != null
+                  ? () {
+                      handleNext(); // keep your existing method if needed
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text("Transfer Successful!"),
+                          behavior: SnackBarBehavior.floating,
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                    }
+                  : null,
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF900603),
                 foregroundColor: Colors.white,
@@ -376,7 +387,6 @@ class _InternationalTransferPageState extends State<InternationalTransferPage> {
                   vertical: 12,
                 ),
               ),
-
               child: const Text("Confirm & Send Transfer"),
             ),
           ],

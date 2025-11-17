@@ -17,7 +17,7 @@ class SecurityOption {
 }
 
 class SecurityOptions extends StatelessWidget {
-  const SecurityOptions({Key? key}) : super(key: key);
+  const SecurityOptions({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +48,7 @@ class SecurityOptions extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isMobile = constraints.maxWidth < 600;
-        
+
         return Container(
           padding: EdgeInsets.all(isMobile ? 15 : 20),
           decoration: BoxDecoration(
@@ -80,7 +80,9 @@ class SecurityOptions extends StatelessWidget {
                 ),
               ),
               SizedBox(height: isMobile ? 12 : 15),
-              ...options.map((option) => _buildSecurityCard(context, option, isMobile)).toList(),
+              ...options.map(
+                (option) => _buildSecurityCard(context, option, isMobile),
+              ),
             ],
           ),
         );
@@ -88,18 +90,17 @@ class SecurityOptions extends StatelessWidget {
     );
   }
 
-  Widget _buildSecurityCard(BuildContext context, SecurityOption option, bool isMobile) {
+  Widget _buildSecurityCard(
+    BuildContext context,
+    SecurityOption option,
+    bool isMobile,
+  ) {
     return Container(
       margin: EdgeInsets.only(bottom: isMobile ? 10 : 12),
       padding: EdgeInsets.all(isMobile ? 12 : 15),
       decoration: BoxDecoration(
         color: option.color.withOpacity(0.05),
-        border: Border(
-          left: BorderSide(
-            color: option.color,
-            width: 5,
-          ),
-        ),
+        border: Border(left: BorderSide(color: option.color, width: 5)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -114,11 +115,7 @@ class SecurityOptions extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(
-                      option.icon,
-                      size: 24,
-                      color: option.color,
-                    ),
+                    Icon(option.icon, size: 24, color: option.color),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -153,11 +150,7 @@ class SecurityOptions extends StatelessWidget {
             )
           : Row(
               children: [
-                Icon(
-                  option.icon,
-                  size: 30,
-                  color: option.color,
-                ),
+                Icon(option.icon, size: 30, color: option.color),
                 const SizedBox(width: 15),
                 Expanded(
                   child: Column(
@@ -188,7 +181,11 @@ class SecurityOptions extends StatelessWidget {
     );
   }
 
-  Widget _buildButton(BuildContext context, SecurityOption option, bool isMobile) {
+  Widget _buildButton(
+    BuildContext context,
+    SecurityOption option,
+    bool isMobile,
+  ) {
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(

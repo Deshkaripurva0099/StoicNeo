@@ -74,19 +74,18 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                     "Money Transfer",
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 28,
+                      fontSize: 22,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 6),
+                  SizedBox(height: 4),
                   Text(
                     "Send money instantly and securely to anyone, anywhere",
-                    style: TextStyle(color: Color(0xFFF0F0F0), fontSize: 14),
+                    style: TextStyle(color: Color(0xFFF0F0F0), fontSize: 12),
                   ),
                 ],
               ),
             ),
-
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -96,8 +95,8 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                       int crossAxisCount = constraints.maxWidth > 1000
                           ? 3
                           : constraints.maxWidth > 600
-                          ? 2
-                          : 1;
+                              ? 2
+                              : 1;
 
                       return GridView.builder(
                         itemCount: options.length,
@@ -128,7 +127,6 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                       );
                     },
                   ),
-
                   const SizedBox(height: 30),
                   buildQuickTransferSection(context),
                   const SizedBox(height: 20),
@@ -234,7 +232,6 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                     title,
                     style: const TextStyle(
                       fontSize: 12,
-
                       fontWeight: FontWeight.bold,
                     ),
                   ),

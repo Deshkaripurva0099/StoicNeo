@@ -1,31 +1,15 @@
 import 'package:flutter/material.dart';
-import 'aadhar_verification_form.dart';
 
-class NeobankAccountOpenForm extends StatefulWidget {
-  const NeobankAccountOpenForm({super.key});
+class VideoKycForm extends StatefulWidget {
+  const VideoKycForm({super.key});
 
   @override
-  State<NeobankAccountOpenForm> createState() => _NeobankAccountOpenFormState();
+  State<VideoKycForm> createState() => _VideoKycFormState();
 }
 
-class _NeobankAccountOpenFormState extends State<NeobankAccountOpenForm> {
-  final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _mobileController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
-
-  bool _isFormValid() {
-    return _fullNameController.text.trim().isNotEmpty &&
-        _mobileController.text.trim().isNotEmpty &&
-        _emailController.text.trim().isNotEmpty;
-  }
-
-  @override
-  void dispose() {
-    _fullNameController.dispose();
-    _mobileController.dispose();
-    _emailController.dispose();
-    super.dispose();
-  }
+class _VideoKycFormState extends State<VideoKycForm> {
+  bool _kycStarted = false;
+  bool _kycCompleted = false;
 
   @override
   Widget build(BuildContext context) {
@@ -40,11 +24,20 @@ class _NeobankAccountOpenFormState extends State<NeobankAccountOpenForm> {
         elevation: 0,
       ),
       body: Center(
-        child: SizedBox(
-          width:
-              MediaQuery.of(context).size.width * 0.7, // Increased width to 70%
+        child: Container(
+          width: MediaQuery.of(context).size.width * 0.9,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
           child: SingleChildScrollView(
-            // Re-adding SingleChildScrollView to prevent overflow if content exceeds height
             child: Padding(
               padding: const EdgeInsets.all(20.0),
               child: Column(
@@ -68,42 +61,79 @@ class _NeobankAccountOpenFormState extends State<NeobankAccountOpenForm> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _buildStepIndicator(1, "Personal", true),
-                        _buildConnector(true), // Active for step 1
+                        _buildStepIndicator(1, "Personal", false),
+                        _buildConnector(true), // Active for step 1-2-3-4
                         _buildStepIndicator(2, "Aadhar", false),
-                        _buildConnector(false),
+                        _buildConnector(true), // Active for step 2-3-4
                         _buildStepIndicator(3, "PAN", false),
-                        _buildConnector(false),
-                        _buildStepIndicator(4, "Video KYC", false),
+                        _buildConnector(true), // Active for step 3-4
+                        _buildStepIndicator(4, "Video KYC", true),
                       ],
                     ),
                   ),
                   const SizedBox(height: 30),
                   const Text(
-                    "Personal Details",
+                    "Video KYC",
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 20),
-                  _buildTextField(
-                    "Full Name",
-                    "Enter your full name",
-                    _fullNameController,
-                    onChanged: (value) => setState(() {}),
+                  const Text(
+                    "Please ensure you are in a well-lit area and have your ID ready.",
+                    style: TextStyle(fontSize: 16, color: Colors.grey),
                   ),
                   const SizedBox(height: 20),
-                  _buildTextField(
-                    "Mobile Number",
-                    "Enter your mobile number",
-                    _mobileController,
-                    onChanged: (value) => setState(() {}),
-                  ),
-                  const SizedBox(height: 20),
-                  _buildTextField(
-                    "Email",
-                    "Enter your email",
-                    _emailController,
-                    onChanged: (value) => setState(() {}),
-                  ),
+                  if (!_kycStarted)
+                    ElevatedButton(
+                      onPressed: () {
+                        setState(() {
+                          _kycStarted = true;
+                        });
+                        // Handle Start Video KYC
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color.fromARGB(255, 148, 12, 3),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 15),
+                        textStyle: const TextStyle(fontSize: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: const Text("Start Video KYC"),
+                    ),
+                  if (_kycStarted && !_kycCompleted) ...[
+                    const SizedBox(height: 20),
+                    const Text(
+                      "Video KYC in progress...",
+                      style: TextStyle(fontSize: 16, color: Colors.blue),
+                    ),
+                    const SizedBox(height: 20),
+                    ElevatedButton(
+                      onPressed: () {
+                        setState(() {
+                          _kycCompleted = true;
+                        });
+                        // Handle Complete Video KYC
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color.fromARGB(255, 148, 12, 3),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 15),
+                        textStyle: const TextStyle(fontSize: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: const Text("Complete Video KYC"),
+                    ),
+                  ],
+                  if (_kycCompleted) ...[
+                    const SizedBox(height: 20),
+                    const Text(
+                      "Video KYC completed successfully!",
+                      style: TextStyle(fontSize: 16, color: Colors.green),
+                    ),
+                  ],
                   const SizedBox(height: 40),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -130,15 +160,9 @@ class _NeobankAccountOpenFormState extends State<NeobankAccountOpenForm> {
                         ),
                       ),
                       ElevatedButton.icon(
-                        onPressed: _isFormValid()
+                        onPressed: _kycCompleted
                             ? () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const AadharVerificationForm(),
-                                  ),
-                                );
+                                // Handle Next action, e.g., navigate to next form or complete
                               }
                             : null,
                         icon: const Icon(Icons.arrow_forward),
@@ -191,41 +215,6 @@ class _NeobankAccountOpenFormState extends State<NeobankAccountOpenForm> {
           style: TextStyle(
             color: isActive ? Colors.black : Colors.grey,
             fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildTextField(
-    String label,
-    String hint,
-    TextEditingController controller, {
-    void Function(String)? onChanged,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-        ),
-        const SizedBox(height: 8),
-        TextField(
-          controller: controller,
-          onChanged: onChanged,
-          decoration: InputDecoration(
-            hintText: hint,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide.none,
-            ),
-            filled: true,
-            fillColor: Colors.grey.shade200,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 12,
-            ),
           ),
         ),
       ],

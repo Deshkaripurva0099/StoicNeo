@@ -21,19 +21,22 @@ class _PersonalDetailsPageState extends State<PersonalDetailsPage> {
       mobileController.text.isNotEmpty &&
       emailController.text.isNotEmpty;
 
+  void _hideKeyboard() {
+    FocusScope.of(context).unfocus();
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
 
     // ✅ Wrap Scaffold inside AppLayout to show Topbar + Drawer
-    return AppLayout(
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF4F4F4),
-        body: GestureDetector(
-          onTap: () {
-            FocusScope.of(context).unfocus(); // 🔹 Keyboard hide
-          },
-          child: Center(
+    return GestureDetector(
+      onTap: _hideKeyboard,
+      behavior: HitTestBehavior.opaque,
+      child: AppLayout(
+        child: Scaffold(
+          backgroundColor: const Color(0xFFF4F4F4),
+          body: Center(
             child: SingleChildScrollView(
               child: SizedBox(
                 width: screenWidth > 800 ? 550 : screenWidth * 0.9,
@@ -139,6 +142,7 @@ class _PersonalDetailsPageState extends State<PersonalDetailsPage> {
                             ElevatedButton.icon(
                               onPressed: isFormValid
                                   ? () {
+                                      _hideKeyboard(); // Hide keyboard before navigation
                                       Navigator.pushNamed(
                                         context,
                                         '/aadharVerification',
@@ -266,6 +270,7 @@ class _PersonalDetailsPageState extends State<PersonalDetailsPage> {
         TextField(
           controller: controller,
           keyboardType: keyboardType,
+          textInputAction: TextInputAction.next,
           onChanged: onChanged,
           decoration: InputDecoration(
             prefixIcon: icon != null

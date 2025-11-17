@@ -1,15 +1,31 @@
 import 'package:flutter/material.dart';
+import 'aadhar_verification_form.dart';
 
-class VideoKycForm extends StatefulWidget {
-  const VideoKycForm({super.key});
+class NeobankAccountOpenForm extends StatefulWidget {
+  const NeobankAccountOpenForm({super.key});
 
   @override
-  State<VideoKycForm> createState() => _VideoKycFormState();
+  State<NeobankAccountOpenForm> createState() => _NeobankAccountOpenFormState();
 }
 
-class _VideoKycFormState extends State<VideoKycForm> {
-  bool _kycStarted = false;
-  bool _kycCompleted = false;
+class _NeobankAccountOpenFormState extends State<NeobankAccountOpenForm> {
+  final TextEditingController _fullNameController = TextEditingController();
+  final TextEditingController _mobileController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+
+  bool _isFormValid() {
+    return _fullNameController.text.trim().isNotEmpty &&
+        _mobileController.text.trim().isNotEmpty &&
+        _emailController.text.trim().isNotEmpty;
+  }
+
+  @override
+  void dispose() {
+    _fullNameController.dispose();
+    _mobileController.dispose();
+    _emailController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +40,22 @@ class _VideoKycFormState extends State<VideoKycForm> {
         elevation: 0,
       ),
       body: Center(
-        child: SizedBox(
-          width: MediaQuery.of(context).size.width * 0.7,
+        child: Container(
+          width:
+              MediaQuery.of(context).size.width * 0.9, // Increased width to 90%
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
           child: SingleChildScrollView(
+            // Re-adding SingleChildScrollView to prevent overflow if content exceeds height
             child: Padding(
               padding: const EdgeInsets.all(20.0),
               child: Column(
@@ -50,79 +79,42 @@ class _VideoKycFormState extends State<VideoKycForm> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _buildStepIndicator(1, "Personal", false),
-                        _buildConnector(true), // Active for step 1-2-3-4
+                        _buildStepIndicator(1, "Personal", true),
+                        _buildConnector(true), // Active for step 1
                         _buildStepIndicator(2, "Aadhar", false),
-                        _buildConnector(true), // Active for step 2-3-4
+                        _buildConnector(false),
                         _buildStepIndicator(3, "PAN", false),
-                        _buildConnector(true), // Active for step 3-4
-                        _buildStepIndicator(4, "Video KYC", true),
+                        _buildConnector(false),
+                        _buildStepIndicator(4, "Video KYC", false),
                       ],
                     ),
                   ),
                   const SizedBox(height: 30),
                   const Text(
-                    "Video KYC",
+                    "Personal Details",
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 20),
-                  const Text(
-                    "Please ensure you are in a well-lit area and have your ID ready.",
-                    style: TextStyle(fontSize: 16, color: Colors.grey),
+                  _buildTextField(
+                    "Full Name",
+                    "Enter your full name",
+                    _fullNameController,
+                    onChanged: (value) => setState(() {}),
                   ),
                   const SizedBox(height: 20),
-                  if (!_kycStarted)
-                    ElevatedButton(
-                      onPressed: () {
-                        setState(() {
-                          _kycStarted = true;
-                        });
-                        // Handle Start Video KYC
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color.fromARGB(255, 148, 12, 3),
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        textStyle: const TextStyle(fontSize: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: const Text("Start Video KYC"),
-                    ),
-                  if (_kycStarted && !_kycCompleted) ...[
-                    const SizedBox(height: 20),
-                    const Text(
-                      "Video KYC in progress...",
-                      style: TextStyle(fontSize: 16, color: Colors.blue),
-                    ),
-                    const SizedBox(height: 20),
-                    ElevatedButton(
-                      onPressed: () {
-                        setState(() {
-                          _kycCompleted = true;
-                        });
-                        // Handle Complete Video KYC
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color.fromARGB(255, 148, 12, 3),
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        textStyle: const TextStyle(fontSize: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: const Text("Complete Video KYC"),
-                    ),
-                  ],
-                  if (_kycCompleted) ...[
-                    const SizedBox(height: 20),
-                    const Text(
-                      "Video KYC completed successfully!",
-                      style: TextStyle(fontSize: 16, color: Colors.green),
-                    ),
-                  ],
+                  _buildTextField(
+                    "Mobile Number",
+                    "Enter your mobile number",
+                    _mobileController,
+                    onChanged: (value) => setState(() {}),
+                  ),
+                  const SizedBox(height: 20),
+                  _buildTextField(
+                    "Email",
+                    "Enter your email",
+                    _emailController,
+                    onChanged: (value) => setState(() {}),
+                  ),
                   const SizedBox(height: 40),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -149,9 +141,15 @@ class _VideoKycFormState extends State<VideoKycForm> {
                         ),
                       ),
                       ElevatedButton.icon(
-                        onPressed: _kycCompleted
+                        onPressed: _isFormValid()
                             ? () {
-                                // Handle Next action, e.g., navigate to next form or complete
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        const AadharVerificationForm(),
+                                  ),
+                                );
                               }
                             : null,
                         icon: const Icon(Icons.arrow_forward),
@@ -204,6 +202,41 @@ class _VideoKycFormState extends State<VideoKycForm> {
           style: TextStyle(
             color: isActive ? Colors.black : Colors.grey,
             fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTextField(
+    String label,
+    String hint,
+    TextEditingController controller, {
+    void Function(String)? onChanged,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: controller,
+          onChanged: onChanged,
+          decoration: InputDecoration(
+            hintText: hint,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide.none,
+            ),
+            filled: true,
+            fillColor: Colors.grey.shade200,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 12,
+            ),
           ),
         ),
       ],

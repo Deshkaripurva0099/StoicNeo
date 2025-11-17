@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:neobank/pages/signinscreen.dart';
+import 'package:neobank/pages/Sign%20In/welcomescreen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -57,7 +57,7 @@ class _SplashScreenState extends State<SplashScreen>
       Navigator.of(context).pushReplacement(
         PageRouteBuilder(
           pageBuilder: (context, animation, secondaryAnimation) =>
-              const SigninScreen(),
+              const WelcomeCardScreen(),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             return FadeTransition(opacity: animation, child: child);
           },
@@ -87,8 +87,7 @@ class _SplashScreenState extends State<SplashScreen>
               builder: (context, child) {
                 if (_logoAnimation.value > 0) {
                   return Transform.translate(
-                    offset:
-                        Offset(
+                    offset: Offset(
                           -MediaQuery.of(context).size.width * 0.5 + 24,
                           -MediaQuery.of(context).size.height * 0.5 + 34,
                         ) *

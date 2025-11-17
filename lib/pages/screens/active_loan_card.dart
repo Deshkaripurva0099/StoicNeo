@@ -5,7 +5,7 @@ import '../../widgets/common_widgets.dart';
 import 'loan_statement.dart';
 
 class ActiveLoanCardWidget extends StatelessWidget {
-  const ActiveLoanCardWidget({Key? key}) : super(key: key);
+  const ActiveLoanCardWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

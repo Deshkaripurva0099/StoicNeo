@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:neobank/pages/Deposite/fixed_deposit.dart';
+import 'package:neobank/pages/Deposite/rd_page.dart';
+import 'package:neobank/pages/Deposite/tax_saver_fd.dart';
+import 'package:neobank/widgets/layout.dart';
 import 'dart:math';
-import 'fixed_deposit.dart';
-import 'rd_page.dart';
-import 'tax_saver_fd.dart';
-import '../widgets/layout.dart' hide ListTile; // Import AppLayout
 
 class DepositsPageUnique extends StatefulWidget {
   const DepositsPageUnique({super.key});
@@ -85,8 +85,7 @@ class _DepositsPageUniqueState extends State<DepositsPageUnique> {
       0.0,
       (sum, d) => sum + ((d["maturityAmount"] - d["amount"]) as num),
     );
-    final avgInterest =
-        deposits.map((d) => d["rate"]).reduce((a, b) => a + b) /
+    final avgInterest = deposits.map((d) => d["rate"]).reduce((a, b) => a + b) /
         deposits.length;
 
     return AppLayout(
