@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:neobank/widgets/layout.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class GeneralSettings extends StatefulWidget {
@@ -78,20 +79,14 @@ class _GeneralSettingsState extends State<GeneralSettings> {
   @override
   Widget build(BuildContext context) {
     final isDark = theme == 'Dark';
-    final backgroundColor = isDark
-        ? const Color(0xFF121212)
-        : const Color(0xFFF8F9FA);
     final cardColor = isDark ? const Color(0xFF1E1E1E) : Colors.white;
-    final textColor = isDark
-        ? const Color(0xFFF1F1F1)
-        : const Color(0xFF212529);
-    final subtitleColor = isDark
-        ? const Color(0xFFCFCFCF)
-        : const Color(0xFF6C757D);
+    final textColor =
+        isDark ? const Color(0xFFF1F1F1) : const Color(0xFF212529);
+    final subtitleColor =
+        isDark ? const Color(0xFFCFCFCF) : const Color(0xFF6C757D);
 
-    return Scaffold(
-      backgroundColor: backgroundColor,
-      body: LayoutBuilder(
+    return AppLayout(
+      child: LayoutBuilder(
         builder: (context, constraints) {
           final isMobile = constraints.maxWidth < 600;
 
@@ -129,6 +124,46 @@ class _GeneralSettingsState extends State<GeneralSettings> {
       ),
     );
   }
+
+  // return Scaffold(
+  //   backgroundColor: backgroundColor,
+  //   body: LayoutBuilder(
+  //     builder: (context, constraints) {
+  //       final isMobile = constraints.maxWidth < 600;
+
+  //       return SingleChildScrollView(
+  //         child: Column(
+  //           children: [
+  //             // Header
+  //             _buildHeader(isMobile),
+
+  //             // Content
+  //             Padding(
+  //               padding: EdgeInsets.all(isMobile ? 12 : 16),
+  //               child: isMobile
+  //                   ? _buildMobileLayout(
+  //                       cardColor,
+  //                       textColor,
+  //                       subtitleColor,
+  //                       isMobile,
+  //                     )
+  //                   : _buildDesktopLayout(
+  //                       cardColor,
+  //                       textColor,
+  //                       subtitleColor,
+  //                       isMobile,
+  //                     ),
+  //             ),
+
+  //             // Footer Buttons
+  //             _buildFooterButtons(isMobile),
+  //             SizedBox(height: isMobile ? 20 : 0),
+  //           ],
+  //         ),
+  //       );
+  //     },
+  //   ),
+  // );
 
   Widget _buildHeader(bool isMobile) {
     return Container(
@@ -169,21 +204,21 @@ class _GeneralSettingsState extends State<GeneralSettings> {
             ),
           ),
           SizedBox(width: isMobile ? 8 : 16),
-          ElevatedButton.icon(
-            onPressed: () => Navigator.pop(context),
-            icon: Icon(Icons.arrow_back, size: isMobile ? 14 : 16),
-            label: Text(isMobile ? 'Back' : 'Back'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF900603),
-              foregroundColor: Colors.white,
-              side: const BorderSide(color: Colors.white, width: 2),
-              padding: EdgeInsets.symmetric(
-                horizontal: isMobile ? 8 : 12,
-                vertical: isMobile ? 6 : 8,
-              ),
-              textStyle: TextStyle(fontSize: isMobile ? 12 : 14),
-            ),
-          ),
+          // ElevatedButton.icon(
+          //   onPressed: () => Navigator.pop(context),
+          //   icon: Icon(Icons.arrow_back, size: isMobile ? 14 : 16),
+          //   label: Text(isMobile ? 'Back' : 'Back'),
+          //   style: ElevatedButton.styleFrom(
+          //     backgroundColor: const Color(0xFF900603),
+          //     foregroundColor: Colors.white,
+          //     side: const BorderSide(color: Colors.white, width: 2),
+          //     padding: EdgeInsets.symmetric(
+          //       horizontal: isMobile ? 8 : 12,
+          //       vertical: isMobile ? 6 : 8,
+          //     ),
+          //     textStyle: TextStyle(fontSize: isMobile ? 12 : 14),
+          //   ),
+          // ),
         ],
       ),
     );

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:neobank/pages/Deposite/deposit.dart';
 import 'package:neobank/pages/Deposite/fixed_deposit.dart';
 import 'package:neobank/pages/Deposite/rd_page.dart';
+import 'package:neobank/pages/Money/paybills_page.dart';
+import 'package:neobank/pages/Money/send_money_page.dart';
+import 'package:neobank/pages/MyAccount/clientchequebook.dart';
 import 'package:neobank/pages/screens/loan_dashboard.dart';
 import 'package:neobank/widgets/layout.dart';
 import 'servicesstyle.dart'; // ✅ Import your style file
@@ -119,18 +122,30 @@ class _ServicesPageState extends State<ServicesPage> {
         service == "Block / Unblock Card" ||
         service == "Change Card PIN") {
       Navigator.pushNamed(context, '/cards');
+    } else if (service == "UPI Payments") {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const SendMoneyPage()),
+      );
+    } else if (service == "Bill Payments") {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const PayBillsPage()),
+      );
     } else if (service == "Set Spending Limit" ||
         service == "Fund Transfer" ||
-        service == "UPI Payments" ||
-        service == "Bill Payments" ||
         service == "Add Beneficiary" ||
         service == "Mobile Banking") {
       Navigator.pushNamed(context, '/pages/money_transfer_page');
+    } else if (service == "Cheque Book Request") {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const ChequeBookRequest()),
+      );
     } else if (service == "Report Fraud" ||
         service == "Raise Service Request" ||
         service == "Feedback / Complaint" ||
-        service == "Stop Cheque Payment" ||
-        service == "Cheque Book Request") {
+        service == "Stop Cheque Payment") {
       Navigator.pushNamed(context, '/complaints');
     } else {
       ScaffoldMessenger.of(
@@ -142,150 +157,153 @@ class _ServicesPageState extends State<ServicesPage> {
   @override
   Widget build(BuildContext context) {
     return AppLayout(
-      child: Stack(
+        child: Stack(children: [
+      Column(
         children: [
+          // ===== FIXED HEADER =====
           Container(
-            color: const Color.fromARGB(255, 246, 243, 243),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // ===== HEADER =====
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 20,
-                      horizontal: 24,
-                    ),
-                    decoration: const BoxDecoration(color: Color(0xFF900603)),
-                    child: const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Services",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(height: 8),
-                        Text(
-                          "Explore all the banking services we provide",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.normal,
-                          ),
-                        ),
-                      ],
-                    ),
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 24),
+            decoration: const BoxDecoration(color: Color(0xFF900603)),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Services",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
                   ),
-                  const SizedBox(height: 20),
-                  // 🔹 Category-wise list
-                  ...serviceCategories.map((cat) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 16),
-                          child: Text(
-                            cat["category"],
-                            style: kCategoryTitleStyle,
+                ),
+                SizedBox(height: 8),
+                Text(
+                  "Explore all the banking services we provide",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // ===== SCROLLABLE CONTENT =====
+          Expanded(
+            child: Container(
+              color: const Color.fromARGB(255, 246, 243, 243),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 20),
+                    // 🔹 Category-wise list
+                    ...serviceCategories.map((cat) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(left: 16),
+                            child: Text(
+                              cat["category"],
+                              style: kCategoryTitleStyle,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 10),
-                        GridView.count(
-                          crossAxisCount: 2,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          childAspectRatio: 1.2,
-                          children: List.generate(
-                            (cat["services"] as List).length,
-                            (index) {
-                              final service = cat["services"][index];
-                              final serviceLabel = service["label"];
-                              final isHovered =
-                                  hoveredServices[serviceLabel] ?? false;
-                              return MouseRegion(
-                                onEnter: (_) => setState(
-                                  () => hoveredServices[serviceLabel] = true,
-                                ),
-                                onExit: (_) => setState(
-                                  () => hoveredServices[serviceLabel] = false,
-                                ),
-                                child: GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      selectedService = serviceLabel;
-                                    });
-                                  },
-                                  child: Container(
-                                    margin: const EdgeInsets.only(
-                                      left: 16,
-                                      top: 6,
-                                      right: 6,
-                                      bottom: 6,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: isHovered
-                                          ? const Color.fromARGB(
-                                              255,
-                                              154,
-                                              13,
-                                              3,
-                                            )
-                                          : Colors.white,
-                                      borderRadius: BorderRadius.circular(12),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black12,
-                                          blurRadius: 4,
-                                          offset: Offset(0, 2),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Center(
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            service["icon"],
-                                            style: const TextStyle(
-                                              fontSize: 20,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Flexible(
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                horizontal: 8.0,
-                                              ),
-                                              child: Text(
-                                                serviceLabel,
-                                                textAlign: TextAlign.center,
-                                                style: kCardTextStyle,
-                                                overflow: TextOverflow.ellipsis,
-                                                maxLines: 2,
-                                              ),
-                                            ),
+                          const SizedBox(height: 10),
+                          GridView.count(
+                            crossAxisCount: 2,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            childAspectRatio: 1.2,
+                            children: List.generate(
+                              (cat["services"] as List).length,
+                              (index) {
+                                final service = cat["services"][index];
+                                final serviceLabel = service["label"];
+                                final isHovered =
+                                    hoveredServices[serviceLabel] ?? false;
+                                return MouseRegion(
+                                  onEnter: (_) => setState(
+                                    () => hoveredServices[serviceLabel] = true,
+                                  ),
+                                  onExit: (_) => setState(
+                                    () => hoveredServices[serviceLabel] = false,
+                                  ),
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      setState(() {
+                                        selectedService = serviceLabel;
+                                      });
+                                    },
+                                    child: Container(
+                                      margin: const EdgeInsets.only(
+                                        left: 16,
+                                        top: 6,
+                                        right: 6,
+                                        bottom: 6,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: isHovered
+                                            ? const Color.fromARGB(
+                                                255,
+                                                154,
+                                                13,
+                                                3,
+                                              )
+                                            : Colors.white,
+                                        borderRadius: BorderRadius.circular(12),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black12,
+                                            blurRadius: 4,
+                                            offset: Offset(0, 2),
                                           ),
                                         ],
                                       ),
+                                      child: Center(
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Text(
+                                              service["icon"],
+                                              style: const TextStyle(
+                                                fontSize: 20,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 4),
+                                            Flexible(
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                  horizontal: 8.0,
+                                                ),
+                                                child: Text(
+                                                  serviceLabel,
+                                                  textAlign: TextAlign.center,
+                                                  style: kCardTextStyle,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  maxLines: 2,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                ),
-                              );
-                            },
+                                );
+                              },
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 16),
-                      ],
-                    );
-                  }),
-                ],
+                          const SizedBox(height: 16),
+                        ],
+                      );
+                    }),
+                  ],
+                ),
               ),
             ),
           ),
@@ -367,6 +385,6 @@ class _ServicesPageState extends State<ServicesPage> {
             ),
         ],
       ),
-    );
+    ]));
   }
 }

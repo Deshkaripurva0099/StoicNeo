@@ -161,259 +161,273 @@ class InvestmentPage extends StatelessWidget {
             ? 2
             : 3;
     return AppLayout(
-      child: SingleChildScrollView(
-        child: Column(
+        child: Column(children: [
+      // Sticky Header
+      Container(
+        width: double.infinity,
+        color: primaryColor,
+        padding: const EdgeInsets.all(20),
+        height: 140,
+        child: Stack(
           children: [
-            // everything inside remains unchanged
-            Container(
-              color: primaryColor,
-              padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 20),
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                runAlignment: WrapAlignment.center,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Text(
-                        'Investment Portfolios',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        'Grow your wealth with smart investments',
-                        style: TextStyle(
-                          color: Color(0xFFF0F0F0),
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
+            // LEFT TEXT SECTION
+            const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Investment Portfolios',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
                   ),
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    onPressed: () {},
-                    icon: Icon(Icons.add, color: Colors.white),
-                    label: Text(
-                      'Start Investing',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: Colors.white),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 10,
-                      ),
-                    ),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  'Grow your wealth with smart investments',
+                  style: TextStyle(
+                    color: Color(0xFFF0F0F0),
+                    fontSize: 14,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
 
-            // return Scaffold(
-            //   appBar: NavbarTop(),
-            //   backgroundColor: bgColor,
-            //   body: SingleChildScrollView(
-            //     child: Column(
-            //       children: [
-            //         // ...Header and Overview Suitably...
-            //         Container(
-            //           color: primaryColor,
-            //           padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 20),
-            //           child: Wrap(
-            //             alignment: WrapAlignment.spaceBetween,
-            //             runAlignment: WrapAlignment.center,
-            //             children: [
-            //               Column(
-            //                 crossAxisAlignment: CrossAxisAlignment.start,
-            //                 children: const [
-            //                   Text(
-            //                     'Investment Portfolios',
-            //                     style: TextStyle(
-            //                       fontSize: 22,
-            //                       fontWeight: FontWeight.bold,
-            //                       color: Colors.white,
-            //                     ),
-            //                   ),
-            //                   SizedBox(height: 4),
-            //                   Text(
-            //                     'Grow your wealth with smart investments',
-            //                     style: TextStyle(
-            //                       color: Color(0xFFF0F0F0),
-            //                       fontSize: 14,
-            //                     ),
-            //                   ),
-            //                 ],
-            //               ),
-            //               const SizedBox(height: 10),
-            //               OutlinedButton.icon(
-            //                 onPressed: () {},
-            //                 icon: const Icon(Icons.add, color: Colors.white),
-            //                 label: const Text(
-            //                   'Start Investing',
-            //                   style: TextStyle(
-            //                     color: Colors.white,
-            //                     fontWeight: FontWeight.w500,
-            //                   ),
-            //                 ),
-            //                 style: OutlinedButton.styleFrom(
-            //                   side: const BorderSide(color: Colors.white),
-            //                   padding: const EdgeInsets.symmetric(
-            //                     horizontal: 16,
-            //                     vertical: 10,
-            //                   ),
-            //                 ),
-            //               ),
-            //             ],
-            //           ),
-            //         ),
-            const SizedBox(height: 20),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  _overviewCard(
-                    'Total Value',
-                    '₹1,25,000',
-                    '↑ 8.5% this month',
-                    Colors.orange,
+            // BOTTOM RIGHT BUTTON
+            Positioned(
+              bottom: 0,
+              right: 0,
+              child: OutlinedButton.icon(
+                onPressed: () {},
+                icon: const Icon(Icons.add, color: Colors.white),
+                label: const Text(
+                  'Start Investing',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
                   ),
-                  _overviewCard(
-                    'Total Returns',
-                    '₹45,680',
-                    '15.2% overall',
-                    Colors.green,
+                ),
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: Colors.white),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
                   ),
-                  _overviewCard(
-                    'Goal Progress',
-                    '70%',
-                    'Retirement fund',
-                    Colors.blue,
-                  ),
-                  _overviewCard(
-                    'Risk Score',
-                    'Moderate',
-                    'Balanced portfolio',
-                    Colors.purple,
-                  ),
-                ],
+                ),
               ),
             ),
-            const SizedBox(height: 25),
-            // Investment Options Section
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-                boxShadow: const [
-                  BoxShadow(color: Colors.black12, blurRadius: 6),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    color: primaryColor,
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(15),
-                    child: const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Investment Options',
-                          style: TextStyle(
-                            fontSize: 17,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(height: 4),
-                        Text(
-                          'Explore new investment opportunities',
-                          style: TextStyle(fontSize: 14, color: Colors.white70),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(15),
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        double itemWidth =
-                            (constraints.maxWidth - (columnCount - 1) * 10) /
-                                columnCount;
-                        return Wrap(
-                          spacing: 10,
-                          runSpacing: 12,
-                          children: _investmentOptions.map((item) {
-                            return SizedBox(
-                              width: itemWidth,
-                              // use the new card widget
-                              child: InvestmentCard(item: item),
-                            );
-                          }).toList(),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          ],
+        ),
+      ),
 
-            // ...Tips section remains unchanged...
-            const SizedBox(height: 30),
-            Padding(
-              padding: const EdgeInsets.all(15),
-              child: Container(
-                padding: const EdgeInsets.all(25),
+      // Body (scrollable)
+      Expanded(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              SizedBox(height: 20),
+
+              // return Scaffold(
+              //   appBar: NavbarTop(),
+              //   backgroundColor: bgColor,
+              //   body: SingleChildScrollView(
+              //     child: Column(
+              //       children: [
+              //         // ...Header and Overview Suitably...
+              //         Container(
+              //           color: primaryColor,
+              //           padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 20),
+              //           child: Wrap(
+              //             alignment: WrapAlignment.spaceBetween,
+              //             runAlignment: WrapAlignment.center,
+              //             children: [
+              //               Column(
+              //                 crossAxisAlignment: CrossAxisAlignment.start,
+              //                 children: const [
+              //                   Text(
+              //                     'Investment Portfolios',
+              //                     style: TextStyle(
+              //                       fontSize: 22,
+              //                       fontWeight: FontWeight.bold,
+              //                       color: Colors.white,
+              //                     ),
+              //                   ),
+              //                   SizedBox(height: 4),
+              //                   Text(
+              //                     'Grow your wealth with smart investments',
+              //                     style: TextStyle(
+              //                       color: Color(0xFFF0F0F0),
+              //                       fontSize: 14,
+              //                     ),
+              //                   ),
+              //                 ],
+              //               ),
+              //               const SizedBox(height: 10),
+              //               OutlinedButton.icon(
+              //                 onPressed: () {},
+              //                 icon: const Icon(Icons.add, color: Colors.white),
+              //                 label: const Text(
+              //                   'Start Investing',
+              //                   style: TextStyle(
+              //                     color: Colors.white,
+              //                     fontWeight: FontWeight.w500,
+              //                   ),
+              //                 ),
+              //                 style: OutlinedButton.styleFrom(
+              //                   side: const BorderSide(color: Colors.white),
+              //                   padding: const EdgeInsets.symmetric(
+              //                     horizontal: 16,
+              //                     vertical: 10,
+              //                   ),
+              //                 ),
+              //               ),
+              //             ],
+              //           ),
+              //         ),
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    _overviewCard(
+                      'Total Value',
+                      '₹1,25,000',
+                      '↑ 8.5% this month',
+                      Colors.orange,
+                    ),
+                    _overviewCard(
+                      'Total Returns',
+                      '₹45,680',
+                      '15.2% overall',
+                      Colors.green,
+                    ),
+                    _overviewCard(
+                      'Goal Progress',
+                      '70%',
+                      'Retirement fund',
+                      Colors.blue,
+                    ),
+                    _overviewCard(
+                      'Risk Score',
+                      'Moderate',
+                      'Balanced portfolio',
+                      Colors.purple,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 25),
+              // Investment Options Section
+              Container(
+                margin:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(8),
                   boxShadow: const [
                     BoxShadow(color: Colors.black12, blurRadius: 6),
                   ],
                 ),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Investment Tips for Success',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                        color: Colors.black,
+                    Container(
+                      color: primaryColor,
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(15),
+                      child: const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Investment Options',
+                            style: TextStyle(
+                              fontSize: 17,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Text(
+                            'Explore new investment opportunities',
+                            style:
+                                TextStyle(fontSize: 14, color: Colors.white70),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 25),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 20,
-                      runSpacing: 15,
-                      children: _tipsList.map((tip) {
-                        return _TipCard(
-                          icon: tip['icon'],
-                          title: tip['title'],
-                          desc: tip['desc'],
-                        );
-                      }).toList(),
+                    Padding(
+                      padding: const EdgeInsets.all(15),
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          double itemWidth =
+                              (constraints.maxWidth - (columnCount - 1) * 10) /
+                                  columnCount;
+                          return Wrap(
+                            spacing: 10,
+                            runSpacing: 12,
+                            children: _investmentOptions.map((item) {
+                              return SizedBox(
+                                width: itemWidth,
+                                // use the new card widget
+                                child: InvestmentCard(item: item),
+                              );
+                            }).toList(),
+                          );
+                        },
+                      ),
                     ),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 50),
-          ],
+
+              // ...Tips section remains unchanged...
+              const SizedBox(height: 30),
+              Padding(
+                padding: const EdgeInsets.all(15),
+                child: Container(
+                  padding: const EdgeInsets.all(25),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: const [
+                      BoxShadow(color: Colors.black12, blurRadius: 6),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      const Text(
+                        'Investment Tips for Success',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                          color: Colors.black,
+                        ),
+                      ),
+                      const SizedBox(height: 25),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 20,
+                        runSpacing: 15,
+                        children: _tipsList.map((tip) {
+                          return _TipCard(
+                            icon: tip['icon'],
+                            title: tip['title'],
+                            desc: tip['desc'],
+                          );
+                        }).toList(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 50),
+            ],
+          ),
         ),
-      ),
-    );
+      )
+    ]));
   }
 }
 

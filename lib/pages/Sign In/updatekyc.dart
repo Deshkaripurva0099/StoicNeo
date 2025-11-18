@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'dart:io';
-import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 import 'package:signature/signature.dart';
@@ -34,6 +34,7 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
   CameraController? _cameraController;
   late List<CameraDescription> _cameras;
   bool _isCameraInitialized = false;
+  bool _showVideoCamera = false;
 
   // Signature variables with version 6.3.0
   final SignatureController _signatureController = SignatureController(
@@ -116,6 +117,7 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
     setState(() {
       _error = "";
       _step = 3;
+      _showVideoCamera = true; // Enable camera for video KYC
     });
   }
 
@@ -127,6 +129,7 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
         _isRecording = false;
         _videoURL = "sample-video.mp4";
         _step = 4;
+        _showVideoCamera = false; // Turn off camera after recording
       });
     });
   }
@@ -156,23 +159,6 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
     }
   }
 
-  Future<void> _saveSignature() async {
-    try {
-      final Uint8List? signatureData = await _signatureController.toPngBytes();
-      if (signatureData != null) {
-        // Signature saved successfully
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Signature saved successfully")),
-        );
-      }
-    } catch (e) {
-      debugPrint('Error saving signature: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Error saving signature")),
-      );
-    }
-  }
-
   bool get isSignatureValid => !_signatureController.isEmpty;
 
   void _handleFinalSubmit() {
@@ -196,7 +182,14 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
     if (_step == 1) {
       Navigator.pop(context);
     } else {
-      setState(() => _step--);
+      setState(() {
+        _step--;
+        if (_step == 3) {
+          _showVideoCamera = true; // Keep camera on when going back to step 3
+        } else {
+          _showVideoCamera = false; // Turn off camera for other steps
+        }
+      });
     }
   }
 
@@ -208,128 +201,138 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        padding: const EdgeInsets.all(20),
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFF900603), Color(0xFF0f172a), Color(0xFF900603)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Container(
-                    width: double.infinity,
-                    constraints: const BoxConstraints(maxWidth: 500),
-                    margin: const EdgeInsets.symmetric(vertical: 20),
-                    padding: const EdgeInsets.all(32),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [
-                          Color(0xFF900603),
-                          Color(0xFF0f172a),
-                          Color(0xFF900603)
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Colors.black54,
-                          blurRadius: 20,
-                          offset: Offset(0, 10),
+    return GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: Scaffold(
+          body: Container(
+            width: double.infinity,
+            height: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Color(0xFF900603),
+                  Color(0xFF0f172a),
+                  Color(0xFF900603)
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
+            child: SafeArea(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Container(
+                        width: double.infinity,
+                        constraints: const BoxConstraints(maxWidth: 500),
+                        margin: const EdgeInsets.symmetric(vertical: 20),
+                        padding: const EdgeInsets.all(32),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [
+                              Color(0xFF900603),
+                              Color(0xFF0f172a),
+                              Color(0xFF900603)
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(24),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Colors.black54,
+                              blurRadius: 20,
+                              offset: Offset(0, 10),
+                            ),
+                          ],
+                          border:
+                              Border.all(color: Colors.white.withOpacity(0.2)),
                         ),
-                      ],
-                      border: Border.all(color: Colors.white.withOpacity(0.2)),
-                    ),
-                    child: Column(
-                      children: [
-                        // Back button at top left inside the card - without border
-                        Align(
-                          alignment: Alignment.topLeft,
-                          child: Container(
-                            margin: const EdgeInsets.only(bottom: 20),
-                            child: TextButton.icon(
-                              onPressed: _handleBack,
-                              icon: const Icon(Icons.arrow_back_ios_new_rounded,
-                                  size: 18, color: Colors.white),
-                              label: const Text('Back',
-                                  style: TextStyle(
-                                      fontSize: 14, color: Colors.white)),
-                              style: TextButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 8),
-                                backgroundColor: Colors.transparent,
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8),
+                        child: Column(
+                          children: [
+                            // Back button at top left inside the card - without border
+                            Align(
+                              alignment: Alignment.topLeft,
+                              child: Container(
+                                margin: const EdgeInsets.only(bottom: 20),
+                                child: TextButton.icon(
+                                  onPressed: _handleBack,
+                                  icon: const Icon(
+                                      Icons.arrow_back_ios_new_rounded,
+                                      size: 18,
+                                      color: Colors.white),
+                                  label: const Text('Back',
+                                      style: TextStyle(
+                                          fontSize: 14, color: Colors.white)),
+                                  style: TextButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8, vertical: 8),
+                                    backgroundColor: Colors.transparent,
+                                    foregroundColor: Colors.white,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ),
 
-                        const Column(
-                          children: [
-                            Text(
-                              "KYC",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 32,
-                                fontWeight: FontWeight.bold,
-                              ),
+                            const Column(
+                              children: [
+                                Text(
+                                  "KYC",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 32,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  "Complete your verification in four simple steps",
+                                  style: TextStyle(
+                                    color: Color(0xFFFFE6E6),
+                                    fontSize: 16,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
                             ),
-                            SizedBox(height: 8),
-                            Text(
-                              "Complete your verification in four simple steps",
+
+                            const SizedBox(height: 32),
+
+                            _buildProgressBar(),
+
+                            const SizedBox(height: 24),
+
+                            if (!_success)
+                              _buildCurrentStep()
+                            else
+                              _buildSuccessStep(),
+
+                            const SizedBox(height: 20),
+
+                            const Text(
+                              "Regulated by RBI • Deposits insured up to ₹5,00,000",
                               style: TextStyle(
-                                color: Color(0xFFFFE6E6),
-                                fontSize: 16,
+                                color: Color(0xFFFFB3B3),
+                                fontSize: 12,
                               ),
                               textAlign: TextAlign.center,
                             ),
                           ],
                         ),
-
-                        const SizedBox(height: 32),
-
-                        _buildProgressBar(),
-
-                        const SizedBox(height: 24),
-
-                        if (!_success)
-                          _buildCurrentStep()
-                        else
-                          _buildSuccessStep(),
-
-                        const SizedBox(height: 20),
-
-                        const Text(
-                          "Regulated by RBI • Deposits insured up to ₹5,00,000",
-                          style: TextStyle(
-                            color: Color(0xFFFFB3B3),
-                            fontSize: 12,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 
   Widget _buildProgressBar() {
@@ -630,13 +633,15 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white.withOpacity(0.1)),
           ),
-          child: _videoURL != null
-              ? ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: const Icon(Icons.play_circle_fill,
-                      color: Colors.white, size: 50),
-                )
-              : const Icon(Icons.videocam, color: Colors.white54, size: 50),
+          child: _showVideoCamera && _isCameraInitialized
+              ? _buildCameraPreview() // Show live camera feed
+              : _videoURL != null
+                  ? ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: const Icon(Icons.play_circle_fill,
+                          color: Colors.white, size: 50),
+                    )
+                  : const Icon(Icons.videocam, color: Colors.white54, size: 50),
         ),
         const SizedBox(height: 20),
         Container(
@@ -707,11 +712,13 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
           ),
         ),
         const SizedBox(height: 20),
+
         const Text(
           "Take Photo:",
           style: TextStyle(color: Colors.white, fontSize: 16),
         ),
         const SizedBox(height: 8),
+
         Container(
           width: double.infinity,
           height: 200,
@@ -722,7 +729,9 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
           ),
           child: _showWebcam ? _buildCameraPreview() : _buildCapturedPhoto(),
         ),
+
         const SizedBox(height: 16),
+
         if (_showWebcam) ...[
           SizedBox(
             width: double.infinity,
@@ -763,11 +772,13 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
           ),
           const SizedBox(height: 20),
         ],
+
         const Text(
           "Draw Signature:",
           style: TextStyle(color: Colors.white, fontSize: 16),
         ),
         const SizedBox(height: 8),
+
         Container(
           width: double.infinity,
           height: 150,
@@ -782,43 +793,29 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
             backgroundColor: Colors.transparent,
           ),
         ),
+
         const SizedBox(height: 8),
-        Row(
-          children: [
-            Expanded(
-              child: ElevatedButton(
-                onPressed: () {
-                  _signatureController.clear();
-                  setState(() {});
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white10,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                child: const Text("Clear Signature"),
+
+        // Only Clear Signature button remains
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {
+              _signatureController.clear();
+              setState(() {});
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white10,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: ElevatedButton(
-                onPressed: _saveSignature,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF900603),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                child: const Text("Save Signature"),
-              ),
-            ),
-          ],
+            child: const Text("Clear Signature"),
+          ),
         ),
+
         if (_error.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(
@@ -830,7 +827,9 @@ class _UpdateKYC33State extends State<UpdateKYC33> {
             ),
           ),
         ],
+
         const SizedBox(height: 24),
+
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(

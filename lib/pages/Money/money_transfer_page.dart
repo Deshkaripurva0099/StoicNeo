@@ -59,37 +59,40 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
     ];
 
     return AppLayout(
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 32),
-              decoration: const BoxDecoration(color: Color(0xFF900603)),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Money Transfer",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
+      child: Column(
+        children: [
+          // 🔴 Fixed Header (NO CHANGE HERE)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 32),
+            decoration: const BoxDecoration(color: Color(0xFF900603)),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Money Transfer",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
                   ),
-                  SizedBox(height: 4),
-                  Text(
-                    "Send money instantly and securely to anyone, anywhere",
-                    style: TextStyle(color: Color(0xFFF0F0F0), fontSize: 12),
-                  ),
-                ],
-              ),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  "Send money instantly and securely to anyone, anywhere",
+                  style: TextStyle(color: Color(0xFFF0F0F0), fontSize: 12),
+                ),
+              ],
             ),
-            Padding(
+          ),
+
+          Expanded(
+              child: SingleChildScrollView(
+            child: Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
                 children: [
+                  // --- your complete scrolling content as it is ---
                   LayoutBuilder(
                     builder: (context, constraints) {
                       int crossAxisCount = constraints.maxWidth > 1000
@@ -136,8 +139,8 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                 ],
               ),
             ),
-          ],
-        ),
+          ))
+        ],
       ),
     );
   }
@@ -211,7 +214,6 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
   }) {
     return Expanded(
       child: SizedBox(
-        height: 150,
         child: Card(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),

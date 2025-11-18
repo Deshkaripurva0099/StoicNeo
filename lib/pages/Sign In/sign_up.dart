@@ -142,8 +142,9 @@ class _SignUpPageState extends State<SignUpPage> {
                           hint: "your.email@example.com",
                           validator: (val) {
                             if (val!.isEmpty) return "Please enter your email";
-                            if (!val.contains("@"))
+                            if (!val.contains("@")) {
                               return "Invalid email address";
+                            }
                             return null;
                           },
                         ),
@@ -157,8 +158,9 @@ class _SignUpPageState extends State<SignUpPage> {
                           keyboardType: TextInputType.phone,
                           validator: (val) {
                             if (val!.isEmpty) return "Please enter your mobile";
-                            if (val.length < 10)
+                            if (val.length < 10) {
                               return "Enter valid mobile number";
+                            }
                             return null;
                           },
                         ),

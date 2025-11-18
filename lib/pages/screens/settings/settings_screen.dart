@@ -125,11 +125,10 @@ class SettingsScreen extends StatelessWidget {
                 childAspectRatio = 1.3;
               }
 
-              return SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // 🔴 Header (as it is — no back button here)
+              return Scaffold(
+                  backgroundColor: const Color(0xFFF6F3F3),
+                  body: Column(children: [
+                    // ===== FIXED HEADER =====
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.symmetric(
@@ -160,42 +159,50 @@ class SettingsScreen extends StatelessWidget {
                       ),
                     ),
 
-                    // Main Cards Grid
-                    Padding(
+                    // ===== SCROLLABLE CONTENT =====
+                    Expanded(
+                        child: SingleChildScrollView(
                       padding: EdgeInsets.all(isMobile ? 12 : 20),
                       child: Column(
                         children: [
-                          GridView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: crossAxisCount,
-                                  mainAxisSpacing: isMobile ? 12 : 20,
-                                  crossAxisSpacing: isMobile ? 12 : 20,
-                                  childAspectRatio: childAspectRatio,
+                          // Main Cards Grid
+                          Padding(
+                            padding: EdgeInsets.all(isMobile ? 12 : 20),
+                            child: Column(
+                              children: [
+                                GridView.builder(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  gridDelegate:
+                                      SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: crossAxisCount,
+                                    mainAxisSpacing: isMobile ? 12 : 20,
+                                    crossAxisSpacing: isMobile ? 12 : 20,
+                                    childAspectRatio: childAspectRatio,
+                                  ),
+                                  itemCount: settings.length,
+                                  itemBuilder: (context, index) {
+                                    final item = settings[index];
+                                    return _buildSettingCard(
+                                        context, item, isMobile);
+                                  },
                                 ),
-                            itemCount: settings.length,
-                            itemBuilder: (context, index) {
-                              final item = settings[index];
-                              return _buildSettingCard(context, item, isMobile);
-                            },
+
+                                SizedBox(height: isMobile ? 20 : 30),
+
+                                // Extra Sections
+                                const QuickSettings(),
+                                SizedBox(height: isMobile ? 15 : 20),
+                                const AccountInfo(),
+                                SizedBox(height: isMobile ? 15 : 20),
+                                const SecurityOptions(),
+                              ],
+                            ),
                           ),
-
-                          SizedBox(height: isMobile ? 20 : 30),
-
-                          // Extra Sections
-                          const QuickSettings(),
-                          SizedBox(height: isMobile ? 15 : 20),
-                          const AccountInfo(),
-                          SizedBox(height: isMobile ? 15 : 20),
-                          const SecurityOptions(),
                         ],
                       ),
-                    ),
-                  ],
-                ),
-              );
+                    ))
+                  ]));
             },
           ),
         ),
@@ -243,7 +250,7 @@ class SettingsScreen extends StatelessWidget {
         }
       },
       child: Container(
-        padding: EdgeInsets.all(isMobile ? 16 : 20),
+        padding: EdgeInsets.all(isMobile ? 20 : 24),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
@@ -278,7 +285,7 @@ class SettingsScreen extends StatelessWidget {
             Text(
               item['title'],
               style: TextStyle(
-                fontSize: isMobile ? 16 : 18,
+                fontSize: isMobile ? 18 : 20,
                 fontWeight: FontWeight.bold,
                 color: Colors.black87,
               ),
@@ -286,14 +293,14 @@ class SettingsScreen extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            SizedBox(height: isMobile ? 6 : 8),
+            SizedBox(height: isMobile ? 4 : 6),
 
             // Description
             Expanded(
               child: Text(
                 item['description'],
                 style: TextStyle(
-                  fontSize: isMobile ? 12 : 13,
+                  fontSize: isMobile ? 14 : 16,
                   color: const Color(0xFF666666),
                   height: 1.4,
                 ),
@@ -324,7 +331,7 @@ class SettingsScreen extends StatelessWidget {
                     style: TextStyle(
                       color: const Color(0xFF960603),
                       fontWeight: FontWeight.bold,
-                      fontSize: isMobile ? 13 : 14,
+                      fontSize: isMobile ? 14 : 16,
                     ),
                   ),
                   SizedBox(width: isMobile ? 6 : 8),

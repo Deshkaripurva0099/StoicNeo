@@ -3,7 +3,6 @@ import 'package:neobank/widgets/layout.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import '../../models/settings_models.dart';
-import '../../../widgets/layout.dart'; // Import AppLayout
 
 class SecurityScreen extends StatefulWidget {
   const SecurityScreen({super.key});
@@ -203,9 +202,8 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 _buildHeader(isMobile),
                 Padding(
                   padding: EdgeInsets.all(isMobile ? 12 : 16),
-                  child: isMobile
-                      ? _buildMobileLayout()
-                      : _buildDesktopLayout(),
+                  child:
+                      isMobile ? _buildMobileLayout() : _buildDesktopLayout(),
                 ),
               ],
             ),
@@ -254,21 +252,21 @@ class _SecurityScreenState extends State<SecurityScreen> {
             ),
           ),
           SizedBox(width: isMobile ? 8 : 16),
-          ElevatedButton.icon(
-            onPressed: () => Navigator.pop(context),
-            icon: Icon(Icons.arrow_back, size: isMobile ? 14 : 16),
-            label: const Text('Back'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF960603),
-              foregroundColor: Colors.white,
-              side: const BorderSide(color: Colors.white, width: 2),
-              padding: EdgeInsets.symmetric(
-                horizontal: isMobile ? 8 : 16,
-                vertical: isMobile ? 6 : 8,
-              ),
-              textStyle: TextStyle(fontSize: isMobile ? 12 : 14),
-            ),
-          ),
+          // ElevatedButton.icon(
+          //   onPressed: () => Navigator.pop(context),
+          //   icon: Icon(Icons.arrow_back, size: isMobile ? 14 : 16),
+          //   label: const Text('Back'),
+          //   style: ElevatedButton.styleFrom(
+          //     backgroundColor: const Color(0xFF960603),
+          //     foregroundColor: Colors.white,
+          //     side: const BorderSide(color: Colors.white, width: 2),
+          //     padding: EdgeInsets.symmetric(
+          //       horizontal: isMobile ? 8 : 16,
+          //       vertical: isMobile ? 6 : 8,
+          //     ),
+          //     textStyle: TextStyle(fontSize: isMobile ? 12 : 14),
+          //   ),
+          // ),
         ],
       ),
     );
@@ -327,8 +325,8 @@ class _SecurityScreenState extends State<SecurityScreen> {
     String scoreText = securityScore >= 90
         ? 'Excellent'
         : securityScore >= 70
-        ? 'Strong'
-        : 'Weak';
+            ? 'Strong'
+            : 'Weak';
 
     return _buildCard(
       isMobile: isMobile,
@@ -479,6 +477,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
               onPressed: _handlePasswordUpdate,
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF900603),
+                foregroundColor: Colors.white,
                 padding: EdgeInsets.symmetric(vertical: isMobile ? 10 : 12),
               ),
               child: Text(

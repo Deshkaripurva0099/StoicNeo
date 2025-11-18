@@ -29,25 +29,10 @@ class _FdCalculatorPageState extends State<FdCalculatorPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Back Button and Open FD Button
+                  // Open FD Button
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      ElevatedButton(
-                        onPressed: () => Navigator.pop(context),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: fdPrimaryColor,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(25),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
-                          ),
-                        ),
-                        child: const Text("Back"),
-                      ),
                       ElevatedButton(
                         onPressed: () {
                           Navigator.push(
@@ -102,9 +87,9 @@ class _FdCalculatorPageState extends State<FdCalculatorPage> {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  const Text(
+                  Text(
                     "⭐ 8,500+ PEOPLE ARE INTERESTED",
-                    style: fdSummaryLabelText,
+                    style: fdSummaryLabelText.copyWith(color: Colors.white),
                   ),
                 ],
               ),
@@ -120,14 +105,13 @@ class _FdCalculatorPageState extends State<FdCalculatorPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 130.2,
-                        vertical: 15,
-                      ),
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 15),
                       decoration: const BoxDecoration(color: fdPrimaryColor),
                       child: const Text(
                         "Fixed Deposit Calculator",
                         style: fdCardHeaderText,
+                        textAlign: TextAlign.center,
                       ),
                     ),
                     Container(
@@ -297,7 +281,19 @@ class _FdCalculatorPageState extends State<FdCalculatorPage> {
                                   Column(
                                     children: [
                                       ElevatedButton(
-                                        onPressed: () {},
+                                        onPressed: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  FixedDepositForm(
+                                                depositAmount: depositAmount,
+                                                tenure: tenure,
+                                                interestRate: interestRate,
+                                              ),
+                                            ),
+                                          );
+                                        },
                                         style: fdPrimaryButton,
                                         child: const Text("Invest Now"),
                                       ),

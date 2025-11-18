@@ -90,6 +90,7 @@ Future<void> _showThankYouLogoutDialog(BuildContext context) async {
   await Future.delayed(const Duration(seconds: 1, milliseconds: 500));
 
   // Close the dialog
+  // ignore: use_build_context_synchronously
   Navigator.of(context).pop();
 }
 
@@ -1744,6 +1745,7 @@ class _ProfileSectionState extends State<ProfileSection> {
                   onPressed: () async {
                     await _showThankYouLogoutDialog(context);
                     Navigator.pushReplacement(
+                      // ignore: use_build_context_synchronously
                       context,
                       MaterialPageRoute(
                         builder: (context) => const WelcomeCardScreen(),

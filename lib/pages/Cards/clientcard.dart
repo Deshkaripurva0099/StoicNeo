@@ -65,111 +65,116 @@ class _ClientCardState extends State<ClientCard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: 30),
-          child: Column(
-            children: [
-              // 🔴 HEADER
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 20,
-                ),
-                color: primaryRed,
-                width: double.infinity,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'My Cards',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Your digital cards, simplified and secure',
-                      style: TextStyle(fontSize: 14, color: Color(0xFFF0F0F0)),
-                    ),
-                    const SizedBox(height: 20),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: Colors.white, width: 2),
-                          backgroundColor: primaryRed,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
-                          ),
-                        ),
-                        onPressed: () {
-                          Navigator.pushNamed(context, '/applyNewCard');
-                        },
-                        child: const Text("+ Apply for New Card"),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // 🔘 Subheading
-              const Padding(
-                padding: EdgeInsets.all(16),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Manage your debit and credit cards",
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+        backgroundColor: Colors.grey[50],
+        body: SafeArea(
+            child: Column(children: [
+          // 🔴 HEADER
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24,
+              vertical: 20,
+            ),
+            color: primaryRed,
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'My Cards',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
                   ),
                 ),
-              ),
-
-              // 🧩 RESPONSIVE GRID
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final crossAxisCount = constraints.maxWidth > 600 ? 2 : 1;
-                    final cardAspectRatio = constraints.maxWidth > 600
-                        ? 0.7
-                        : 0.65;
-
-                    return GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: cards.length,
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: crossAxisCount,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                        childAspectRatio: cardAspectRatio,
-                      ),
-                      itemBuilder: (context, index) {
-                        final card = cards[index];
-                        return _buildCardItem(card);
-                      },
-                    );
-                  },
+                const SizedBox(height: 4),
+                const Text(
+                  'Your digital cards, simplified and secure',
+                  style: TextStyle(fontSize: 14, color: Color(0xFFF0F0F0)),
                 ),
-              ),
-
-              const SizedBox(height: 30),
-
-              // ✅ Add ClientCard2 Below
-              ClientCard2(), // 👈 This displays the detailed section below
-
-              const SizedBox(height: 40),
-            ],
+                const SizedBox(height: 20),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      side: const BorderSide(color: Colors.white, width: 2),
+                      backgroundColor: primaryRed,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/applyNewCard');
+                    },
+                    child: const Text("+ Apply for New Card"),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
-    );
+
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 30),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // 🔘 Subheading
+                  const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Manage your debit and credit cards",
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 18),
+                      ),
+                    ),
+                  ),
+
+                  // 🧩 RESPONSIVE GRID
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final crossAxisCount =
+                            constraints.maxWidth > 600 ? 2 : 1;
+                        final cardAspectRatio =
+                            constraints.maxWidth > 600 ? 0.7 : 0.65;
+
+                        return GridView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: cards.length,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: crossAxisCount,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: cardAspectRatio,
+                          ),
+                          itemBuilder: (context, index) {
+                            final card = cards[index];
+                            return _buildCardItem(card);
+                          },
+                        );
+                      },
+                    ),
+                  ),
+
+                  const SizedBox(height: 30),
+
+                  // ✅ Add ClientCard2 Below
+                  ClientCard2(), // 👈 This displays the detailed section below
+
+                  const SizedBox(height: 40),
+                ],
+              ),
+            ),
+          ),
+        ])));
   }
 
   // 🔹 Single Card Item

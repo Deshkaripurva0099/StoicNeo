@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const Color primaryRed = Color(0xFF950606);
+const Color primaryRed = Color(0xFF900603);
 const Color primaryBlue = Color(0xFF007BFF);
 
 class ApplyNewCard extends StatefulWidget {

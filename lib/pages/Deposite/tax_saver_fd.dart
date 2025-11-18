@@ -95,13 +95,6 @@ class _TaxSaverFDState extends State<TaxSaverFD> {
                                 ),
                               ),
                             ),
-                            OutlinedButton(
-                              onPressed: () {
-                                Navigator.pop(context);
-                              },
-                              style: TaxSaverFDStyles.tsBackBtnOutline,
-                              child: const Text("Back"),
-                            ),
                           ],
                         ),
                       ],
@@ -213,28 +206,27 @@ class _TaxSaverFDState extends State<TaxSaverFD> {
                   Wrap(
                     spacing: 16,
                     runSpacing: 16,
-                    children:
-                        [
-                              "Save tax upto ₹1.5 Lakh under 80C",
-                              "100% Guaranteed & Safe Returns",
-                              "Start with just ₹100",
-                              "Hassle-free Setup",
-                            ]
-                            .map(
-                              (benefit) => Container(
-                                width: 160,
-                                padding: const EdgeInsets.all(16),
-                                decoration: TaxSaverFDStyles.fdBenefitCard,
-                                child: Center(
-                                  child: Text(
-                                    benefit,
-                                    textAlign: TextAlign.center,
-                                    style: TaxSaverFDStyles.fdBenefitCardTitle,
-                                  ),
-                                ),
+                    children: [
+                      "Save tax upto ₹1.5 Lakh under 80C",
+                      "100% Guaranteed & Safe Returns",
+                      "Start with just ₹100",
+                      "Hassle-free Setup",
+                    ]
+                        .map(
+                          (benefit) => Container(
+                            width: 160,
+                            padding: const EdgeInsets.all(16),
+                            decoration: TaxSaverFDStyles.fdBenefitCard,
+                            child: Center(
+                              child: Text(
+                                benefit,
+                                textAlign: TextAlign.center,
+                                style: TaxSaverFDStyles.fdBenefitCardTitle,
                               ),
-                            )
-                            .toList(),
+                            ),
+                          ),
+                        )
+                        .toList(),
                   ),
                 ],
               ),

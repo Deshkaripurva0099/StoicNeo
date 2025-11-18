@@ -44,7 +44,7 @@ class _TransferCardState extends State<TransferCard> {
               Text(
                 widget.title,
                 style: TextStyle(
-                  fontSize: cardHeight * 0.14,
+                  fontSize: cardHeight * 0.12,
                   fontWeight: FontWeight.w700,
                 ),
               ),

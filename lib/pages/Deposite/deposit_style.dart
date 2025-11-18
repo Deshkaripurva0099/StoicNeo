@@ -348,10 +348,9 @@ class _DepositsUniquePageStyledState extends State<DepositsUniquePageStyled> {
     final avgInterest = deposits.isEmpty
         ? 0
         : deposits.map((d) => d["rate"]).reduce((a, b) => a + b) /
-              deposits.length;
-    final nextMaturity = deposits.isEmpty
-        ? "N/A"
-        : _formatDate(deposits.first["maturityDate"]);
+            deposits.length;
+    final nextMaturity =
+        deposits.isEmpty ? "N/A" : _formatDate(deposits.first["maturityDate"]);
 
     final cards = [
       {

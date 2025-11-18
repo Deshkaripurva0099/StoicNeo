@@ -250,9 +250,9 @@ class ComplaintFeedbackState extends State<ComplaintFeedback> {
                           'Complaint & Feedback',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 28,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            height: 1.2,
+                            // height: 1.2,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -262,8 +262,8 @@ class ComplaintFeedbackState extends State<ComplaintFeedback> {
                             "Fill in the details and we'll get back to you within the stipulated business hours",
                             style: TextStyle(
                               color: Color(0xFFF0F0F0),
-                              fontSize: 14,
-                              height: 1.3,
+                              fontSize: 12,
+                              // height: 1.3,
                             ),
                           ),
                         ),
@@ -682,6 +682,7 @@ class ComplaintFeedbackState extends State<ComplaintFeedback> {
             if (width > 900) {
               crossAxisCount = 4;
             } else if (width > 600)
+
               // ignore: curly_braces_in_flow_control_structures
               crossAxisCount = 2;
             return GridView.count(
@@ -1738,7 +1739,7 @@ class _FaqCardState extends State<FaqCard> {
       onExit: (_) => setState(() => isHover = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: whiteColor,
           borderRadius: BorderRadius.circular(16),
@@ -1767,15 +1768,15 @@ class _FaqCardState extends State<FaqCard> {
               style: const TextStyle(
                 color: red900603,
                 fontWeight: FontWeight.w600,
-                fontSize: 18,
-                height: 1.3,
+                fontSize: 20,
+                height: 1.5,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 6),
             Text(
               widget.answer,
               style: const TextStyle(
-                fontSize: 14,
+                fontSize: 16,
                 color: gray111827,
                 height: 1.5,
               ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
+import 'package:neobank/widgets/layout.dart';
 import '../../models/settings_models.dart';
 
 class PersonalDetailsScreen extends StatefulWidget {
@@ -65,37 +66,38 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final isMobile = constraints.maxWidth < 600;
+    return LayoutBuilder(builder: (context, constraints) {
+      final isMobile = constraints.maxWidth < 600;
 
-        return Scaffold(
-          backgroundColor: const Color(0xFFF5F5F5),
-          body: Stack(
-            children: [
-              SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _buildHeader(isMobile),
-                    _buildTabs(isMobile),
-                    Padding(
-                      padding: EdgeInsets.all(isMobile ? 12 : 16),
-                      child: _buildTabContent(isMobile),
-                    ),
-                    const SizedBox(height: 20),
-                  ],
-                ),
+      return AppLayout(
+        child: Stack(
+          children: [
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  _buildHeader(isMobile),
+                  _buildTabs(isMobile),
+                  Padding(
+                    padding: EdgeInsets.all(isMobile ? 12 : 16),
+                    child: _buildTabContent(isMobile),
+                  ),
+                  const SizedBox(height: 20),
+                ],
               ),
-              if (copySuccess)
-                Positioned(
-                  bottom: 20,
-                  left: 20,
-                  right: 20,
+            ),
+
+            // Copy success toast
+            if (copySuccess)
+              Positioned(
+                bottom: 20,
+                left: 20,
+                right: 20,
+                child: AnimatedOpacity(
+                  opacity: copySuccess ? 1 : 0,
+                  duration: const Duration(milliseconds: 300),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 12,
-                    ),
+                        horizontal: 20, vertical: 12),
                     decoration: BoxDecoration(
                       color: Colors.green,
                       borderRadius: BorderRadius.circular(8),
@@ -116,12 +118,63 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                     ),
                   ),
                 ),
-            ],
-          ),
-        );
-      },
-    );
+              ),
+          ],
+        ),
+      );
+    });
   }
+
+  // return Scaffold(
+  //   backgroundColor: const Color(0xFFF5F5F5),
+  //   body: Stack(
+  //     children: [
+  //       SingleChildScrollView(
+  //         child: Column(
+  //           children: [
+  //             _buildHeader(isMobile),
+  //             _buildTabs(isMobile),
+  //             Padding(
+  //               padding: EdgeInsets.all(isMobile ? 12 : 16),
+  //               child: _buildTabContent(isMobile),
+  //             ),
+  //             const SizedBox(height: 20),
+  //           ],
+  //         ),
+  //       ),
+  //       if (copySuccess)
+  //         Positioned(
+  //           bottom: 20,
+  //           left: 20,
+  //           right: 20,
+  //           child: Container(
+  //             padding: const EdgeInsets.symmetric(
+  //               horizontal: 20,
+  //               vertical: 12,
+  //             ),
+  //             decoration: BoxDecoration(
+  //               color: Colors.green,
+  //               borderRadius: BorderRadius.circular(8),
+  //               boxShadow: [
+  //                 BoxShadow(
+  //                   color: Colors.black.withOpacity(0.2),
+  //                   blurRadius: 8,
+  //                 ),
+  //               ],
+  //             ),
+  //             child: const Text(
+  //               '✓ Copied to clipboard!',
+  //               style: TextStyle(
+  //                 color: Colors.white,
+  //                 fontWeight: FontWeight.bold,
+  //               ),
+  //               textAlign: TextAlign.center,
+  //             ),
+  //           ),
+  //         ),
+  //     ],
+  //   ),
+  // );
 
   Widget _buildHeader(bool isMobile) {
     return Container(
@@ -153,9 +206,8 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                   backgroundImage: profileImagePath != null
                       ? FileImage(File(profileImagePath!))
                       : const NetworkImage(
-                              'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg',
-                            )
-                            as ImageProvider,
+                          'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg',
+                        ) as ImageProvider,
                 ),
               ),
               Positioned(
@@ -274,20 +326,20 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
           SizedBox(height: isMobile ? 10 : 16),
           SizedBox(
             width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: () => Navigator.pop(context),
-              icon: Icon(Icons.arrow_back, size: isMobile ? 16 : 18),
-              label: const Text('Back'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.white,
-                side: const BorderSide(color: Colors.white, width: 2),
-                padding: EdgeInsets.symmetric(vertical: isMobile ? 10 : 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                textStyle: TextStyle(fontSize: isMobile ? 13 : 14),
-              ),
-            ),
+            // child: OutlinedButton.icon(
+            //   onPressed: () => Navigator.pop(context),
+            //   icon: Icon(Icons.arrow_back, size: isMobile ? 16 : 18),
+            //   label: const Text('Back'),
+            //   style: OutlinedButton.styleFrom(
+            //     foregroundColor: Colors.white,
+            //     side: const BorderSide(color: Colors.white, width: 2),
+            //     padding: EdgeInsets.symmetric(vertical: isMobile ? 10 : 12),
+            //     shape: RoundedRectangleBorder(
+            //       borderRadius: BorderRadius.circular(8),
+            //     ),
+            //     textStyle: TextStyle(fontSize: isMobile ? 13 : 14),
+            //   ),
+            // ),
           ),
         ],
       ),
@@ -316,17 +368,15 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
           ? SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children: tabs
-                    .map((tab) => _buildTabButton(tab, isMobile))
-                    .toList(),
+                children:
+                    tabs.map((tab) => _buildTabButton(tab, isMobile)).toList(),
               ),
             )
           : Wrap(
               spacing: 12,
               runSpacing: 12,
-              children: tabs
-                  .map((tab) => _buildTabButton(tab, isMobile))
-                  .toList(),
+              children:
+                  tabs.map((tab) => _buildTabButton(tab, isMobile)).toList(),
             ),
     );
   }

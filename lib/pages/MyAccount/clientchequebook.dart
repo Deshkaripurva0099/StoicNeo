@@ -751,9 +751,8 @@ class _ChequeBookRequestState extends State<ChequeBookRequest> {
             _updateValidation(key, value);
           },
           maxLines: multiline ? 3 : 1,
-          textInputAction: multiline
-              ? TextInputAction.newline
-              : TextInputAction.next,
+          textInputAction:
+              multiline ? TextInputAction.newline : TextInputAction.next,
           keyboardType: _getKeyboardType(key),
           decoration: InputDecoration(
             hintText: hint,

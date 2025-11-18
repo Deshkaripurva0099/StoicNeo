@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:neobank/widgets/layout.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import '../../models/settings_models.dart';
@@ -63,9 +64,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       builder: (context, constraints) {
         final isMobile = constraints.maxWidth < 600;
 
-        return Scaffold(
-          backgroundColor: Colors.white,
-          body: SingleChildScrollView(
+        return AppLayout(
+          child: SingleChildScrollView(
             child: Column(
               children: [
                 _buildHeader(isMobile),
@@ -78,6 +78,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       _buildCategoriesCard(isMobile),
                       SizedBox(height: isMobile ? 16 : 20),
                       _buildPreviewCard(isMobile),
+
+                      // Saved msg status
                       if (savedMsg.isNotEmpty)
                         Container(
                           margin: EdgeInsets.only(top: isMobile ? 8 : 10),
@@ -102,6 +104,46 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             ),
           ),
         );
+
+        //       return Scaffold(
+        //         backgroundColor: Colors.white,
+        //         body: SingleChildScrollView(
+        //           child: Column(
+        //             children: [
+        //               _buildHeader(isMobile),
+        //               Padding(
+        //                 padding: EdgeInsets.all(isMobile ? 12 : 20),
+        //                 child: Column(
+        //                   children: [
+        //                     _buildChannelsCard(isMobile),
+        //                     SizedBox(height: isMobile ? 16 : 20),
+        //                     _buildCategoriesCard(isMobile),
+        //                     SizedBox(height: isMobile ? 16 : 20),
+        //                     _buildPreviewCard(isMobile),
+        //                     if (savedMsg.isNotEmpty)
+        //                       Container(
+        //                         margin: EdgeInsets.only(top: isMobile ? 8 : 10),
+        //                         padding: EdgeInsets.all(isMobile ? 8 : 10),
+        //                         decoration: BoxDecoration(
+        //                           color: Colors.red,
+        //                           borderRadius: BorderRadius.circular(6),
+        //                         ),
+        //                         child: Text(
+        //                           savedMsg,
+        //                           style: TextStyle(
+        //                             color: Colors.white,
+        //                             fontWeight: FontWeight.bold,
+        //                             fontSize: isMobile ? 12 : 14,
+        //                           ),
+        //                         ),
+        //                       ),
+        //                   ],
+        //                 ),
+        //               ),
+        //             ],
+        //           ),
+        //         ),
+        //       );
       },
     );
   }
@@ -123,23 +165,23 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              ElevatedButton(
-                onPressed: () => Navigator.pop(context),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isMobile ? 10 : 14,
-                    vertical: isMobile ? 6 : 8,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                child: Text(
-                  '← Back',
-                  style: TextStyle(fontSize: isMobile ? 12 : 14),
-                ),
-              ),
+              // ElevatedButton(
+              //   onPressed: () => Navigator.pop(context),
+              //   style: ElevatedButton.styleFrom(
+              //     backgroundColor: Colors.black,
+              //     padding: EdgeInsets.symmetric(
+              //       horizontal: isMobile ? 10 : 14,
+              //       vertical: isMobile ? 6 : 8,
+              //     ),
+              //     shape: RoundedRectangleBorder(
+              //       borderRadius: BorderRadius.circular(8),
+              //     ),
+              //   ),
+              //   child: Text(
+              //     '← Back',
+              //     style: TextStyle(fontSize: isMobile ? 12 : 14),
+              //   ),
+              // ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -177,7 +219,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             'Choose how you receive alerts for transactions, security, offers, and more.',
             style: TextStyle(
               color: const Color(0xFFF8F8F8),
-              fontSize: isMobile ? 11 : 15,
+              fontSize: isMobile ? 12 : 15,
             ),
             textAlign: TextAlign.center,
           ),
@@ -233,8 +275,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             bool value = ch['key'] == 'email'
                 ? settings.channels.email
                 : ch['key'] == 'sms'
-                ? settings.channels.sms
-                : settings.channels.push;
+                    ? settings.channels.sms
+                    : settings.channels.push;
 
             return Container(
               margin: EdgeInsets.only(bottom: isMobile ? 10 : 12),
@@ -585,6 +627,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     label: const Text('Save Changes'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF900603),
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                   ),

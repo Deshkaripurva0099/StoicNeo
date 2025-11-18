@@ -47,41 +47,94 @@ class LoanDashboard extends StatelessWidget {
     ];
 
     return AppLayout(
-      child: SingleChildScrollView(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      // ===== Header Section =====
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(AppConstants.defaultPadding),
+        decoration: const BoxDecoration(
+          color: AppConstants.primaryRed,
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(24),
+            bottomRight: Radius.circular(24),
+          ),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ===== Header Section =====
-            Container(
+            const Text(
+              'Loans',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Achieve your dreams with flexible loan options',
+              style: TextStyle(fontSize: 12, color: Colors.white70),
+            ),
+            const SizedBox(height: 20),
+            SizedBox(
               width: double.infinity,
-              padding: const EdgeInsets.all(AppConstants.defaultPadding),
-              decoration: const BoxDecoration(
-                color: AppConstants.primaryRed,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(24),
-                  bottomRight: Radius.circular(24),
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const LoanProducts(),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.account_balance_wallet),
+                label: const Text('Apply for Loan'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: AppConstants.primaryRed,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Loans',
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+            ),
+          ],
+        ),
+      ),
+
+      Expanded(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 20),
+
+              // EMI Calculator
+              const LoanCalculatorWidget(),
+
+              const SizedBox(height: 20),
+
+              // Active Loan Card
+              const ActiveLoanCardWidget(),
+
+              const SizedBox(height: 20),
+
+              // Loan Statistics Cards
+              const LoanCardsWidget(),
+
+              const SizedBox(height: 20),
+
+              // Available Loan Products Preview
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppConstants.defaultPadding,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Available Loans',
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Achieve your dreams with flexible loan options',
-                    style: TextStyle(fontSize: 16, color: Colors.white70),
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton.icon(
+                    TextButton(
                       onPressed: () {
                         Navigator.of(context).push(
                           MaterialPageRoute(
@@ -89,81 +142,32 @@ class LoanDashboard extends StatelessWidget {
                           ),
                         );
                       },
-                      icon: const Icon(Icons.account_balance_wallet),
-                      label: const Text('Apply for Loan'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: AppConstants.primaryRed,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                      ),
+                      child: const Text('View All'),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
 
-            const SizedBox(height: 20),
+              const SizedBox(height: 12),
 
-            // EMI Calculator
-            const LoanCalculatorWidget(),
-
-            const SizedBox(height: 20),
-
-            // Active Loan Card
-            const ActiveLoanCardWidget(),
-
-            const SizedBox(height: 20),
-
-            // Loan Statistics Cards
-            const LoanCardsWidget(),
-
-            const SizedBox(height: 20),
-
-            // Available Loan Products Preview
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppConstants.defaultPadding,
+              // Preview Cards
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppConstants.defaultPadding,
+                ),
+                child: Column(
+                  children: previewLoans.map((loan) {
+                    return _buildLoanPreviewCard(context, loan);
+                  }).toList(),
+                ),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'Available Loans',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) => const LoanProducts(),
-                        ),
-                      );
-                    },
-                    child: const Text('View All'),
-                  ),
-                ],
-              ),
-            ),
 
-            const SizedBox(height: 12),
-
-            // Preview Cards
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppConstants.defaultPadding,
-              ),
-              child: Column(
-                children: previewLoans.map((loan) {
-                  return _buildLoanPreviewCard(context, loan);
-                }).toList(),
-              ),
-            ),
-
-            const SizedBox(height: 100),
-          ],
+              const SizedBox(height: 100),
+            ],
+          ),
         ),
-      ),
-    );
+      )
+    ]));
   }
 
   Widget _buildLoanPreviewCard(BuildContext context, LoanProduct loan) {
