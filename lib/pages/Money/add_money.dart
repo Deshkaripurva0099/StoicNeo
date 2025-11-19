@@ -15,7 +15,6 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
   bool saving = false;
   String error = '';
 
-  // --- 📌 Controllers ---
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _upiController = TextEditingController();
   final TextEditingController _cardNumberController = TextEditingController();
@@ -134,7 +133,6 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                     BoxShadow(color: Colors.black12, blurRadius: 12),
                   ],
                 ),
-
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -360,9 +358,8 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                     ElevatedButton(
                       onPressed: saving ? null : handlePay,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: saving
-                            ? Colors.grey
-                            : const Color(0xFF950606),
+                        backgroundColor:
+                            saving ? Colors.grey : const Color(0xFF950606),
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(

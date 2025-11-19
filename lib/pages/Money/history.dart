@@ -58,7 +58,7 @@ class _HistoryPageState extends State<HistoryPage> {
                   Text(
                     "Transaction History",
                     style: TextStyle(
-                      fontSize: 24,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
@@ -66,7 +66,7 @@ class _HistoryPageState extends State<HistoryPage> {
                   SizedBox(height: 4),
                   Text(
                     "View all your past money transfers, bill payments, and recharges",
-                    style: TextStyle(fontSize: 14, color: Colors.white),
+                    style: TextStyle(fontSize: 12, color: Colors.white),
                     textAlign: TextAlign.center,
                   ),
                 ],
@@ -116,13 +116,12 @@ class _HistoryPageState extends State<HistoryPage> {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: DataTable(
-                  dataRowHeight: 40, // Reduce default row height
-                  headingRowHeight: 40, // Reduce header height
-                  columnSpacing: 16, // Adjust horizontal spacing
+                  dataRowHeight: 40,
+                  headingRowHeight: 40,
+                  columnSpacing: 16,
                   headingRowColor: MaterialStateProperty.all(
                     const Color(0xFF900603),
-                  ), // Red background
-
+                  ),
                   columns: const [
                     DataColumn(
                       label: Text(
