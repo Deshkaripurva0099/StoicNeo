@@ -134,250 +134,298 @@ class _AddMoneyPageState extends State<AddMoneyPage> {
                   ],
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Center(
-                      child: Text(
-                        "💰 Add Money",
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF950606),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-
-                    // Amount
-                    const Text(
-                      "Amount (INR)",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          color: Colors.grey[200],
-                          child: const Text("₹"),
-                        ),
-                        Expanded(
-                          child: TextField(
-                            controller: _amountController,
-                            keyboardType: TextInputType.number,
-                            inputFormatters: [
-                              FilteringTextInputFormatter.digitsOnly,
-                            ],
-                            decoration: const InputDecoration(
-                              hintText: "Enter amount e.g. 1000",
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.only(
-                                  topRight: Radius.circular(8),
-                                  bottomRight: Radius.circular(8),
-                                ),
-                              ),
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 12,
-                              ),
-                            ),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Center(
+                        child: Text(
+                          "💰 Add Money",
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF950606),
                           ),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-
-                    // Payment Options
-                    const Text(
-                      "Choose source",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: paymentOptions.map((opt) {
-                        final isActive = source == opt['id'];
-                        return ElevatedButton.icon(
-                          icon: Icon(
-                            opt['icon'] as IconData,
-                            size: 18,
-                            color: isActive ? Colors.white : Colors.black,
-                          ),
-                          label: Text(
-                            opt['label'] as String,
-                            style: TextStyle(
-                              color: isActive ? Colors.white : Colors.black,
-                            ),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: isActive
-                                ? const Color(0xFF950606)
-                                : Colors.white,
-                            side: BorderSide(
-                              color: isActive
-                                  ? const Color(0xFF950606)
-                                  : Colors.grey,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25),
-                            ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 8,
-                            ),
-                          ),
-                          onPressed: () =>
-                              setState(() => source = opt['id'] as String),
-                        );
-                      }).toList(),
-                    ),
-                    const SizedBox(height: 16),
+                      const SizedBox(height: 20),
 
-                    // UPI
-                    if (source == 'upi') ...[
+                      // Amount
                       const Text(
-                        "UPI ID",
+                        "Amount (INR)",
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(10),
-                            color: Colors.grey[200],
-                            child: const Text("@"),
+
+                      TextField(
+                        controller: _amountController,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        decoration: InputDecoration(
+                          hintText: "Enter amount e.g. 1000",
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
                           ),
-                          Expanded(
-                            child: TextField(
-                              controller: _upiController,
-                              decoration: const InputDecoration(
-                                hintText: "example@bank",
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.only(
-                                    topRight: Radius.circular(8),
-                                    bottomRight: Radius.circular(8),
+                          suffix: const Text(
+                            "₹",
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                            ),
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 14),
+                        ),
+                      ),
+
+                      // Row(
+                      //   children: [
+                      //     Container(
+                      //       padding: const EdgeInsets.all(10),
+                      //       color: Colors.grey[200],
+                      //       child: const Text("₹"),
+                      //     ),
+                      //     Expanded(
+                      //       child: TextField(
+                      //         controller: _amountController,
+                      //         keyboardType: TextInputType.number,
+                      //         inputFormatters: [
+                      //           FilteringTextInputFormatter.digitsOnly,
+                      //         ],
+                      //         decoration: const InputDecoration(
+                      //           hintText: "Enter amount e.g. 1000",
+                      //           border: OutlineInputBorder(
+                      //             borderRadius: BorderRadius.only(
+                      //               topRight: Radius.circular(8),
+                      //               bottomRight: Radius.circular(8),
+                      //             ),
+                      //           ),
+                      //           contentPadding: EdgeInsets.symmetric(
+                      //             horizontal: 10,
+                      //             vertical: 12,
+                      //           ),
+                      //         ),
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
+                      const SizedBox(height: 16),
+
+                      // Payment Options
+                      const Text(
+                        "Choose source",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: paymentOptions.map((opt) {
+                          final isActive = source == opt['id'];
+                          return ElevatedButton.icon(
+                            icon: Icon(
+                              opt['icon'] as IconData,
+                              size: 18,
+                              color: isActive ? Colors.white : Colors.black,
+                            ),
+                            label: Text(
+                              opt['label'] as String,
+                              style: TextStyle(
+                                color: isActive ? Colors.white : Colors.black,
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: isActive
+                                  ? const Color(0xFF950606)
+                                  : Colors.white,
+                              side: BorderSide(
+                                color: isActive
+                                    ? const Color(0xFF950606)
+                                    : Colors.grey,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(25),
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
+                            ),
+                            onPressed: () =>
+                                setState(() => source = opt['id'] as String),
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 16),
+
+                      // UPI
+                      if (source == 'upi') ...[
+                        const Text(
+                          "UPI ID",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+
+                        TextField(
+                          controller: _upiController,
+                          decoration: InputDecoration(
+                            hintText: "example@bank",
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            suffix: const Text(
+                              "@",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 14,
+                            ),
+                          ),
+                        ),
+
+                        //   Row(
+                        //     children: [
+                        //       Container(
+                        //         padding: const EdgeInsets.all(10),
+                        //         color: Colors.grey[200],
+                        //         child: const Text("@"),
+                        //       ),
+                        //       Expanded(
+                        //         child: TextField(
+                        //           controller: _upiController,
+                        //           decoration: const InputDecoration(
+                        //             hintText: "example@bank",
+                        //             border: OutlineInputBorder(
+                        //               borderRadius: BorderRadius.only(
+                        //                 topRight: Radius.circular(8),
+                        //                 bottomRight: Radius.circular(8),
+                        //               ),
+                        //             ),
+                        //             contentPadding: EdgeInsets.symmetric(
+                        //               horizontal: 10,
+                        //               vertical: 12,
+                        //             ),
+                        //           ),
+                        //         ),
+                        //       ),
+                        //     ],
+                        //   ),
+                        // ],
+
+                        // Card Payment
+                        if (source == 'card') ...[
+                          const SizedBox(height: 8),
+                          TextField(
+                            controller: _cardNumberController,
+                            keyboardType: TextInputType.number,
+                            decoration: const InputDecoration(
+                              hintText: "Card number",
+                              prefixIcon: Icon(Icons.credit_card),
+                              border: OutlineInputBorder(),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: TextField(
+                                  controller: _cardExpiryController,
+                                  decoration: const InputDecoration(
+                                    hintText: "MM/YY",
+                                    border: OutlineInputBorder(),
                                   ),
                                 ),
-                                contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 12,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: TextField(
+                                  controller: _cardCvvController,
+                                  obscureText: true,
+                                  decoration: const InputDecoration(
+                                    hintText: "CVV",
+                                    border: OutlineInputBorder(),
+                                  ),
                                 ),
                               ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          TextField(
+                            controller: _cardNameController,
+                            decoration: const InputDecoration(
+                              hintText: "Cardholder name",
+                              border: OutlineInputBorder(),
                             ),
                           ),
-                        ],
-                      ),
-                    ],
-
-                    // Card Payment
-                    if (source == 'card') ...[
-                      const SizedBox(height: 8),
-                      TextField(
-                        controller: _cardNumberController,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
-                          hintText: "Card number",
-                          prefixIcon: Icon(Icons.credit_card),
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: TextField(
-                              controller: _cardExpiryController,
-                              decoration: const InputDecoration(
-                                hintText: "MM/YY",
-                                border: OutlineInputBorder(),
+                          Row(
+                            children: [
+                              Checkbox(
+                                value: savePayment,
+                                onChanged: (val) =>
+                                    setState(() => savePayment = val!),
                               ),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: TextField(
-                              controller: _cardCvvController,
-                              obscureText: true,
-                              decoration: const InputDecoration(
-                                hintText: "CVV",
-                                border: OutlineInputBorder(),
+                              const Text(
+                                "Save this card for faster payments",
+                                style: TextStyle(fontWeight: FontWeight.bold),
                               ),
+                            ],
+                          ),
+                        ],
+
+                        if (error.isNotEmpty)
+                          Container(
+                            margin: const EdgeInsets.symmetric(vertical: 12),
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: Colors.red[100],
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              error,
+                              style: const TextStyle(color: Color(0xFF950606)),
                             ),
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      TextField(
-                        controller: _cardNameController,
-                        decoration: const InputDecoration(
-                          hintText: "Cardholder name",
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          Checkbox(
-                            value: savePayment,
-                            onChanged: (val) =>
-                                setState(() => savePayment = val!),
+
+                        const SizedBox(height: 20),
+
+                        ElevatedButton(
+                          onPressed: saving ? null : handlePay,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:
+                                saving ? Colors.grey : const Color(0xFF950606),
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(25),
+                            ),
                           ),
-                          const Text(
-                            "Save this card for faster payments",
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                          child: Text(
+                            saving
+                                ? "Processing..."
+                                : "Add ₹${_amountController.text.isEmpty ? '' : _amountController.text}",
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
                           ),
-                        ],
-                      ),
-                    ],
-
-                    if (error.isNotEmpty)
-                      Container(
-                        margin: const EdgeInsets.symmetric(vertical: 12),
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: Colors.red[100],
-                          borderRadius: BorderRadius.circular(6),
                         ),
-                        child: Text(
-                          error,
-                          style: const TextStyle(color: Color(0xFF950606)),
-                        ),
-                      ),
-
-                    const SizedBox(height: 20),
-
-                    ElevatedButton(
-                      onPressed: saving ? null : handlePay,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                            saving ? Colors.grey : const Color(0xFF950606),
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                      ),
-                      child: Text(
-                        saving
-                            ? "Processing..."
-                            : "Add ₹${_amountController.text.isEmpty ? '' : _amountController.text}",
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                      ],
+                    ]),
               ),
             ],
           ),

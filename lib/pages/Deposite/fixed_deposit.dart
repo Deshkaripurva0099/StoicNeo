@@ -316,42 +316,6 @@ class _FdCalculatorPageState extends State<FdCalculatorPage> {
                 ),
               ),
             ),
-
-            // ===================== Benefits Section =====================
-            Container(
-              padding: fdSectionPadding,
-              child: Column(
-                children: [
-                  const Text(
-                    "Benefits of FD Calculator",
-                    style: fdBenefitTitle,
-                  ),
-                  const SizedBox(height: 30),
-                  Wrap(
-                    spacing: 30,
-                    runSpacing: 30,
-                    alignment: WrapAlignment.center,
-                    children: [
-                      _buildBenefitCard(
-                        title: "Quick Estimation",
-                        desc:
-                            "Get instant results based on your deposit and tenure.",
-                      ),
-                      _buildBenefitCard(
-                        title: "Compare Rates",
-                        desc:
-                            "See how different interest rates affect your maturity value.",
-                      ),
-                      _buildBenefitCard(
-                        title: "User Friendly",
-                        desc:
-                            "Simple sliders and easy interface for quick planning.",
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
           ],
         ),
       ),
@@ -425,21 +389,5 @@ class _FdCalculatorPageState extends State<FdCalculatorPage> {
       }
     }
     return widgets;
-  }
-
-  Widget _buildBenefitCard({required String title, required String desc}) {
-    return Container(
-      width: 250,
-      padding: const EdgeInsets.all(20),
-      decoration: fdBenefitCardDecoration,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: fdBenefitTitle),
-          const SizedBox(height: 10),
-          Text(desc, style: fdBenefitDesc),
-        ],
-      ),
-    );
   }
 }

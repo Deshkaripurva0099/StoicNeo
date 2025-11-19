@@ -316,42 +316,6 @@ class _RDPageState extends State<RDPage> {
                 ),
               ),
             ),
-
-            // ===================== Benefits Section =====================
-            Container(
-              padding: fdSectionPadding,
-              child: Column(
-                children: [
-                  const Text(
-                    "Benefits of FD Calculator",
-                    style: fdBenefitTitle,
-                  ),
-                  const SizedBox(height: 30),
-                  Wrap(
-                    spacing: 30,
-                    runSpacing: 30,
-                    alignment: WrapAlignment.center,
-                    children: [
-                      _buildBenefitCard(
-                        title: "Quick Estimation",
-                        desc:
-                            "Get instant results based on your deposit and tenure.",
-                      ),
-                      _buildBenefitCard(
-                        title: "Compare Rates",
-                        desc:
-                            "See how different interest rates affect your maturity value.",
-                      ),
-                      _buildBenefitCard(
-                        title: "User Friendly",
-                        desc:
-                            "Simple sliders and easy interface for quick planning.",
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
           ],
         ),
       ),
