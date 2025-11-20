@@ -47,7 +47,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
     // Navigate to Customer ID Screen
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const CustomerIDScreen()),
+      MaterialPageRoute(builder: (context) => const CustomerIDPage()),
     );
   }
 

@@ -32,13 +32,12 @@ class _AccountStatementState extends State<AccountStatement> {
   }
 
   void generateCaptcha() {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const chars =
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     final rand = Random();
     setState(() {
-      captcha = List.generate(
-        6,
-        (_) => chars[rand.nextInt(chars.length)],
-      ).join();
+      captcha =
+          List.generate(6, (_) => chars[rand.nextInt(chars.length)]).join();
       enteredCaptcha = "";
     });
   }
@@ -61,10 +60,9 @@ class _AccountStatementState extends State<AccountStatement> {
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: const [
                   BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 10,
-                    offset: Offset(0, 2),
-                  ),
+                      color: Colors.black12,
+                      blurRadius: 10,
+                      offset: Offset(0, 2))
                 ],
               ),
               child: Column(
@@ -75,9 +73,8 @@ class _AccountStatementState extends State<AccountStatement> {
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: primaryRed,
-                      borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(10),
-                      ),
+                      borderRadius:
+                          const BorderRadius.vertical(top: Radius.circular(10)),
                     ),
                     child: Row(
                       children: [
@@ -115,9 +112,7 @@ class _AccountStatementState extends State<AccountStatement> {
                               const Text(
                                 "Follow these steps to download your account statement",
                                 style: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 10,
-                                ),
+                                    color: Colors.white70, fontSize: 10),
                               ),
                               // Steps removed from here - only progress bar remains below
                             ],
@@ -248,6 +243,9 @@ class _AccountStatementState extends State<AccountStatement> {
             border: OutlineInputBorder(),
             contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           ),
+          onChanged: (value) {
+            setState(() {}); // UI refresh करण्यासाठी
+          },
         ),
 
         const SizedBox(height: 12),
@@ -267,13 +265,18 @@ class _AccountStatementState extends State<AccountStatement> {
                 decoration: const InputDecoration(
                   hintText: "Enter Captcha",
                   border: OutlineInputBorder(),
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 6,
-                  ),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 ),
-                onChanged: (v) =>
-                    setState(() => enteredCaptcha = v.toUpperCase()),
+                textCapitalization: TextCapitalization.none, // हे बदला
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.5,
+                  color: Colors.black,
+                ),
+                onChanged: (v) => setState(
+                    () => enteredCaptcha = v), // toUpperCase() काढून टाका
               ),
             ),
             const SizedBox(width: 6),
@@ -299,17 +302,15 @@ class _AccountStatementState extends State<AccountStatement> {
             const SizedBox(width: 6),
             ElevatedButton(
               onPressed: () {
-                _hideKeyboard(); // Hide keyboard before refreshing captcha
+                _hideKeyboard();
                 generateCaptcha();
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 side: BorderSide(color: primaryRed),
                 foregroundColor: primaryRed,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 8,
-                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               ),
               child: const Text("Refresh", style: TextStyle(fontSize: 12)),
             ),
@@ -324,34 +325,30 @@ class _AccountStatementState extends State<AccountStatement> {
           children: [
             OutlinedButton(
               onPressed: () {
-                _hideKeyboard(); // Hide keyboard before navigation
+                _hideKeyboard();
                 Navigator.pop(context);
               },
               style: OutlinedButton.styleFrom(
                 side: BorderSide(color: primaryRed),
                 foregroundColor: primaryRed,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 35,
-                  vertical: 14,
-                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 35, vertical: 14),
               ),
               child: const Text("Back", style: TextStyle(fontSize: 14)),
             ),
             ElevatedButton(
               onPressed:
                   enteredCaptcha == captcha && accountController.text.isNotEmpty
-                  ? () {
-                      _hideKeyboard(); // Hide keyboard before next step
-                      setState(() => step = 2);
-                    }
-                  : null,
+                      ? () {
+                          _hideKeyboard();
+                          setState(() => step = 2);
+                        }
+                      : null,
               style: ElevatedButton.styleFrom(
                 backgroundColor: primaryRed,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 35,
-                  vertical: 14,
-                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 35, vertical: 14),
               ),
               child: const Text("Next", style: TextStyle(fontSize: 14)),
             ),
@@ -370,14 +367,14 @@ class _AccountStatementState extends State<AccountStatement> {
           style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
-
         Text(
           "An OTP has been sent to your registered mobile number: +91xxxxxx389",
-          style: TextStyle(fontSize: 11, color: Colors.grey.shade700),
+          style: TextStyle(
+            fontSize: 11,
+            color: Colors.grey.shade700,
+          ),
         ),
-
         const SizedBox(height: 12),
-
         const Text(
           "Enter OTP",
           style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
@@ -397,9 +394,7 @@ class _AccountStatementState extends State<AccountStatement> {
             setState(() {}); // Refresh UI to update button state
           },
         ),
-
         const SizedBox(height: 15),
-
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -411,10 +406,8 @@ class _AccountStatementState extends State<AccountStatement> {
               style: OutlinedButton.styleFrom(
                 side: BorderSide(color: primaryRed),
                 foregroundColor: primaryRed,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 6,
-                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
               ),
               child: const Text("Back", style: TextStyle(fontSize: 12)),
             ),
@@ -428,10 +421,8 @@ class _AccountStatementState extends State<AccountStatement> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: primaryRed,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 6,
-                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
               ),
               child: const Text("Next", style: TextStyle(fontSize: 12)),
             ),
@@ -458,27 +449,23 @@ class _AccountStatementState extends State<AccountStatement> {
         ),
         const SizedBox(height: 8),
 
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            SizedBox(
-              width: 170,
-              child: _readonlyField("Account Holder", "AMITxxxxPUT"),
-            ),
-            SizedBox(
-              width: 170,
-              child: _readonlyField("Account Number", "1937xxxx850"),
-            ),
-            SizedBox(
-              width: 170,
-              child: _readonlyField("Mobile", "+91xxxxxx389"),
-            ),
-            SizedBox(width: 170, child: _readonlyField("Email", "na@nxxxx.na")),
-          ],
-        ),
-
+        // Account Holder - Address सारखीच width
+        _readonlyField("Account Holder", "AMITxxxxPUT"),
         const SizedBox(height: 8),
+
+        // Account Number - Address सारखीच width
+        _readonlyField("Account Number", "1937xxxx850"),
+        const SizedBox(height: 8),
+
+        // Mobile - Address सारखीच width
+        _readonlyField("Mobile", "+91xxxxxx389"),
+        const SizedBox(height: 8),
+
+        // Email - Address सारखीच width
+        _readonlyField("Email", "na@nxxxx.na"),
+        const SizedBox(height: 8),
+
+        // Address - Same as above
         _readonlyField("Address", "GALIxxxxRDA"),
 
         const SizedBox(height: 12),
@@ -498,9 +485,8 @@ class _AccountStatementState extends State<AccountStatement> {
                 hint: fromDate ?? "Select Date",
                 onDateSelected: (date) {
                   _hideKeyboard(); // Hide keyboard before date selection
-                  setState(
-                    () => fromDate = "${date.day}/${date.month}/${date.year}",
-                  );
+                  setState(() =>
+                      fromDate = "${date.day}/${date.month}/${date.year}");
                 },
               ),
             ),
@@ -512,8 +498,7 @@ class _AccountStatementState extends State<AccountStatement> {
                 onDateSelected: (date) {
                   _hideKeyboard(); // Hide keyboard before date selection
                   setState(
-                    () => toDate = "${date.day}/${date.month}/${date.year}",
-                  );
+                      () => toDate = "${date.day}/${date.month}/${date.year}");
                 },
               ),
             ),
@@ -529,7 +514,7 @@ class _AccountStatementState extends State<AccountStatement> {
           items: [
             "Request for statement",
             "Request for interest certificate",
-            "Request for TDS certificate",
+            "Request for TDS certificate"
           ],
           onChanged: (v) {
             _hideKeyboard(); // Hide keyboard before dropdown selection
@@ -550,10 +535,8 @@ class _AccountStatementState extends State<AccountStatement> {
               style: OutlinedButton.styleFrom(
                 side: BorderSide(color: primaryRed),
                 foregroundColor: primaryRed,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 6,
-                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
               ),
               child: const Text("Back", style: TextStyle(fontSize: 12)),
             ),
@@ -571,8 +554,7 @@ class _AccountStatementState extends State<AccountStatement> {
 
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text("Request submitted successfully!"),
-                  ),
+                      content: Text("Request submitted successfully!")),
                 );
 
                 // Reset form
@@ -593,10 +575,8 @@ class _AccountStatementState extends State<AccountStatement> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: primaryRed,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 6,
-                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
               ),
               child: const Text("Submit", style: TextStyle(fontSize: 12)),
             ),
@@ -623,10 +603,8 @@ class _AccountStatementState extends State<AccountStatement> {
             hintText: value,
             filled: true,
             fillColor: Colors.grey.shade50,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 8,
-              vertical: 6,
-            ),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           ),
         ),
       ],
@@ -672,9 +650,8 @@ class _AccountStatementState extends State<AccountStatement> {
                   child: Text(
                     hint,
                     style: TextStyle(
-                      color: hint.contains("Select")
-                          ? Colors.grey
-                          : Colors.black,
+                      color:
+                          hint.contains("Select") ? Colors.grey : Colors.black,
                       fontSize: 11,
                     ),
                   ),
@@ -705,12 +682,9 @@ class _AccountStatementState extends State<AccountStatement> {
         DropdownButtonFormField<String>(
           value: value,
           items: items
-              .map(
-                (e) => DropdownMenuItem(
+              .map((e) => DropdownMenuItem(
                   value: e,
-                  child: Text(e, style: const TextStyle(fontSize: 11)),
-                ),
-              )
+                  child: Text(e, style: const TextStyle(fontSize: 11))))
               .toList(),
           onChanged: onChanged,
           decoration: const InputDecoration(

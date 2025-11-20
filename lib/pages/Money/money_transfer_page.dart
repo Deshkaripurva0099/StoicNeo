@@ -214,6 +214,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
   }) {
     return Expanded(
       child: SizedBox(
+        height: 150,
         child: Card(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
