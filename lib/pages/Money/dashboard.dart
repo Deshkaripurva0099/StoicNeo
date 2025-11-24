@@ -111,8 +111,8 @@ class _DashboardPageState extends State<DashboardPage> {
                   int crossAxisCount = constraints.maxWidth > 800
                       ? 4
                       : constraints.maxWidth > 500
-                      ? 3
-                      : 2;
+                          ? 3
+                          : 2;
 
                   return GridView.builder(
                     shrinkWrap: true,
@@ -287,9 +287,8 @@ class _DashboardPageState extends State<DashboardPage> {
                               title: "Recent Transactions",
                               subtitle: "Your latest activity",
                               child: Column(
-                                children: transactions
-                                    .map(_transactionItem)
-                                    .toList(),
+                                children:
+                                    transactions.map(_transactionItem).toList(),
                               ),
                             ),
                           ],
@@ -308,7 +307,6 @@ class _DashboardPageState extends State<DashboardPage> {
                   Expanded(
                     child: SizedBox(
                       height: 160,
-
                       child: _buildStatCard(
                         title: "Monthly Spending",
                         value: "₹15,750",
@@ -321,7 +319,6 @@ class _DashboardPageState extends State<DashboardPage> {
                   Expanded(
                     child: SizedBox(
                       height: 160,
-
                       child: _buildStatCard(
                         title: "Investment Growth",
                         value: "₹2,45,000",
@@ -334,7 +331,6 @@ class _DashboardPageState extends State<DashboardPage> {
                   Expanded(
                     child: SizedBox(
                       height: 160,
-
                       child: _buildStatCard(
                         title: "Credit Score",
                         value: "785",

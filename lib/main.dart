@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:neobank/pages/Money/add_money.dart';
 import 'package:neobank/pages/Money/paybills_page.dart';
+import 'package:neobank/pages/Money/search.dart';
 import 'package:neobank/pages/MyAccount/clientmyaccounts.dart';
 import 'package:neobank/pages/Service/services.dart';
 import 'package:neobank/pages/Sign%20In/Adhar.dart';
@@ -74,20 +75,7 @@ class _NeoBankAppState extends State<NeoBankApp> {
       debugShowCheckedModeBanner: false,
       home: const SplashScreen(),
       routes: {
-        // Auth
-
-        // // Money
-        // '/dashboard': (context) => const DashboardPage(),
-        // '/moneyTransfer': (context) => const MoneyTransferPage(),
-        // '/sendMoney': (context) => const SendMoneyPage(),
-        // '/internationalTransfer': (context) =>
-        //     const InternationalTransferPage(),
-        // '/neft': (context) => NEFTFormPage(),
-        // '/imps': (context) => ImpsFormPage(),
-        // '/rtgs': (context) => RtgsFormPage(),
-
-        // // Profile
-        // '/profile': (context) => ProfileSection(),
+        '/search': (context) => SearchPage(),
 
         // Services
         '/services': (context) => const ServicesPage(),

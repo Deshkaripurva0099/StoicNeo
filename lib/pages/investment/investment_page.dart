@@ -202,6 +202,9 @@ class _InvestmentPageState extends State<InvestmentPage> {
               ),
             ),
 
+// Replace the overview cards section in InvestmentPage
+// Find this section around line 130-145 and replace it:
+
             const SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -210,20 +213,27 @@ class _InvestmentPageState extends State<InvestmentPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      InvestmentPage._overviewCard('Total Value', '₹1,25,000',
-                          '↑ 8.5% this month', Colors.orange),
-                      InvestmentPage._overviewCard('Total Returns', '₹45,680',
-                          '15.2% overall', Colors.green),
+                      Expanded(
+                        child: InvestmentPage._overviewCard('Total Value',
+                            '₹1,25,000', '↑ 8.5% this month', Colors.orange),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: InvestmentPage._overviewCard('Total Returns',
+                            '₹45,680', '15.2% overall', Colors.green),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      InvestmentPage._overviewCard('Goal Progress', '70%',
-                          'Retirement fund', Colors.blue),
-                      SizedBox(
-                        width: 170,
+                      Expanded(
+                        child: InvestmentPage._overviewCard('Goal Progress',
+                            '70%', 'Retirement fund', Colors.blue),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
                         child: InvestmentPage._overviewCard('Risk Score',
                             'Moderate', 'Balanced portfolio', Colors.purple),
                       ),

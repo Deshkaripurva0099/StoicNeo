@@ -119,81 +119,11 @@ class ComplaintFeedbackState extends State<ComplaintFeedback> {
     }
   }
 
-  TicketStatus getStatusFromString(String s) {
-    switch (s.toLowerCase()) {
-      case 'pending':
-        return TicketStatus.pending;
-      case 'resolved':
-        return TicketStatus.resolved;
-      case 'in progress':
-        return TicketStatus.inProgress;
-      default:
-        return TicketStatus.pending;
-    }
-  }
-
   void handleViewDetails(Ticket ticket) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Center(
-          child: Material(
-            type: MaterialType.transparency,
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              width: MediaQuery.of(context).size.width * 0.8,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      const Expanded(
-                        child: Text(
-                          'Ticket Details',
-                          style: TextStyle(
-                              fontWeight: FontWeight.w600, fontSize: 20),
-                        ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Ticket ID: ${ticket.id}'),
-                        Text('Subject: ${ticket.subject}'),
-                        Text('Type: ${ticket.type}'),
-                        Text('Status: ${ticketStatusText(ticket.status)}'),
-                        Text(
-                            'Priority: ${ticketPriorityText(ticket.priority)}'),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: red900603,
-                    ),
-                    onPressed: () => Navigator.pop(context),
-                    child: const Text('Close'),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
+    setState(() {
+      selectedTicket = ticket;
+      showDetailsModal = true;
+    });
   }
 
   String ticketStatusText(TicketStatus s) {
@@ -312,89 +242,96 @@ class ComplaintFeedbackState extends State<ComplaintFeedback> {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: maxContentWidth),
-            child: Column(
+            child: Stack(
               children: [
-                // Header
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 24, vertical: 25),
-                  color: red900603,
-                  width: double.infinity,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Complaint & Feedback',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          height: 1.2,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      SizedBox(
-                        width: isMobile ? double.infinity : 640,
-                        child: const Text(
-                          "Fill in the details and we'll get back to you within the stipulated business hours",
-                          style: TextStyle(
-                            color: Color(0xFFF0F0F0),
-                            fontSize: 14,
-                            height: 1.3,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Main Area
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 24),
-                    child: isMobile
-                        ? SingleChildScrollView(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                buildFormSection(),
-                                const SizedBox(height: 24),
-                                buildSidebarSection(allTickets),
-                                const SizedBox(height: 24),
-                                buildFaqSection(),
-                              ],
+                Column(
+                  children: [
+                    // Header
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 25),
+                      color: red900603,
+                      width: double.infinity,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Complaint & Feedback',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 28,
+                              fontWeight: FontWeight.bold,
+                              height: 1.2,
                             ),
-                          )
-                        : Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(flex: 6, child: buildFormSection()),
-                              const SizedBox(width: 24),
-                              Expanded(
-                                  flex: 4,
-                                  child: buildSidebarSection(allTickets)),
-                            ],
                           ),
-                  ),
+                          const SizedBox(height: 4),
+                          SizedBox(
+                            width: isMobile ? double.infinity : 640,
+                            child: const Text(
+                              "Fill in the details and we'll get back to you within the stipulated business hours",
+                              style: TextStyle(
+                                color: Color(0xFFF0F0F0),
+                                fontSize: 14,
+                                height: 1.3,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // Main Area
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 24),
+                        child: isMobile
+                            ? SingleChildScrollView(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    buildFormSection(),
+                                    const SizedBox(height: 24),
+                                    buildSidebarSection(allTickets),
+                                    const SizedBox(height: 24),
+                                    buildFaqSection(),
+                                  ],
+                                ),
+                              )
+                            : Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(flex: 6, child: buildFormSection()),
+                                  const SizedBox(width: 24),
+                                  Expanded(
+                                      flex: 4,
+                                      child: buildSidebarSection(allTickets)),
+                                ],
+                              ),
+                      ),
+                    ),
+
+                    // FAQ at bottom only for wider screens
+                    if (!isMobile)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 24),
+                        child: buildFaqSection(),
+                      ),
+                  ],
                 ),
 
-                // FAQ at bottom only for wider screens
-                if (!isMobile)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 24),
-                    child: buildFaqSection(),
-                  ),
-
-                // Modals and Chat
+                // Modals and Chat - positioned absolutely
                 if (isChatOpen)
                   LiveChatModal(
                       onClose: () => setState(() => isChatOpen = false)),
                 if (showDetailsModal && selectedTicket != null)
                   DetailsModal(
                     ticket: selectedTicket!,
-                    onClose: () => setState(() => showDetailsModal = false),
+                    onClose: () => setState(() {
+                      showDetailsModal = false;
+                      selectedTicket = null;
+                    }),
                   ),
                 if (showStatusModal)
                   LiveChatStatusModal(
@@ -725,8 +662,9 @@ class ComplaintFeedbackState extends State<ComplaintFeedback> {
           final width = constraints.maxWidth;
           if (width > 900) {
             crossAxisCount = 4;
-            // ignore: curly_braces_in_flow_control_structures
-          } else if (width > 600) crossAxisCount = 2;
+          } else if (width > 600) {
+            crossAxisCount = 2;
+          }
           return GridView.count(
             crossAxisCount: crossAxisCount,
             mainAxisSpacing: 16,
@@ -1012,6 +950,9 @@ class _TicketCardState extends State<TicketCard> {
   }
 }
 
+// PART 2 - Continue from Part 1
+// This includes: DetailsModal, LiveChatModal, ContactButtons, FaqCard, and ModalOverlay
+
 // Details modal
 class DetailsModal extends StatefulWidget {
   final Ticket ticket;
@@ -1099,21 +1040,29 @@ class _DetailsModalState extends State<DetailsModal> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   buildLabelText('Ticket ID:'),
-                  Text(ticket.id, style: const TextStyle(fontSize: 16)),
+                  Text(ticket.id,
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   buildLabelText('Subject:'),
-                  Text(ticket.subject, style: const TextStyle(fontSize: 16)),
+                  Text(ticket.subject,
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   buildLabelText('Type:'),
-                  Text(ticket.type, style: const TextStyle(fontSize: 16)),
+                  Text(ticket.type,
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   buildLabelText('Status:'),
                   Text(ticketStatusText(ticket.status),
-                      style: const TextStyle(fontSize: 16)),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   buildLabelText('Priority:'),
                   Text(ticketPriorityText(ticket.priority),
-                      style: const TextStyle(fontSize: 16)),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold)),
                 ],
               ),
             ),
@@ -1125,6 +1074,7 @@ class _DetailsModalState extends State<DetailsModal> {
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: red900603,
+                  foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -1134,7 +1084,10 @@ class _DetailsModalState extends State<DetailsModal> {
                 onPressed: widget.onClose,
                 child: const Text(
                   'Close',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      color: Colors.white),
                 ),
               ),
             )
@@ -1313,7 +1266,8 @@ class _ModalOverlayState extends State<ModalOverlay>
       animation: _animationController,
       builder: (context, child) {
         return Material(
-          color: Colors.black54 * _opacityAnimation.value,
+          // ignore: deprecated_member_use
+          color: Colors.black.withOpacity(0.54 * _opacityAnimation.value),
           child: Center(
             child: Transform.scale(
               scale: _scaleAnimation.value,
@@ -1326,12 +1280,6 @@ class _ModalOverlayState extends State<ModalOverlay>
         );
       },
     );
-  }
-}
-
-extension on Color {
-  Color? operator *(double other) {
-    return null;
   }
 }
 
@@ -1412,11 +1360,9 @@ class LiveChatModalState extends State<LiveChatModal> {
 
   void pickImage() async {
     // Since no third-party packages allowed, simulate by placeholder image
-    // In real app you would use image_picker package
-    // For now, we simulate picking an image by setting a placeholder image url
     setState(() {
       selectedImagePath =
-          'https://via.placeholder.com/150.png?text=Selected+Image'; // Simulated
+          'https://via.placeholder.com/150.png?text=Selected+Image';
       inputController.clear();
     });
   }
@@ -1424,207 +1370,211 @@ class LiveChatModalState extends State<LiveChatModal> {
   @override
   Widget build(BuildContext context) {
     return ModalOverlay(
-      child: Container(
+      child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 600, maxHeight: 600),
-        decoration: BoxDecoration(
-          color: whiteColor,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black26,
-              blurRadius: 16,
-              offset: Offset(0, 4),
-            ),
-          ],
-        ),
-        clipBehavior: Clip.hardEdge,
-        child: Column(
-          children: [
-            // Header
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                color: red900603,
+        child: Container(
+          decoration: BoxDecoration(
+            color: whiteColor,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black26,
+                blurRadius: 16,
+                offset: Offset(0, 4),
               ),
-              child: Row(
-                children: [
-                  const Expanded(
-                    child: Text(
-                      'Live Chat Neo Bank',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                  IconButton(
-                    icon:
-                        const Icon(Icons.close, color: Colors.white, size: 24),
-                    splashRadius: 20,
-                    onPressed: widget.onClose,
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
-                  ),
-                ],
-              ),
-            ),
-
-            // Body messages
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                color: grayF3F4F6,
-                child: ListView.separated(
-                  controller: scrollController,
-                  itemCount: messages.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 10),
-                  itemBuilder: (context, index) {
-                    final msg = messages[index];
-                    return Align(
-                      alignment: msg.sender == Sender.user
-                          ? Alignment.centerRight
-                          : Alignment.centerLeft,
-                      child: Container(
-                        constraints: BoxConstraints(
-                            maxWidth: MediaQuery.of(context).size.width * 0.75),
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 10, horizontal: 16),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.only(
-                            topLeft: const Radius.circular(16),
-                            topRight: const Radius.circular(16),
-                            bottomLeft: Radius.circular(
-                                msg.sender == Sender.bot ? 0 : 16),
-                            bottomRight: Radius.circular(
-                                msg.sender == Sender.user ? 0 : 16),
-                          ),
-                          color: msg.sender == Sender.user
-                              ? const Color(0xFF780606)
-                              : const Color(0xFFD1D5DB),
-                        ),
-                        child: msg.messageWidget(),
+            ],
+          ),
+          clipBehavior: Clip.hardEdge,
+          child: Column(
+            children: [
+              // Header
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                decoration: BoxDecoration(
+                  color: red900603,
+                ),
+                child: Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Live Chat Neo Bank',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600),
                       ),
-                    );
-                  },
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close,
+                          color: Colors.white, size: 24),
+                      splashRadius: 20,
+                      onPressed: widget.onClose,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                    ),
+                  ],
                 ),
               ),
-            ),
 
-            // Input area
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Row(
-                    children: [
-                      // Attach image button
-                      IconButton(
-                        icon: const Icon(Icons.attach_file),
-                        color: gray6B7280,
-                        onPressed: pickImage,
-                        tooltip: 'Attach image',
-                      ),
-
-                      // Text input
-                      Expanded(
-                        child: TextField(
-                          controller: inputController,
-                          enabled: selectedImagePath == null,
-                          decoration: const InputDecoration(
-                            hintText: 'Type your message...',
-                            contentPadding: EdgeInsets.symmetric(
-                                vertical: 12, horizontal: 24),
-                            border: OutlineInputBorder(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(50)),
-                              borderSide:
-                                  BorderSide(color: grayD1D5DB, width: 1),
+              // Body messages
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  color: grayF3F4F6,
+                  child: ListView.separated(
+                    controller: scrollController,
+                    itemCount: messages.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 10),
+                    itemBuilder: (context, index) {
+                      final msg = messages[index];
+                      return Align(
+                        alignment: msg.sender == Sender.user
+                            ? Alignment.centerRight
+                            : Alignment.centerLeft,
+                        child: Container(
+                          constraints: BoxConstraints(
+                              maxWidth:
+                                  MediaQuery.of(context).size.width * 0.75),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 16),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.only(
+                              topLeft: const Radius.circular(16),
+                              topRight: const Radius.circular(16),
+                              bottomLeft: Radius.circular(
+                                  msg.sender == Sender.bot ? 0 : 16),
+                              bottomRight: Radius.circular(
+                                  msg.sender == Sender.user ? 0 : 16),
                             ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(50)),
-                              borderSide:
-                                  BorderSide(color: grayD1D5DB, width: 1),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(50)),
-                              borderSide:
-                                  BorderSide(color: red900603, width: 2),
-                            ),
-                            isDense: true,
-                            isCollapsed: false,
+                            color: msg.sender == Sender.user
+                                ? const Color(0xFF780606)
+                                : const Color(0xFFD1D5DB),
                           ),
-                          onSubmitted: (_) => handleSend(),
-                          style: const TextStyle(fontSize: 16),
+                          child: msg.messageWidget(),
                         ),
-                      ),
-
-                      // Send button
-                      IconButton(
-                        icon: const Icon(Icons.send),
-                        color: red900603,
-                        onPressed: (inputController.text.trim().isEmpty &&
-                                selectedImagePath == null)
-                            ? null
-                            : handleSend,
-                        tooltip: 'Send message',
-                      ),
-                    ],
+                      );
+                    },
                   ),
+                ),
+              ),
 
-                  // Selected image preview
-                  if (selectedImagePath != null)
-                    Positioned(
-                      bottom: 56,
-                      left: 0,
-                      right: 0,
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 16),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: grayF3F4F6,
-                          borderRadius: BorderRadius.circular(14),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Colors.black12,
-                              blurRadius: 8,
-                              offset: Offset(0, 2),
-                            ),
-                          ],
+              // Input area
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Row(
+                      children: [
+                        // Attach image button
+                        IconButton(
+                          icon: const Icon(Icons.attach_file),
+                          color: gray6B7280,
+                          onPressed: pickImage,
+                          tooltip: 'Attach image',
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.image, color: gray6B7280),
-                            const SizedBox(width: 8),
-                            const Expanded(
-                              child: Text(
-                                'Image ready to send.',
-                                style:
-                                    TextStyle(fontSize: 12, color: gray6B7280),
+
+                        // Text input
+                        Expanded(
+                          child: TextField(
+                            controller: inputController,
+                            enabled: selectedImagePath == null,
+                            decoration: const InputDecoration(
+                              hintText: 'Type your message...',
+                              contentPadding: EdgeInsets.symmetric(
+                                  vertical: 12, horizontal: 24),
+                              border: OutlineInputBorder(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(50)),
+                                borderSide:
+                                    BorderSide(color: grayD1D5DB, width: 1),
                               ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(50)),
+                                borderSide:
+                                    BorderSide(color: grayD1D5DB, width: 1),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(50)),
+                                borderSide:
+                                    BorderSide(color: red900603, width: 2),
+                              ),
+                              isDense: true,
+                              isCollapsed: false,
                             ),
-                            IconButton(
-                              icon: const Icon(Icons.close,
-                                  color: Colors.redAccent),
-                              onPressed: () {
-                                setState(() => selectedImagePath = null);
-                              },
-                              padding: EdgeInsets.zero,
-                              constraints: const BoxConstraints(),
-                              splashRadius: 18,
-                            )
-                          ],
+                            onSubmitted: (_) => handleSend(),
+                            style: const TextStyle(fontSize: 16),
+                          ),
+                        ),
+
+                        // Send button
+                        IconButton(
+                          icon: const Icon(Icons.send),
+                          color: red900603,
+                          onPressed: (inputController.text.trim().isEmpty &&
+                                  selectedImagePath == null)
+                              ? null
+                              : handleSend,
+                          tooltip: 'Send message',
+                        ),
+                      ],
+                    ),
+
+                    // Selected image preview
+                    if (selectedImagePath != null)
+                      Positioned(
+                        bottom: 56,
+                        left: 0,
+                        right: 0,
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: grayF3F4F6,
+                            borderRadius: BorderRadius.circular(14),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Colors.black12,
+                                blurRadius: 8,
+                                offset: Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.image, color: gray6B7280),
+                              const SizedBox(width: 8),
+                              const Expanded(
+                                child: Text(
+                                  'Image ready to send.',
+                                  style: TextStyle(
+                                      fontSize: 12, color: gray6B7280),
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.close,
+                                    color: Colors.redAccent),
+                                onPressed: () {
+                                  setState(() => selectedImagePath = null);
+                                },
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(),
+                                splashRadius: 18,
+                              )
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                ],
-              ),
-            )
-          ],
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );
@@ -1636,7 +1586,7 @@ enum Sender { user, bot }
 
 class ChatMessage {
   final String? text;
-  final String? imagePath; // Base64 or URL path simulation
+  final String? imagePath;
   final Sender sender;
 
   ChatMessage({this.text, this.imagePath, required this.sender});
@@ -1797,7 +1747,7 @@ class _ContactButtonsState extends State<ContactButtons> {
           ),
         ),
 
-        // Phone contact block left unchanged
+        // Phone contact block
         Container(
           margin: const EdgeInsets.only(top: 20),
           padding: const EdgeInsets.all(16),

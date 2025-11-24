@@ -16,6 +16,8 @@ class _NavbarTopState extends State<NavbarTop> {
   int notificationCount = 3;
   bool showSearchField = false;
 
+  final TextEditingController searchController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return AppBar(
@@ -66,66 +68,154 @@ class _NavbarTopState extends State<NavbarTop> {
           // const SizedBox(width: 10),
 
           // Search icon or field
+
           Expanded(
-            child: showSearchField
-                ? Container(
-                    height: 38,
-                    margin: const EdgeInsets.only(right: 30),
-                    child: TextField(
-                      autofocus: true,
-                      onChanged: (value) {},
-                      decoration: InputDecoration(
-                        hintText: "Search users, transactions.",
-                        hintStyle: TextStyle(
-                          color: Colors.grey.shade500,
-                          fontSize: 14,
-                        ),
-                        prefixIcon: const Icon(
-                          Icons.search,
-                          size: 18,
-                          color: Colors.grey,
-                        ),
-                        suffixIcon: IconButton(
-                          icon: const Icon(
-                            Icons.close,
-                            color: Colors.grey,
-                            size: 20,
+            child: AnimatedSwitcher(
+              duration: Duration(milliseconds: 200),
+              child: showSearchField
+                  ? SizedBox(
+                      key: const ValueKey("searchField"),
+                      height: 38,
+                      child: TextField(
+                        controller: searchController,
+                        autofocus: true,
+
+                        // ENTER → search
+                        onSubmitted: (query) {
+                          final q = query.trim();
+                          if (q.isNotEmpty) {
+                            Navigator.pushNamed(
+                              context,
+                              '/search',
+                              arguments: q,
+                            );
+                          }
+                        },
+
+                        onChanged: (value) {
+                          print("Search: $value");
+                        },
+
+                        decoration: InputDecoration(
+                          hintText: "Search users, transactions.",
+                          prefixIcon: Icon(Icons.search, size: 18),
+
+                          // Search + Close
+                          suffixIcon: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                padding: EdgeInsets.symmetric(horizontal: 2),
+                                constraints: BoxConstraints(),
+                                icon: Icon(Icons.search, size: 20),
+                                onPressed: () {
+                                  final q = searchController.text.trim();
+                                  if (q.isNotEmpty) {
+                                    Navigator.pushNamed(context, '/search',
+                                        arguments: q);
+                                  }
+                                },
+                              ),
+                              IconButton(
+                                padding: EdgeInsets.symmetric(horizontal: 2),
+                                constraints: BoxConstraints(),
+                                icon: Icon(Icons.close, size: 20),
+                                onPressed: () {
+                                  setState(() {
+                                    showSearchField = false;
+                                  });
+                                },
+                              ),
+                            ],
                           ),
-                          onPressed: () {
-                            setState(() {
-                              showSearchField = false;
-                            });
-                          },
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(vertical: 0),
-                        filled: true,
-                        fillColor: Colors.grey.shade100,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(
-                            color: Colors.grey.shade300,
-                            width: 0.8,
+
+                          contentPadding: EdgeInsets.zero,
+                          filled: true,
+                          fillColor: Colors.grey.shade100,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(
+                              color: Colors.grey.shade300,
+                              width: 0.8,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  )
-                : Align(
-                    alignment: Alignment.centerRight,
-                    child: IconButton(
-                      icon: const Icon(
-                        Icons.search,
-                        color: Colors.grey,
-                        size: 22,
+                    )
+                  : Align(
+                      alignment: Alignment.centerRight,
+                      child: IconButton(
+                        icon: Icon(Icons.search, color: Colors.grey, size: 22),
+                        onPressed: () {
+                          setState(() {
+                            showSearchField = true;
+                          });
+                        },
                       ),
-                      onPressed: () {
-                        setState(() {
-                          showSearchField = true;
-                        });
-                      },
                     ),
-                  ),
+            ),
           ),
+
+          // Expanded(
+          //   child: showSearchField
+          //       ? Container(
+          //           height: 38,
+          //           margin: const EdgeInsets.only(right: 30),
+          //           child: TextField(
+          //             autofocus: true,
+          //             onChanged: (value) {},
+          //             decoration: InputDecoration(
+          //               hintText: "Search users, transactions.",
+          //               hintStyle: TextStyle(
+          //                 color: Colors.grey.shade500,
+          //                 fontSize: 14,
+          //               ),
+          //               prefixIcon: const Icon(
+          //                 Icons.search,
+          //                 size: 18,
+          //                 color: Colors.grey,
+          //               ),
+          //               suffixIcon: IconButton(
+          //                 icon: const Icon(
+          //                   Icons.close,
+          //                   color: Colors.grey,
+          //                   size: 20,
+          //                 ),
+          //                 onPressed: () {
+          //                   setState(() {
+          //                     showSearchField = false;
+          //                   });
+          //                 },
+          //               ),
+          //               contentPadding: const EdgeInsets.symmetric(vertical: 0),
+          //               filled: true,
+          //               fillColor: Colors.grey.shade100,
+          //               border: OutlineInputBorder(
+          //                 borderRadius: BorderRadius.circular(8),
+          //                 borderSide: BorderSide(
+          //                   color: Colors.grey.shade300,
+          //                   width: 0.8,
+          //                 ),
+          //               ),
+          //             ),
+          //           ),
+          //         )
+          //       : Align(
+          //           alignment: Alignment.centerRight,
+          //           child: IconButton(
+          //             icon: const Icon(
+          //               Icons.search,
+          //               color: Colors.grey,
+          //               size: 22,
+          //             ),
+          //             onPressed: () {
+          //               setState(() {
+          //                 showSearchField = true;
+          //               });
+          //             },
+          //           ),
+          //         ),
+          // ),
 
           // Notification bell
           Stack(
