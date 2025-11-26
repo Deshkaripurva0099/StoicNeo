@@ -1306,6 +1306,9 @@ class LiveChatModalState extends State<LiveChatModal> {
   @override
   void initState() {
     super.initState();
+    inputController.addListener(() {
+      setState(() {}); // <<<< ADD THIS
+    });
     // Scroll to bottom each time messages updates after frame renders
     WidgetsBinding.instance.addPostFrameCallback((_) => scrollToBottom());
   }
@@ -1348,6 +1351,7 @@ class LiveChatModalState extends State<LiveChatModal> {
     } else {
       addMessage(ChatMessage(text: text, sender: Sender.user));
       inputController.clear();
+      setState(() {}); // FORCE SEND BUTTON DISABLE
     }
 
     // Simulate bot response after delay
