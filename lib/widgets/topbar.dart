@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 class NavbarTop extends StatefulWidget implements PreferredSizeWidget {
-  const NavbarTop({super.key});
+  final Function(String)? onSearchChanged; // callback
+
+  const NavbarTop({super.key, this.onSearchChanged});
+
+  //const NavbarTop({super.key});
 
   @override
   State<NavbarTop> createState() => _NavbarTopState();
@@ -68,10 +72,9 @@ class _NavbarTopState extends State<NavbarTop> {
           // const SizedBox(width: 10),
 
           // Search icon or field
-
           Expanded(
             child: AnimatedSwitcher(
-              duration: Duration(milliseconds: 200),
+              duration: const Duration(milliseconds: 200),
               child: showSearchField
                   ? SizedBox(
                       key: const ValueKey("searchField"),
@@ -79,56 +82,27 @@ class _NavbarTopState extends State<NavbarTop> {
                       child: TextField(
                         controller: searchController,
                         autofocus: true,
-
-                        // ENTER → search
-                        onSubmitted: (query) {
-                          final q = query.trim();
-                          if (q.isNotEmpty) {
-                            Navigator.pushNamed(
-                              context,
-                              '/search',
-                              arguments: q,
-                            );
+                        onChanged: (value) {
+                          if (widget.onSearchChanged != null) {
+                            widget.onSearchChanged!(
+                                value); // send search text to parent
                           }
                         },
-
-                        onChanged: (value) {
-                          print("Search: $value");
-                        },
-
                         decoration: InputDecoration(
                           hintText: "Search users, transactions.",
-                          prefixIcon: Icon(Icons.search, size: 18),
-
-                          // Search + Close
-                          suffixIcon: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                padding: EdgeInsets.symmetric(horizontal: 2),
-                                constraints: BoxConstraints(),
-                                icon: Icon(Icons.search, size: 20),
-                                onPressed: () {
-                                  final q = searchController.text.trim();
-                                  if (q.isNotEmpty) {
-                                    Navigator.pushNamed(context, '/search',
-                                        arguments: q);
-                                  }
-                                },
-                              ),
-                              IconButton(
-                                padding: EdgeInsets.symmetric(horizontal: 2),
-                                constraints: BoxConstraints(),
-                                icon: Icon(Icons.close, size: 20),
-                                onPressed: () {
-                                  setState(() {
-                                    showSearchField = false;
-                                  });
-                                },
-                              ),
-                            ],
+                          prefixIcon: const Icon(Icons.search, size: 18),
+                          suffixIcon: IconButton(
+                            icon: const Icon(Icons.close, size: 20),
+                            onPressed: () {
+                              setState(() {
+                                showSearchField = false;
+                                searchController.clear();
+                                if (widget.onSearchChanged != null) {
+                                  widget.onSearchChanged!(""); // reset search
+                                }
+                              });
+                            },
                           ),
-
                           contentPadding: EdgeInsets.zero,
                           filled: true,
                           fillColor: Colors.grey.shade100,
@@ -145,7 +119,8 @@ class _NavbarTopState extends State<NavbarTop> {
                   : Align(
                       alignment: Alignment.centerRight,
                       child: IconButton(
-                        icon: Icon(Icons.search, color: Colors.grey, size: 22),
+                        icon: const Icon(Icons.search,
+                            color: Colors.grey, size: 22),
                         onPressed: () {
                           setState(() {
                             showSearchField = true;
@@ -155,7 +130,6 @@ class _NavbarTopState extends State<NavbarTop> {
                     ),
             ),
           ),
-
           // Expanded(
           //   child: showSearchField
           //       ? Container(
